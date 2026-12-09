@@ -182,7 +182,6 @@
   setInterval(loadPulls, 30000);
 
   // ---------- Foil pack edges: zig-zag teeth on the top and bottom seals ----------
-  const RARITY_GLOW = { common: '#f3ede0', rare: '#3a8dff', epic: '#b45cff', legendary: '#ffc93a' };
   function teeth(n, depth, bottom) {
     const pts = [];
     for (let i = 0; i <= n * 2; i++) {
@@ -239,7 +238,6 @@
     // 1. Pack shakes, top tears off, pack drops away.
     ripPack.hidden = false;
     ripPack.className = 'rip-pack';
-    ripPack.querySelector('.foil-pack').style.setProperty('--rc', RARITY_GLOW[rarity]);
     await wait(350);
     ripPack.classList.add('shake');
     await wait(1100);
