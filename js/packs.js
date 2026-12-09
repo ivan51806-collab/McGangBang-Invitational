@@ -181,6 +181,24 @@
   loadPulls();
   setInterval(loadPulls, 30000);
 
+  // ---------- Foil pack edges: zig-zag teeth on the top and bottom seals ----------
+  const RARITY_GLOW = { common: '#f3ede0', rare: '#3a8dff', epic: '#b45cff', legendary: '#ffc93a' };
+  function teeth(n, depth, bottom) {
+    const pts = [];
+    for (let i = 0; i <= n * 2; i++) {
+      const x = (i / (n * 2)) * 100;
+      const y = i % 2 ? depth : 0;
+      pts.push(bottom ? `${x}% calc(100% - ${y}px)` : `${x}% ${y}px`);
+    }
+    return bottom
+      ? `polygon(0 0, 100% 0, ${pts.reverse().join(', ')})`
+      : `polygon(${pts.join(', ')}, 100% 100%, 0 100%)`;
+  }
+  document.querySelectorAll('.foil-pack').forEach((p) => {
+    p.querySelector('.fp-top').style.clipPath = teeth(22, 5, false);
+    p.querySelector('.fp-body').style.clipPath = teeth(22, 5, true);
+  });
+
   // ---------- The rip ----------
   const rip = $('rip');
   const ripPack = $('ripPack');
@@ -221,11 +239,14 @@
     // 1. Pack shakes, top tears off, pack drops away.
     ripPack.hidden = false;
     ripPack.className = 'rip-pack';
+    ripPack.querySelector('.foil-pack').style.setProperty('--rc', RARITY_GLOW[rarity]);
     await wait(350);
     ripPack.classList.add('shake');
     await wait(1100);
-    ripPack.classList.add('torn');
-    await wait(650);
+    ripPack.classList.add('tearing');      // tear runs left to right, rarity light leaks out
+    await wait(1150);
+    ripPack.classList.add('torn');         // top flies off, light bursts out
+    await wait(1000);
     ripPack.classList.add('gone');
     await wait(450);
     ripPack.hidden = true;
