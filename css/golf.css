@@ -778,3 +778,72 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
 }
+
+/* ======================= Players page ======================= */
+.page-banner {
+  position: relative; color: var(--cream); text-align: center; padding: 5.5rem 1.5rem 4.5rem; overflow: hidden;
+  background: linear-gradient(180deg, rgba(60,4,8,.55), rgba(60,4,8,.8)), #8a0c14 url("../images/hero.jpg") center 60% / cover no-repeat;
+  border-bottom: 4px solid var(--gold);
+}
+.page-banner .eyebrow { color: var(--gold); }
+.page-banner h1 {
+  font-family: var(--serif); font-weight: 700; font-size: clamp(3.2rem, 9vw, 6rem); line-height: 1; margin: .5rem 0 .6rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8eee8 48%, #e9d6d2 52%, #cdb3ae 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.45));
+}
+.page-banner-sub { font-family: var(--serif); font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: #f1e4d4; }
+
+.players-grid {
+  max-width: 1150px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+}
+.player-card {
+  background: #fff; border: 1px solid #e6dccb; border-top: 5px solid var(--red);
+  box-shadow: 0 10px 26px rgba(94,15,18,.08); overflow: hidden; text-align: center;
+  transition: transform .25s, box-shadow .25s;
+  animation: cardIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms);
+}
+.player-card:hover { transform: translateY(-6px); box-shadow: 0 20px 38px rgba(94,15,18,.16); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(24px); } }
+
+.pc-photo {
+  position: relative; aspect-ratio: 4 / 4.4; overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 10px, transparent 10px 20px),
+    radial-gradient(circle at 50% 35%, #b01a22 0%, #6e0a10 60%, #3e0508 100%);
+  border-bottom: 3px solid var(--gold);
+}
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.player-card:hover .pc-photo img { transform: scale(1.04); }
+.pc-initial {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--serif); font-weight: 700; font-size: 9rem; line-height: 1;
+  background: linear-gradient(180deg, #ffffff 0%, #f1e6cf 55%, #c9a54c 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 #3a0306);
+}
+.pc-hcp {
+  position: absolute; right: 14px; bottom: 14px; width: 74px; height: 74px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--red-deep); border: 2px solid var(--gold); color: var(--cream);
+  box-shadow: 0 6px 16px rgba(0,0,0,.45), inset 0 0 0 4px rgba(201,165,76,.18);
+}
+.pc-hcp span { font: 600 .6rem var(--sans); letter-spacing: .2em; color: var(--gold); }
+.pc-hcp b { font: 700 1.55rem/1 var(--board); }
+.pc-no {
+  position: absolute; left: 14px; top: 14px; font: 600 .72rem var(--board); letter-spacing: .2em;
+  color: var(--cream); background: rgba(0,0,0,.35); border: 1px solid rgba(201,165,76,.6); padding: .25rem .6rem;
+}
+.pc-body { padding: 1.4rem 1.6rem 1.8rem; }
+.pc-name { font-family: var(--serif); font-weight: 700; font-size: 2.2rem; line-height: 1.05; color: var(--ink); }
+.pc-nick { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--red); margin-top: .15rem; }
+.pc-home { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: .35rem; }
+.pc-rule { display: block; width: 50px; height: 2px; background: var(--gold); margin: 1rem auto; }
+.pc-bio { color: #4a3f38; font-size: .95rem; line-height: 1.6; }
+
+@media (max-width: 960px) { .players-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .players-grid { grid-template-columns: 1fr; gap: 1.6rem; max-width: 420px; }
+  .page-banner { padding: 4rem 1.2rem 3.2rem; }
+}
