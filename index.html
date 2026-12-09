@@ -39,22 +39,13 @@
   </defs>
 </svg>
 
-<!-- Top strip -->
-<div class="topbar">
-  <span>December 21 – 23, 2026</span>
-  <span class="topbar-mid">Three Days · Three Courses · One Red Jacket</span>
-  <span>Patrons Only</span>
-</div>
-
 <!-- Header -->
 <header class="header">
   <a href="index.html" class="brand">
-    <svg viewBox="0 0 200 200" class="brand-crest"><use href="#crest"/></svg>
-    <span class="brand-text">
-      <span class="brand-name">The McGangBang</span>
-      <span class="brand-sub">Invitational Golf Tournament</span>
-    </span>
+    <span class="brand-name">McGangBang</span>
+    <span class="brand-sub">Invitational</span>
   </a>
+  <span class="brand-rule" aria-hidden="true"></span>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
     <span></span><span></span><span></span>
   </button>
@@ -69,46 +60,40 @@
 
 <!-- Hero / Countdown -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="hills hills-back"></div>
-    <div class="hills hills-front"></div>
-    <div class="flag">
-      <div class="flag-pole"></div>
-      <div class="flag-cloth"></div>
-    </div>
-  </div>
-
   <div class="hero-inner">
-    <p class="eyebrow reveal">The 1st Annual</p>
-    <h1 class="hero-title reveal">The McGangBang<span class="hero-title-sub">Invitational</span></h1>
-    <p class="hero-tagline reveal"><em>A tradition unlike any other weekend.</em></p>
+    <div class="hero-titles">
+      <p class="eyebrow reveal">The 1st Annual</p>
+      <h1 class="hero-title reveal">The McGangBang</h1>
+      <p class="hero-invitational reveal">Invitational</p>
+      <p class="hero-tagline reveal"><em>A tradition unlike any other weekend.</em></p>
+    </div>
 
     <div class="countdown-wrap reveal" id="countdownWrap">
       <p class="countdown-label">Countdown to the First Tee</p>
 
       <div class="board" id="countdown">
         <div class="board-unit">
-          <div class="tiles" data-unit="days"></div>
+          <div class="digits" data-unit="days"></div>
           <div class="board-caption">Days</div>
         </div>
-        <div class="board-sep">:</div>
+        <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="tiles" data-unit="hours"></div>
+          <div class="digits" data-unit="hours"></div>
           <div class="board-caption">Hours</div>
         </div>
-        <div class="board-sep">:</div>
+        <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="tiles" data-unit="minutes"></div>
+          <div class="digits" data-unit="minutes"></div>
           <div class="board-caption">Minutes</div>
         </div>
-        <div class="board-sep">:</div>
+        <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="tiles" data-unit="seconds"></div>
+          <div class="digits" data-unit="seconds"></div>
           <div class="board-caption">Seconds</div>
         </div>
       </div>
 
-      <p class="countdown-target">Round 1 tees off <strong>Monday, December 21 · 8:00 AM</strong></p>
+      <p class="countdown-target"><span>Round 1 tees off <strong>Monday, December 21 &middot; 8:00 AM</strong></span></p>
     </div>
 
     <div class="live-banner" id="liveBanner" hidden>
