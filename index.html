@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The McGangBang Invitational | A Tradition Unlike Any Other Weekend</title>
+<meta name="description" content="The McGangBang Invitational: three days, three courses, one red jacket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/golf.css">
+</head>
+<body>
+
+<!-- Intro splash -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-crest">
+    <svg viewBox="0 0 200 200" class="crest-svg"><use href="#crest"/></svg>
+  </div>
+</div>
+
+<!-- Reusable crest -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="crest" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="#8e1b1f" stroke="#c9a54c" stroke-width="4"/>
+      <circle cx="100" cy="100" r="84" fill="none" stroke="#f5efe0" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <!-- flagstick -->
+      <line x1="92" y1="48" x2="92" y2="138" stroke="#f5efe0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M94 50 L132 62 L94 76 Z" fill="#f5efe0"/>
+      <!-- beer mug -->
+      <rect x="104" y="100" width="30" height="38" rx="4" fill="#c9a54c"/>
+      <path d="M134 108 h8 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-8" fill="none" stroke="#c9a54c" stroke-width="5"/>
+      <path d="M102 100 q4 -10 12 -4 q6 -8 14 -2 q8 -4 9 6 z" fill="#f5efe0"/>
+      <!-- green -->
+      <ellipse cx="100" cy="142" rx="50" ry="8" fill="#f5efe0" opacity=".9"/>
+      <circle cx="92" cy="140" r="3" fill="#8e1b1f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Top strip -->
+<div class="topbar">
+  <span>December 21 – 23, 2026</span>
+  <span class="topbar-mid">Three Days · Three Courses · One Red Jacket</span>
+  <span>Patrons Only</span>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 200 200" class="brand-crest"><use href="#crest"/></svg>
+    <span class="brand-text">
+      <span class="brand-name">The McGangBang</span>
+      <span class="brand-sub">Invitational Golf Tournament</span>
+    </span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav" id="nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="#" class="soon">Leaderboard</a>
+    <a href="#" class="soon">Players</a>
+    <a href="#courses">Courses</a>
+    <a href="#clubhouse">Clubhouse</a>
+  </nav>
+</header>
+
+<!-- Hero / Countdown -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hills hills-back"></div>
+    <div class="hills hills-front"></div>
+    <div class="flag">
+      <div class="flag-pole"></div>
+      <div class="flag-cloth"></div>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="eyebrow reveal">The 1st Annual</p>
+    <h1 class="hero-title reveal">The McGangBang<span class="hero-title-sub">Invitational</span></h1>
+    <p class="hero-tagline reveal"><em>A tradition unlike any other weekend.</em></p>
+
+    <div class="countdown-wrap reveal" id="countdownWrap">
+      <p class="countdown-label">Countdown to the First Tee</p>
+
+      <div class="board" id="countdown">
+        <div class="board-unit">
+          <div class="tiles" data-unit="days"></div>
+          <div class="board-caption">Days</div>
+        </div>
+        <div class="board-sep">:</div>
+        <div class="board-unit">
+          <div class="tiles" data-unit="hours"></div>
+          <div class="board-caption">Hours</div>
+        </div>
+        <div class="board-sep">:</div>
+        <div class="board-unit">
+          <div class="tiles" data-unit="minutes"></div>
+          <div class="board-caption">Minutes</div>
+        </div>
+        <div class="board-sep">:</div>
+        <div class="board-unit">
+          <div class="tiles" data-unit="seconds"></div>
+          <div class="board-caption">Seconds</div>
+        </div>
+      </div>
+
+      <p class="countdown-target">Round 1 tees off <strong>Monday, December 21 · 8:00 AM</strong></p>
+    </div>
+
+    <div class="live-banner" id="liveBanner" hidden>
+      <p class="eyebrow">Fore!</p>
+      <h2>The Tournament Is Underway</h2>
+      <a href="#" class="btn">View the Leaderboard</a>
+    </div>
+  </div>
+</section>
+
+<!-- Course schedule -->
+<section class="section" id="courses">
+  <div class="section-head">
+    <p class="eyebrow dark">The Schedule</p>
+    <h2>Three Rounds. Three Courses.</h2>
+    <p class="section-sub">Play one, play all three. Every course has its own leaderboard.</p>
+  </div>
+
+  <div class="rounds">
+    <article class="round-card">
+      <div class="round-num">Round 1</div>
+      <div class="round-date">Monday · Dec 21</div>
+      <h3>Course TBD</h3>
+      <dl class="round-stats">
+        <div><dt>Par</dt><dd>72</dd></div>
+        <div><dt>Holes</dt><dd>18</dd></div>
+        <div><dt>Tee Time</dt><dd>8:00 AM</dd></div>
+      </dl>
+    </article>
+    <article class="round-card">
+      <div class="round-num">Round 2</div>
+      <div class="round-date">Tuesday · Dec 22</div>
+      <h3>Course TBD</h3>
+      <dl class="round-stats">
+        <div><dt>Par</dt><dd>72</dd></div>
+        <div><dt>Holes</dt><dd>18</dd></div>
+        <div><dt>Tee Time</dt><dd>TBD</dd></div>
+      </dl>
+    </article>
+    <article class="round-card">
+      <div class="round-num">Round 3</div>
+      <div class="round-date">Wednesday · Dec 23</div>
+      <h3>Course TBD</h3>
+      <dl class="round-stats">
+        <div><dt>Par</dt><dd>72</dd></div>
+        <div><dt>Holes</dt><dd>18</dd></div>
+        <div><dt>Tee Time</dt><dd>TBD</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<!-- Leaderboard preview -->
+<section class="section section-cream">
+  <div class="section-head">
+    <p class="eyebrow dark">Leaderboard</p>
+    <h2>Scores Post Here on Day One</h2>
+  </div>
+  <div class="lb-preview">
+    <div class="lb-head">
+      <span>Pos</span><span>Player</span><span>To Par</span><span>Thru</span>
+    </div>
+    <div class="lb-row"><span>—</span><span>Player One</span><span class="even">E</span><span>—</span></div>
+    <div class="lb-row"><span>—</span><span>Player Two</span><span class="even">E</span><span>—</span></div>
+    <div class="lb-row"><span>—</span><span>Player Three</span><span class="even">E</span><span>—</span></div>
+    <div class="lb-row"><span>—</span><span>Player Four</span><span class="even">E</span><span>—</span></div>
+  </div>
+</section>
+
+<!-- Clubhouse teaser -->
+<section class="section section-dark" id="clubhouse">
+  <div class="clubhouse">
+    <div class="clubhouse-copy">
+      <p class="eyebrow">The Clubhouse</p>
+      <h2>Rip a Pack. Find Your Beer.</h2>
+      <p>Every player gets a pack of McGangBang trading cards. Tear it open to see which beer
+        you're getting, from Common all the way to Legendary.</p>
+      <span class="btn btn-ghost">Opening Soon</span>
+    </div>
+    <div class="pack-stage">
+      <div class="pack" id="pack">
+        <div class="pack-shine"></div>
+        <svg viewBox="0 0 200 200" class="pack-crest"><use href="#crest"/></svg>
+        <div class="pack-title">McGangBang</div>
+        <div class="pack-sub">Series 1 · 2026</div>
+        <div class="pack-count">5 Cards</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <svg viewBox="0 0 200 200" class="footer-crest"><use href="#crest"/></svg>
+  <p>The McGangBang Invitational · Est. 2026</p>
+  <p class="fine">A parody tournament among friends. Not affiliated with any actual golf club, which is probably for the best.</p>
+</footer>
+
+<script src="js/countdown.js"></script>
+</body>
+</html>
