@@ -301,6 +301,13 @@ a { color: inherit; text-decoration: none; }
 .round-num { font-family: var(--board); font-size: 1rem; letter-spacing: .2em; text-transform: uppercase; color: var(--red); }
 .round-date { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
 .round-card h3 { font-family: var(--serif); font-size: 1.9rem; margin: .9rem 0 1.2rem; color: var(--ink); }
+.round-card h3:has(+ .round-nick) { margin-bottom: .15rem; }
+.round-nick { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--red); margin: 0 0 1.1rem; }
+.round-mix { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+.round-mix span { font: 600 .72rem var(--sans); letter-spacing: .04em; color: var(--red-deep);
+  background: var(--cream); border: 1px solid #e6dccb; border-radius: 999px; padding: .3rem .75rem; }
+.round-mix b { font-family: var(--board); font-size: .85rem; color: var(--red); margin-right: .15rem; }
+.round-tbd .round-mix span { background: transparent; border-style: dashed; color: var(--muted); }
 .round-stats { display: flex; justify-content: center; gap: 1.6rem; border-top: 1px solid #eee3d2; padding-top: 1.1rem; }
 .round-stats dt { font-size: .65rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .round-stats dd { font-family: var(--board); font-size: 1.4rem; color: var(--red-deep); }
