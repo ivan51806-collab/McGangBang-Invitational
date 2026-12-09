@@ -8,42 +8,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="stylesheet" href="css/golf.css">
 </head>
 <body>
 
 <!-- Intro splash -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-crest">
-    <svg viewBox="0 0 200 200" class="crest-svg"><use href="#crest"/></svg>
+  <div class="intro-stage">
+    <div class="intro-glow"></div>
+    <img src="images/logo.jpg" alt="" class="intro-logo logo-badge">
+    <div class="intro-word">
+      <span class="intro-name">McGangBang</span>
+      <span class="intro-sub">Invitational</span>
+    </div>
   </div>
 </div>
-
-<!-- Reusable crest -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="crest" viewBox="0 0 200 200">
-      <circle cx="100" cy="100" r="96" fill="#8e1b1f" stroke="#c9a54c" stroke-width="4"/>
-      <circle cx="100" cy="100" r="84" fill="none" stroke="#f5efe0" stroke-width="1.5" stroke-dasharray="2 4"/>
-      <!-- flagstick -->
-      <line x1="92" y1="48" x2="92" y2="138" stroke="#f5efe0" stroke-width="4" stroke-linecap="round"/>
-      <path d="M94 50 L132 62 L94 76 Z" fill="#f5efe0"/>
-      <!-- beer mug -->
-      <rect x="104" y="100" width="30" height="38" rx="4" fill="#c9a54c"/>
-      <path d="M134 108 h8 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-8" fill="none" stroke="#c9a54c" stroke-width="5"/>
-      <path d="M102 100 q4 -10 12 -4 q6 -8 14 -2 q8 -4 9 6 z" fill="#f5efe0"/>
-      <!-- green -->
-      <ellipse cx="100" cy="142" rx="50" ry="8" fill="#f5efe0" opacity=".9"/>
-      <circle cx="92" cy="140" r="3" fill="#8e1b1f"/>
-    </symbol>
-  </defs>
-</svg>
 
 <!-- Header -->
 <header class="header">
   <a href="index.html" class="brand">
-    <span class="brand-name">McGangBang</span>
-    <span class="brand-sub">Invitational</span>
+    <img src="images/logo.jpg" alt="McGangBang Invitational logo" class="brand-logo logo-badge">
+    <span class="brand-text">
+      <span class="brand-name">McGangBang</span>
+      <span class="brand-sub">Invitational</span>
+    </span>
   </a>
   <span class="brand-rule" aria-hidden="true"></span>
   <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
@@ -176,7 +166,7 @@
     <div class="pack-stage">
       <div class="pack" id="pack">
         <div class="pack-shine"></div>
-        <svg viewBox="0 0 200 200" class="pack-crest"><use href="#crest"/></svg>
+        <img src="images/logo.jpg" alt="" class="pack-logo logo-badge">
         <div class="pack-title">McGangBang</div>
         <div class="pack-sub">Series 1 · 2026</div>
         <div class="pack-count">5 Cards</div>
@@ -186,7 +176,7 @@
 </section>
 
 <footer class="footer">
-  <svg viewBox="0 0 200 200" class="footer-crest"><use href="#crest"/></svg>
+  <img src="images/logo.jpg" alt="" class="footer-logo logo-badge">
   <p>The McGangBang Invitational · Est. 2026</p>
   <p class="fine">A parody tournament among friends. Not affiliated with any actual golf club, which is probably for the best.</p>
 </footer>
