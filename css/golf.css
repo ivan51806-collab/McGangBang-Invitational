@@ -161,6 +161,7 @@ a { color: inherit; text-decoration: none; }
     radial-gradient(ellipse 55% 30% at 50% 26%, rgba(40,0,4,.35), transparent 70%),
     radial-gradient(ellipse 60% 35% at 50% 72%, rgba(70,0,6,.35), transparent 75%);
 }
+.hero-stage { display: contents; }
 .hero-inner {
   position: relative; text-align: center; max-width: 1100px; width: 100%;
   display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2.5rem, 9vh, 7rem);
@@ -377,6 +378,53 @@ a { color: inherit; text-decoration: none; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
 /* ---------- Responsive ---------- */
+/* ---------- Desktop: pin title + countdown to the artwork ----------
+   The stage is sized like background "cover" and keeps the image's shape,
+   so text, flag and bunker scale together on any monitor. Sizes use cqw
+   (percent of the stage width) and positions use percent of its height. */
+@media (min-width: 861px) and (min-aspect-ratio: 5/4) {
+  .hero {
+    display: block; padding: 0; min-height: 0;
+    height: calc(100vh - 88px); height: calc(100svh - 88px);
+    background: #3a0306 url("../images/hero.jpg") center / cover no-repeat;
+    container-type: size;
+  }
+  .hero::before { display: none; }
+  .hero-stage {
+    display: block; position: absolute; left: 50%; top: 50%;
+    /* same box as the cover background; on ultrawide screens it stops growing
+       so the top and bottom lines are never cropped */
+    width: min(max(100cqw, 100cqh * 1672 / 941), 100cqh * 1672 / 941 * 1.12);
+    aspect-ratio: 1672 / 941;
+    translate: -50% -50%;
+    container-type: inline-size;
+  }
+  .hero-stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 32% 18% at 50% 27%, rgba(35,0,3,.4), transparent 75%),
+      radial-gradient(ellipse 36% 20% at 50% 67%, rgba(35,0,3,.45), transparent 75%);
+  }
+  .hero-inner { position: absolute; inset: 0; max-width: none; display: block; }
+  .hero-titles { position: absolute; left: 0; right: 0; top: 13%; }
+  .countdown-wrap, .live-banner { position: absolute; left: 0; right: 0; top: 52%; margin: 0; }
+
+  .hero .eyebrow { font-size: 1.05cqw; }
+  .hero-title { font-size: 6.6cqw; margin: .45cqw 0 .35cqw; }
+  .hero-invitational { font-size: 2.6cqw; }
+  .hero-tagline { font-size: 1.85cqw; margin-top: .55cqw; }
+
+  .countdown-label { font-size: 1.85cqw; margin-bottom: .9cqw; }
+  .board { gap: 2.6cqw; }
+  .tile { font-size: 7.4cqw; }
+  .board-sep { margin-top: 3.1cqw; gap: 1.25cqw; }
+  .board-sep::before, .board-sep::after { width: .75cqw; height: .75cqw; }
+  .board-caption { font-size: 1.05cqw; margin-top: .45cqw; }
+  .countdown-target { font-size: 1.3cqw; margin-top: 2cqw; gap: 1.3cqw; }
+  .countdown-target::before, .countdown-target::after { flex-basis: 10cqw; }
+  .live-banner h2 { font-size: 4.5cqw; }
+}
+
 @media (max-width: 860px) {
   .brand-rule { display: none; }
   .hero {
