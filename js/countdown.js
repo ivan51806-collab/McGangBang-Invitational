@@ -89,15 +89,3 @@ timer = setInterval(tick, 1000);
 const toggle = document.getElementById('menuToggle');
 const nav = document.getElementById('nav');
 toggle.addEventListener('click', () => nav.classList.toggle('open'));
-
-// Card pack tilts toward the cursor
-const pack = document.getElementById('pack');
-if (pack) {
-  pack.addEventListener('mousemove', (e) => {
-    const r = pack.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    pack.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
-  });
-  pack.addEventListener('mouseleave', () => { pack.style.transform = ''; });
-}

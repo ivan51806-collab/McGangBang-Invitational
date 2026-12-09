@@ -161,22 +161,82 @@
   <div class="clubhouse">
     <div class="clubhouse-copy">
       <p class="eyebrow">The Clubhouse</p>
-      <h2>Rip a Pack. Find Your Beer.</h2>
-      <p>Every player gets a pack of McGangBang trading cards. Tear it open to see which beer
-        you're getting, from Common all the way to Legendary.</p>
-      <span class="btn btn-ghost">Opening Soon</span>
-    </div>
-    <div class="pack-stage">
-      <div class="pack" id="pack">
-        <div class="pack-shine"></div>
-        <img src="images/logo.jpg" alt="" class="pack-logo logo-badge">
-        <div class="pack-title">McGangBang</div>
-        <div class="pack-sub">Series 1 · 2026</div>
-        <div class="pack-count">5 Cards</div>
+      <h2>Rip a Pack. Find Your Can.</h2>
+      <p>Every player gets one McGangBang pack. Tear it open to see which VMC tall can
+        you're drinking, from Common all the way to Legendary. One pack per player, no re-rolls.</p>
+      <div class="clubhouse-actions">
+        <button class="btn" id="openPackBtn" type="button">Open Your Pack</button>
+        <button class="btn-link" id="oddsBtn" type="button">Odds</button>
       </div>
     </div>
+    <div class="pack-stage">
+      <button class="pack" id="pack" type="button" aria-label="Open your pack">
+        <span class="pack-shine"></span>
+        <img src="images/logo.jpg" alt="" class="pack-logo logo-badge">
+        <span class="pack-title">McGangBang</span>
+        <span class="pack-sub">Series 1 &middot; 2026</span>
+        <span class="pack-count">1 Tall Can</span>
+      </button>
+      <p class="pack-hint">Tap the pack to open</p>
+    </div>
+  </div>
+
+  <div class="pulls">
+    <h3 class="pulls-title">The Pulls</h3>
+    <ul class="pulls-list" id="pullsList"><li class="pulls-empty">Loading&hellip;</li></ul>
   </div>
 </section>
+
+<!-- Name prompt -->
+<div class="modal" id="nameModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <form class="modal-card" id="nameForm" autocomplete="off">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <img src="images/logo.jpg" alt="" class="modal-logo logo-badge">
+    <h3>Who's Opening?</h3>
+    <p>Enter your first name to rip your pack.</p>
+    <input id="nameInput" name="name" type="text" placeholder="First name" autocapitalize="words" spellcheck="false" required>
+    <p class="modal-error" id="nameError" hidden></p>
+    <button class="btn" type="submit" id="nameSubmit">Rip It Open</button>
+  </form>
+</div>
+
+<!-- Odds -->
+<div class="modal" id="oddsModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card odds-card">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <h3>Pack Odds</h3>
+    <p class="odds-sub">Series 1 &middot; 1 can per pack</p>
+    <table class="odds-table">
+      <thead><tr><th>Can</th><th>Rarity</th><th>Odds</th></tr></thead>
+      <tbody id="oddsBody"><tr><td colspan="3">Loading&hellip;</td></tr></tbody>
+    </table>
+    <p class="odds-fine">Odds are per pack. Not responsible for hangovers.</p>
+  </div>
+</div>
+
+<!-- Pack opening stage -->
+<div class="rip" id="rip" hidden>
+  <div class="rip-rays"></div>
+  <div class="rip-inner">
+    <div class="rip-pack" id="ripPack">
+      <div class="rip-pack-top"><span></span></div>
+      <div class="rip-pack-body">
+        <img src="images/logo.jpg" alt="" class="pack-logo logo-badge">
+        <span class="pack-title">McGangBang</span>
+        <span class="pack-sub">Series 1 &middot; 2026</span>
+      </div>
+    </div>
+    <div class="reel" id="reel"></div>
+    <div class="rip-result" id="ripResult" hidden>
+      <p class="rip-rarity" id="ripRarity"></p>
+      <h3 id="ripHeadline"></h3>
+      <p class="rip-note" id="ripNote"></p>
+      <button class="btn" type="button" id="ripDone">Done</button>
+    </div>
+  </div>
+</div>
 
 <footer class="footer">
   <img src="images/logo.jpg" alt="" class="footer-logo logo-badge">
@@ -185,5 +245,7 @@
 </footer>
 
 <script src="js/countdown.js"></script>
+<script src="js/config.js"></script>
+<script src="js/packs.js"></script>
 </body>
 </html>
