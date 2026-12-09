@@ -301,16 +301,18 @@ a { color: inherit; text-decoration: none; }
   .brand-rule { display: none; }
   .hero {
     background-image: url("../images/hero-mobile.jpg");
-    background-position: center top;
-    /* the flag sits in the top-right of the phone artwork (bottom of the pin at ~36% of its width) */
-    padding: calc(36vw + .25rem) 1rem 2rem;
+    background-color: #2a0204;
+    /* centre the flag + green (at ~44% down the artwork) in the middle of the screen */
+    background-position: center calc(50% + 11.3vw);
+    padding: 1.5rem 1rem;
   }
   .hero::before {
     background:
-      radial-gradient(ellipse 100% 22% at 50% 40%, rgba(45,0,4,.45), transparent 80%),
-      radial-gradient(ellipse 110% 30% at 50% 78%, rgba(45,0,4,.45), transparent 85%);
+      radial-gradient(ellipse 100% 22% at 50% 22%, rgba(45,0,4,.45), transparent 80%),
+      radial-gradient(ellipse 110% 26% at 50% 78%, rgba(45,0,4,.55), transparent 85%);
   }
-  .hero-inner { gap: clamp(2.5rem, 8svh, 4.5rem); justify-content: flex-start; }
+  /* the gap leaves room for the flag and green between title and countdown */
+  .hero-inner { justify-content: center; gap: calc(28vw + 2.5rem); }
   .countdown-target::before, .countdown-target::after { display: none; }
   .menu-toggle { display: block; }
   .nav {
