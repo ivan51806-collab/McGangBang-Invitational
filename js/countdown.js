@@ -1,6 +1,11 @@
-// First tee: Monday, December 21, 2026 at 8:00 AM (viewer's local time).
-// Change this one line if the tee time moves.
-const FIRST_TEE = new Date(2026, 11, 21, 8, 0, 0);
+// One countdown per tournament day, each to midnight (viewer's local time).
+// When one runs out, the next one takes over. After Day 3 begins, the
+// "Final Round Is Underway" banner shows instead.
+const DAYS = [
+  { label: 'Countdown to Day 1', target: 'Round 1 &middot; <strong>Monday, December 21</strong>',    at: new Date(2026, 11, 21) },
+  { label: 'Countdown to Day 2', target: 'Round 2 &middot; <strong>Tuesday, December 22</strong>',   at: new Date(2026, 11, 22) },
+  { label: 'Countdown to Day 3', target: 'Round 3 &middot; <strong>Wednesday, December 23</strong>', at: new Date(2026, 11, 23) },
+];
 
 const units = {
   days: document.querySelector('[data-unit="days"]'),
@@ -50,18 +55,27 @@ function launchConfetti() {
 }
 
 let timer;
+let current = null;
 function tick() {
-  const diff = FIRST_TEE - new Date();
+  const now = new Date();
+  const next = DAYS.find(d => d.at > now);
 
-  if (diff <= 0) {
+  if (!next) {
     clearInterval(timer);
     document.getElementById('countdownWrap').hidden = true;
     document.getElementById('liveBanner').hidden = false;
-    launchConfetti();
+    if (current) launchConfetti();   // only celebrate if they watched it hit zero
     return;
   }
 
-  const s = Math.floor(diff / 1000);
+  if (next !== current) {
+    if (current) launchConfetti();   // a day just started while the page was open
+    current = next;
+    document.getElementById('countdownLabel').textContent = next.label;
+    document.getElementById('countdownTarget').innerHTML = next.target;
+  }
+
+  const s = Math.floor((next.at - now) / 1000);
   setTiles(units.days, Math.floor(s / 86400), 2);
   setTiles(units.hours, Math.floor((s % 86400) / 3600), 2);
   setTiles(units.minutes, Math.floor((s % 3600) / 60), 2);
