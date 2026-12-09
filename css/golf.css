@@ -337,7 +337,7 @@ a { color: inherit; text-decoration: none; }
   background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: var(--cream);
   transform-style: preserve-3d; transition: transform .15s ease-out;
   animation: float 4s ease-in-out infinite;
-  --pw: 240px; --ph: 360px;
+  --pw: 220px; --ph: 330px;
 }
 @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
 @keyframes shine { 0% { transform: translateX(-70%); } 55%,100% { transform: translateX(70%); } }
@@ -361,7 +361,7 @@ a { color: inherit; text-decoration: none; }
 }
 .fp-top { top: 0; height: var(--seal); transform-origin: 100% 100%; z-index: 2; }
 .fp-body { top: var(--seal); bottom: 0; z-index: 1; background-position: 0 calc(var(--ph, 360px) * -.13); overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 8%; }
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 20%; }
 
 /* crimped seals: ridged texture */
 .fp-crimp {
@@ -405,9 +405,9 @@ a { color: inherit; text-decoration: none; }
   position: absolute; bottom: 9%; left: 50%; translate: -50% 0;
   display: flex; flex-direction: column; align-items: center; gap: 1px;
   background: var(--gold); color: #3a0306; padding: 3px 5px 5px; border-radius: 2px 2px 0 0;
-  font: 600 6px/1.1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  font: 600 calc(var(--pw, 240px) * .025)/1.1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
 }
-.fp-tag b { font: 700 8px var(--board); letter-spacing: .1em; }
+.fp-tag b { font: 700 calc(var(--pw, 240px) * .034) var(--board); letter-spacing: .1em; }
 .fp-tag i { font-style: normal; }
 
 /* the glowing tear line and the light that escapes */
@@ -638,6 +638,7 @@ a { color: inherit; text-decoration: none; }
   .card-name { font-size: .85rem; }
   .reel { height: 240px; }
   .rip-pack { --pw: 210px; --ph: 315px; }
+  .pack { --pw: 180px; --ph: 270px; }
   .pull { grid-template-columns: 1fr auto; row-gap: .4rem; }
   .pull .rarity-pill { grid-column: 2; justify-self: end; }
   .pull-can { grid-column: 1 / -1; grid-row: 2; }
