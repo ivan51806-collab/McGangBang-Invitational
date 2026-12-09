@@ -5,18 +5,18 @@
 
   // Card art for each can. Colors only; the result always comes from the database.
   const CANS = {
-    margarita: { name: 'Margarita',        rarity: 'Common',    no: 1, c1: '#c6e85a', c2: '#3c7a1c', ink: '#21400e', fruit: 'lime' },
-    paloma:    { name: 'Paloma',           rarity: 'Common',    no: 2, c1: '#ffa38f', c2: '#d6336c', ink: '#5c0f2a', fruit: 'grapefruit' },
+    margarita: { name: 'Margarita',        rarity: 'Epic',      no: 5, c1: '#c6e85a', c2: '#3c7a1c', ink: '#21400e', fruit: 'lime' },
+    paloma:    { name: 'Paloma',           rarity: 'Common',    no: 1, c1: '#ffa38f', c2: '#d6336c', ink: '#5c0f2a', fruit: 'grapefruit' },
     pepino:    { name: 'Pepino Limón',     rarity: 'Rare',      no: 3, c1: '#a6e6bf', c2: '#1f8a55', ink: '#0d3d25', fruit: 'cucumber' },
     jamaica:   { name: 'Jamaica Hibiscus', rarity: 'Rare',      no: 4, c1: '#f06aa0', c2: '#7a0f45', ink: '#3d0522', fruit: 'flower' },
-    tamarindo: { name: 'Tamarindo',        rarity: 'Epic',      no: 5, c1: '#e0a060', c2: '#7a3d10', ink: '#3a1a04', fruit: 'pod' },
+    tamarindo: { name: 'Tamarindo',        rarity: 'Common',    no: 2, c1: '#e0a060', c2: '#7a3d10', ink: '#3a1a04', fruit: 'pod' },
     mangonada: { name: 'Mangonada',        rarity: 'Legendary', no: 6, c1: '#ffd34d', c2: '#f06a12', ink: '#6b1d00', fruit: 'mango' },
   };
   // Fallback public odds (replaced by the database's numbers when it loads).
   let odds = [
-    { can_id: 'margarita', percent: 25 }, { can_id: 'paloma', percent: 25 },
+    { can_id: 'paloma', percent: 25 },    { can_id: 'tamarindo', percent: 25 },
     { can_id: 'pepino', percent: 18 },    { can_id: 'jamaica', percent: 15 },
-    { can_id: 'tamarindo', percent: 10 }, { can_id: 'mangonada', percent: 7 },
+    { can_id: 'margarita', percent: 10 }, { can_id: 'mangonada', percent: 7 },
   ];
 
   // ---------- Database calls ----------
@@ -109,6 +109,7 @@
   const nameInput = $('nameInput');
   const nameError = $('nameError');
   const nameSubmit = $('nameSubmit');
+  let lastName = '';
 
   function askName() {
     nameError.hidden = true;
@@ -123,6 +124,7 @@
     e.preventDefault();
     const name = nameInput.value.trim();
     if (!name) return;
+    lastName = name;
     nameSubmit.disabled = true;
     nameSubmit.textContent = 'Checking…';
     nameError.hidden = true;
@@ -168,7 +170,7 @@
         if (!r.can_id) return `<li class="pull sealed"><span class="pull-name">${r.player_name}</span><span class="pull-can">Sealed</span></li>`;
         const c = CANS[r.can_id];
         return `<li class="pull" style="--c1:${c.c1};--c2:${c.c2}">
-          <span class="pull-name">${r.player_name}</span>
+          <span class="pull-name">${r.player_name}<small class="pull-count">${r.pull_count} ${r.pull_count === 1 ? 'pack' : 'packs'}</small></span>
           <span class="pull-can"><span class="odds-swatch" style="background:linear-gradient(135deg,${c.c1},${c.c2})"></span>${c.name}</span>
           <span class="rarity-pill rarity-${c.rarity.toLowerCase()}">${c.rarity}</span></li>`;
       }).join('');
@@ -216,15 +218,6 @@
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => rip.classList.add('show'));
 
-    if (pull.already_opened) {
-      // No second rip: just show what they already pulled.
-      ripPack.hidden = true;
-      reel.innerHTML = `<div class="reel-solo">${cardHTML(pull.can_id, 'won')}</div>`;
-      rip.classList.add('landed', `rip-${rarity}`);
-      showResult(pull, c, true);
-      return;
-    }
-
     // 1. Pack shakes, top tears off, pack drops away.
     ripPack.hidden = false;
     ripPack.className = 'rip-pack';
@@ -269,19 +262,31 @@
     if (rarity === 'legendary') confetti(['#ffd34d', '#f06a12', '#fff4c2', '#c9a54c'], 180);
     else if (rarity === 'epic') confetti(['#b06ad9', '#e0a060', '#f5efe0'], 110);
     await wait(500);
-    showResult(pull, c, false);
+    showResult(pull, c);
     loadPulls();
   }
 
-  function showResult(pull, c, again) {
+  function showResult(pull, c) {
     $('ripRarity').textContent = c.rarity;
     $('ripRarity').className = `rip-rarity rarity-pill rarity-${c.rarity.toLowerCase()}`;
     $('ripHeadline').textContent = `${pull.player_name} pulled ${c.name}`;
-    $('ripNote').textContent = again
-      ? 'You already opened your pack. This is your can. No re-rolls.'
+    $('ripNote').textContent = pull.pull_count > 1
+      ? `Pack #${pull.pull_count}. This is your can now. Rip again if you dare.`
       : `Your VMC ${c.name} tall can is waiting at the first tee.`;
+    $('ripAgain').hidden = false;
     ripResult.hidden = false;
   }
+
+  $('ripAgain').addEventListener('click', async () => {
+    $('ripAgain').hidden = true;
+    rip.classList.remove('show');
+    await wait(300);
+    rip.hidden = true; rip.className = 'rip'; reel.classList.remove('show');
+    try {
+      const rows = await rpc('open_pack', { p_code: lastName });
+      runRip(rows[0]);
+    } catch (_) { document.body.style.overflow = ''; askName(); }
+  });
 
   $('ripDone').addEventListener('click', () => {
     rip.classList.remove('show');

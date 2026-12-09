@@ -567,6 +567,9 @@ a { color: inherit; text-decoration: none; }
 .rip-result h3 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: .7rem 0 .4rem; }
 .rip-note { color: #e7d9c6; margin-bottom: 1.4rem; }
 .rip-result .btn { border: 0; cursor: pointer; font-family: var(--sans); min-width: 180px; }
+.rip-buttons { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.rip-result .btn-outline { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.pull-count { display: block; font: 500 .62rem var(--sans); letter-spacing: .16em; color: var(--gold); opacity: .85; margin-top: .15rem; }
 .rip-rarity { font-size: .78rem; padding: .4rem .9rem; }
 
 @media (max-width: 520px) {

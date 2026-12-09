@@ -5,10 +5,10 @@
 --   * The website can only call the three functions at the bottom.
 --     It can't read or change any table directly.
 --   * Player codes are stored hashed, never as plain text.
---   * Each player can open one pack. The can is drawn inside the database
---     using the odds in `cans` (or that player's own odds in `player_odds`).
---   * Re-entering a code shows the same can again. To give someone a fresh
---     pack, delete their row from `pulls` in the Table Editor.
+--   * Players can rip as many packs as they like. Each pull is drawn inside
+--     the database using the odds in `cans` (or that player's own odds in
+--     `player_odds`), and their most recent pull is the one on the board.
+--   * Safe to run again: it updates everything in place.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -37,11 +37,14 @@ create table if not exists public.player_odds (
   primary key (player_id, can_id)
 );
 
+-- One row per player: their latest pull, plus how many packs they've ripped.
 create table if not exists public.pulls (
-  player_id  bigint primary key references public.players(id) on delete cascade,
-  can_id     text not null references public.cans(id),
-  opened_at  timestamptz not null default now()
+  player_id   bigint primary key references public.players(id) on delete cascade,
+  can_id      text not null references public.cans(id),
+  opened_at   timestamptz not null default now(),
+  pull_count  int not null default 1
 );
+alter table public.pulls add column if not exists pull_count int not null default 1;
 
 -- Lock every table: no direct access from the website at all.
 alter table public.cans        enable row level security;
@@ -54,11 +57,11 @@ revoke all on public.cans, public.players, public.player_odds, public.pulls from
 -- weight = relative chance. These add up to 100, so they read as percentages.
 
 insert into public.cans (id, name, rarity, weight, sort) values
-  ('margarita', 'Margarita',        'Common',    25, 1),
-  ('paloma',    'Paloma',           'Common',    25, 2),
+  ('paloma',    'Paloma',           'Common',    25, 1),
+  ('tamarindo', 'Tamarindo',        'Common',    25, 2),
   ('pepino',    'Pepino Limón',     'Rare',      18, 3),
   ('jamaica',   'Jamaica Hibiscus', 'Rare',      15, 4),
-  ('tamarindo', 'Tamarindo',        'Epic',      10, 5),
+  ('margarita', 'Margarita',        'Epic',      10, 5),
   ('mangonada', 'Mangonada',        'Legendary',  7, 6)
 on conflict (id) do update
   set name = excluded.name, rarity = excluded.rarity, weight = excluded.weight, sort = excluded.sort;
@@ -77,9 +80,10 @@ as $$
   order by c.sort;
 $$;
 
--- Open a pack. Returns the can (drawing it the first time).
-create or replace function public.open_pack(p_code text)
-returns table (player_name text, can_id text, can_name text, rarity text, already_opened boolean)
+-- Rip a pack: draws a can every time and saves it as the player's latest pull.
+drop function if exists public.open_pack(text);
+create function public.open_pack(p_code text)
+returns table (player_name text, can_id text, can_name text, rarity text, pull_count int)
 language plpgsql volatile security definer
 set search_path = public, extensions
 as $$
@@ -88,7 +92,7 @@ declare
   v_can     text;
   v_total   numeric;
   v_roll    numeric;
-  v_custom  boolean;
+  v_count   int;
 begin
   select * into v_player
   from players p
@@ -98,21 +102,8 @@ begin
     raise exception 'Invalid code' using errcode = 'P0001';
   end if;
 
-  -- One open at a time per player, so two taps can't draw twice.
-  perform pg_advisory_xact_lock(v_player.id);
-
-  select pu.can_id into v_can from pulls pu where pu.player_id = v_player.id;
-  if found then
-    return query
-      select v_player.name, c.id, c.name, c.rarity, true
-      from cans c where c.id = v_can;
-    return;
-  end if;
-
-  v_custom := exists (select 1 from player_odds po where po.player_id = v_player.id and po.weight > 0);
-
-  if v_custom then
-    select sum(po.weight) into v_total from player_odds po where po.player_id = v_player.id;
+  if exists (select 1 from player_odds po where po.player_id = v_player.id and po.weight > 0) then
+    select sum(po.weight) into v_total from player_odds po where po.player_id = v_player.id and po.weight > 0;
     v_roll := random() * v_total;
     select t.can_id into v_can from (
       select po.can_id, sum(po.weight) over (order by po.can_id) as cum
@@ -120,7 +111,7 @@ begin
     ) t
     where t.cum > v_roll order by t.cum limit 1;
   else
-    select sum(c.weight) into v_total from cans c;
+    select sum(c.weight) into v_total from cans c where c.weight > 0;
     v_roll := random() * v_total;
     select t.id into v_can from (
       select c.id, sum(c.weight) over (order by c.sort, c.id) as cum
@@ -129,25 +120,30 @@ begin
     where t.cum > v_roll order by t.cum limit 1;
   end if;
 
-  insert into pulls (player_id, can_id) values (v_player.id, v_can);
+  insert into pulls as pu (player_id, can_id, opened_at, pull_count)
+  values (v_player.id, v_can, now(), 1)
+  on conflict (player_id) do update
+    set can_id = excluded.can_id, opened_at = now(), pull_count = pu.pull_count + 1
+  returning pu.pull_count into v_count;
 
   return query
-    select v_player.name, c.id, c.name, c.rarity, false
+    select v_player.name, c.id, c.name, c.rarity, v_count
     from cans c where c.id = v_can;
 end;
 $$;
 
 -- Everyone's results, for the pulls board. Unopened packs show no can.
-create or replace function public.get_pulls()
-returns table (player_name text, can_id text, can_name text, rarity text, opened_at timestamptz)
+drop function if exists public.get_pulls();
+create function public.get_pulls()
+returns table (player_name text, can_id text, can_name text, rarity text, opened_at timestamptz, pull_count int)
 language sql stable security definer
 set search_path = public
 as $$
-  select p.name, c.id, c.name, c.rarity, pu.opened_at
+  select p.name, c.id, c.name, c.rarity, pu.opened_at, coalesce(pu.pull_count, 0)
   from players p
   left join pulls pu on pu.player_id = p.id
   left join cans c on c.id = pu.can_id
-  order by pu.opened_at nulls last, p.name;
+  order by pu.opened_at desc nulls last, p.name;
 $$;
 
 revoke all on function public.get_odds(), public.open_pack(text), public.get_pulls() from public;
