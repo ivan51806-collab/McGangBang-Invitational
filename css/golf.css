@@ -26,12 +26,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Intro splash ---------- */
 .intro {
-  position: fixed; inset: 0; z-index: 100;
-  background: radial-gradient(circle at 50% 45%, #6a0d14 0%, #2a0204 70%);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 100vh; height: 100svh;   /* only the visible screen, not behind phone toolbars */
+  background: radial-gradient(circle at 50% 40%, #6a0d14 0%, #2a0204 70%);
   display: grid; place-items: center;
-  animation: introOut .6s ease 2.3s forwards;
+  animation: introOut .6s ease 2.6s forwards;
 }
-.intro-stage { position: relative; display: flex; flex-direction: column; align-items: center; }
+.intro-stage { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -14svh; }
 .intro-glow {
   position: absolute; top: 50px; left: 50%; width: 320px; height: 320px; margin-left: -160px; margin-top: -60px;
   border-radius: 50%; background: radial-gradient(circle, rgba(201,165,76,.45), transparent 65%);
@@ -65,10 +66,10 @@ a { color: inherit; text-decoration: none; }
 
 /* Golf ball bouncing across the loading screen */
 .ball-track {
-  position: absolute; left: 0; top: 88%; width: 0; height: 0;
-  animation: ballAcross 2.1s linear .15s both;
+  position: absolute; left: 0; top: 80%; width: 0; height: 0;
+  animation: ballAcross 2.4s linear .15s both;
 }
-.ball-hop { position: absolute; left: 0; bottom: 0; animation: ballBounce 2.1s .15s both; }
+.ball-hop { position: absolute; left: 0; bottom: 0; animation: ballBounce 2.4s .15s both; }
 .golf-ball {
   width: clamp(22px, 5vw, 30px); height: clamp(22px, 5vw, 30px); border-radius: 50%;
   margin: 0 0 0 -15px;
@@ -82,27 +83,30 @@ a { color: inherit; text-decoration: none; }
 .ball-shadow {
   position: absolute; left: -14px; top: 2px; width: 28px; height: 6px; border-radius: 50%;
   background: rgba(0,0,0,.45); filter: blur(2px);
-  animation: shadowPulse 2.1s .15s both;
+  animation: shadowPulse 2.4s .15s both;
 }
 @keyframes ballAcross { from { transform: translateX(-40px); } to { transform: translateX(calc(100vw + 40px)); } }
-/* four bounces that get smaller as the ball rolls on */
+/* five bounces that get smaller as the ball rolls on */
 @keyframes ballBounce {
-  0%   { transform: translateY(-20vh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  22%  { transform: translateY(0) scale(1.15,.85); animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  38%  { transform: translateY(-12vh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  54%  { transform: translateY(0) scale(1.1,.9); animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  66%  { transform: translateY(-6vh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  78%  { transform: translateY(0) scale(1.06,.94); animation-timing-function: cubic-bezier(0,.55,.45,1); }
-  86%  { transform: translateY(-2.5vh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
-  94%, 100% { transform: translateY(0); }
+  0%   { transform: translateY(-20svh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  18%  { transform: translateY(0) scale(1.15,.85); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  31%  { transform: translateY(-13svh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  44%  { transform: translateY(0) scale(1.12,.88); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  54%  { transform: translateY(-8svh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  64%  { transform: translateY(0) scale(1.08,.92); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  72%  { transform: translateY(-4.5svh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  80%  { transform: translateY(0) scale(1.05,.95); animation-timing-function: cubic-bezier(0,.55,.45,1); }
+  86%  { transform: translateY(-2svh); animation-timing-function: cubic-bezier(.55,0,1,.45); }
+  92%, 100% { transform: translateY(0); }
 }
 @keyframes ballSpin { to { rotate: 360deg; } }
 @keyframes shadowPulse {
   0% { opacity: 0; transform: scale(.3); }
-  22%, 54%, 78%, 94%, 100% { opacity: 1; transform: scale(1); }
-  38% { opacity: .3; transform: scale(.5); }
-  66% { opacity: .5; transform: scale(.65); }
-  86% { opacity: .8; transform: scale(.85); }
+  18%, 44%, 64%, 80%, 92%, 100% { opacity: 1; transform: scale(1); }
+  31% { opacity: .35; transform: scale(.5); }
+  54% { opacity: .5; transform: scale(.65); }
+  72% { opacity: .7; transform: scale(.8); }
+  86% { opacity: .85; transform: scale(.9); }
 }
 
 /* ---------- Header ---------- */
@@ -187,11 +191,11 @@ a { color: inherit; text-decoration: none; }
   margin-top: .6rem; text-shadow: 0 2px 10px rgba(10,20,40,.5);
 }
 
-.reveal { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: 2.5s; }
-.hero-titles .reveal:nth-child(2) { animation-delay: 2.65s; }
-.hero-titles .reveal:nth-child(3) { animation-delay: 2.8s; }
-.hero-titles .reveal:nth-child(4) { animation-delay: 2.95s; }
-.countdown-wrap.reveal { animation-delay: 3.2s; }
+.reveal { opacity: 0; transform: translateY(18px); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: 2.8s; }
+.hero-titles .reveal:nth-child(2) { animation-delay: 2.95s; }
+.hero-titles .reveal:nth-child(3) { animation-delay: 3.1s; }
+.hero-titles .reveal:nth-child(4) { animation-delay: 3.25s; }
+.countdown-wrap.reveal { animation-delay: 3.5s; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 
 /* ---------- Countdown ---------- */
