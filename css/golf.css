@@ -787,7 +787,7 @@ a { color: inherit; text-decoration: none; }
   .hero-inner { position: static; }
   .hero-rule { margin-top: clamp(1.1rem, 3vh, 1.8rem); }
   .countdown-wrap, .live-banner {
-    position: absolute; left: 1.25rem; right: 1.25rem; top: 65%; margin: 0;
+    position: absolute; left: 1.25rem; right: 1.25rem; top: min(65%, calc(100% - 13.5rem)); margin: 0;   /* short phones: keep the date line inside */
   }
 }
 
@@ -1157,6 +1157,9 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .sb-score.none  { background: #d9cfc0; color: #6b5e55; }
 .sb-name { font: 500 .66rem var(--font-sans); letter-spacing: .06em; white-space: nowrap; }
 .hero { min-height: calc(100vh - var(--header-height) - var(--strip-h)); min-height: calc(100svh - var(--header-height) - var(--strip-h)); }
+/* Phones: the hero keeps its full height (the countdown is pinned at 65% of it, so a
+   shorter hero clipped the date line); the score strip just scrolls away above it. */
+@media (max-width: 600px) { .hero { min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); } }
 @media (max-width: 600px) {
   :root { --strip-h: 92px; }
   .sb-round { width: 82px; }
