@@ -39,7 +39,15 @@ const PLAYERS = [
     strength: 'Obsession with golf.',
     weakness: 'The tee box. Never his swing, always the tee box.',
   },
-  { name: 'Brandon', nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  {
+    name: 'Brandon', last: 'Vindel', nickname: 'Bobber', handicap: 41.1, photo: 'brandon.webp',
+    hometown: 'Numbani', age: 24, rounds: [1, 2, 3], odds: null,
+    bio: `The 24-year-old out of Numbani is, by unanimous decision, the sexiest golfer in the field. ` +
+         `Bobber carries a 41.1 handicap and the coolest head on the course into all three rounds: triple bogey or tap-in birdie, the vibe never changes. ` +
+         `You can't rattle him, you can't rage-bait him, and you definitely can't out-dress him.`,
+    strength: 'Anti rage bait.',
+    weakness: 'tiger_golf_tv',
+  },
   {
     name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp',
     hometown: 'Arleta', age: 24, rounds: [1, 2], odds: null,
