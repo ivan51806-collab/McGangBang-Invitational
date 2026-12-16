@@ -4,7 +4,6 @@
 (function () {
   const bar = document.getElementById('scorebar');
   const cfg = window.MGB_SUPABASE || { url: 'https://sdsfqgsnngnjuimmiigq.supabase.co', key: 'sb_publishable_bKg8dosI1et5vlFNwwmojg_DkW_0nr2' };
-  if (!bar) return;
 
   const FIELD = [
     // rounds: keep in step with `rounds` in js/players.js (and score.html)
@@ -16,6 +15,13 @@
     { name: 'Alan', photo: 'alan.webp', rounds: [1, 2, 3] },
   ];
   const ROUNDS = { 1: 'Scholl', 2: 'The Babe', 3: 'Hansen' };
+  // shared with the Leaderboard page and the home preview
+  window.MGB_FIELD = FIELD;
+  window.MGB_ROUND_INFO = {
+    1: { course: 'Scholl Canyon', short: 'Scholl', day: 'Monday, Dec 21', date: '2026-12-21', tee: '7:10 AM', par: 60 },
+    2: { course: 'The Zaharias “The Babe”', short: 'The Babe', day: 'Tuesday, Dec 22', date: '2026-12-22', tee: '7:20 AM', par: 71 },
+    3: { course: 'Hansen Dam', short: 'Hansen', day: 'Wednesday, Dec 23', date: '2026-12-23', tee: '10:40 AM', par: 72 },
+  };
 
   // Round of the day in Los Angeles: Mon Dec 21 = R1, Tue = R2, Wed on = R3
   function todaysRound() {
@@ -24,6 +30,7 @@
     if (d >= '2026-12-22') return 2;
     return 1;
   }
+  window.MGB_todaysRound = todaysRound;
   let round = todaysRound();
   let scores = [];
 
@@ -31,6 +38,7 @@
   const cls = (v) => (v == null ? 'none' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
 
   function render() {
+    if (!bar) return;
     const mine = Object.fromEntries(scores.filter((s) => s.round === round).map((s) => [s.player, s.to_par]));
     const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ?? null }))
       .filter((p) => p.rounds.includes(round) || p.v != null)
@@ -54,7 +62,7 @@
       </div>`;
   }
 
-  bar.addEventListener('click', (e) => {
+  if (bar) bar.addEventListener('click', (e) => {
     if (!e.target.closest('.sb-round')) return;
     round = round % 3 + 1;
     render();
@@ -65,7 +73,11 @@
       const r = await fetch(`${cfg.url}/rest/v1/rpc/get_scores`, {
         method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: '{}',
       });
-      if (r.ok) { scores = await r.json(); render(); }
+      if (r.ok) {
+        scores = await r.json(); render();
+        window.MGB_scores = scores;
+        document.dispatchEvent(new CustomEvent('mgb:scores', { detail: scores }));
+      }
     } catch (e) { /* offline: keep what we have */ }
   }
   render();

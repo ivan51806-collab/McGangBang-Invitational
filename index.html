@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=40">
+<link rel="stylesheet" href="css/golf.css?v=42">
 <script>
   // Play the burger intro once per visit; skip it when coming back from another page.
   try {
@@ -51,7 +51,7 @@
   </button>
   <nav class="nav" id="nav">
     <a href="index.html" class="active">Home</a>
-    <a href="#" class="soon">Leaderboard</a>
+    <a href="leaderboard.html">Leaderboard</a>
     <a href="players.html">Players</a>
     <div class="nav-drop">
       <a href="#courses" aria-haspopup="true">Courses</a>
@@ -107,7 +107,7 @@
     <div class="live-banner" id="liveBanner" hidden>
       <p class="eyebrow">Fore!</p>
       <h2>The Final Round Is Underway</h2>
-      <a href="#" class="btn">View the Leaderboard</a>
+      <a href="leaderboard.html" class="btn">View the Leaderboard</a>
     </div>
   </div>
 </section>
@@ -167,17 +167,10 @@
 <section class="section section-cream">
   <div class="section-head">
     <p class="eyebrow dark">Leaderboard</p>
-    <h2>Scores Post Here on Day One</h2>
+    <h2 id="lbPreviewTitle">Scores Post Here on Day One</h2>
   </div>
-  <div class="lb-preview">
-    <div class="lb-head">
-      <span>Pos</span><span>Player</span><span>To Par</span><span>Thru</span>
-    </div>
-    <div class="lb-row"><span>—</span><span>Player One</span><span class="even">E</span><span>—</span></div>
-    <div class="lb-row"><span>—</span><span>Player Two</span><span class="even">E</span><span>—</span></div>
-    <div class="lb-row"><span>—</span><span>Player Three</span><span class="even">E</span><span>—</span></div>
-    <div class="lb-row"><span>—</span><span>Player Four</span><span class="even">E</span><span>—</span></div>
-  </div>
+  <div class="lb-preview" id="lbPreview"></div>
+  <p class="lb-more"><a href="leaderboard.html" class="btn">Full Leaderboard</a></p>
 </section>
 
 <!-- Clubhouse teaser -->
@@ -301,6 +294,7 @@
 <script src="js/packs.js?v=17"></script>
 <script src="js/packshow.js?v=18"></script>
 <script src="js/nav.js?v=2"></script>
-<script src="js/scorebar.js?v=2"></script>
+<script src="js/scorebar.js?v=3"></script>
+<script src="js/leaderboard.js?v=1"></script>
 </body>
 </html>
