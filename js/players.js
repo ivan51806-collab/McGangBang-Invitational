@@ -173,20 +173,11 @@ const ROUNDS = {
     ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => prof.classList.add('show'))));
     prof.querySelector('.profile-x').focus({ preventScroll: true });
   }
-  let hideTimer, savedY = 0;
-  // iOS ignores overflow:hidden on <body>, so pin the page in place while the sheet is up
-  function lockScroll() {
-    if (document.body.classList.contains('scroll-locked')) return;
-    savedY = window.scrollY;
-    document.body.style.top = `-${savedY}px`;
-    document.body.classList.add('scroll-locked');
-  }
-  function unlockScroll() {
-    if (!document.body.classList.contains('scroll-locked')) return;
-    document.body.classList.remove('scroll-locked');
-    document.body.style.top = '';
-    window.scrollTo(0, savedY);
-  }
+  let hideTimer;
+  // Plain overflow lock (iOS 16+ respects it). Pinning <body> with position:fixed made
+  // Safari's toolbar and the page jump when the sheet closed.
+  const lockScroll = () => document.documentElement.classList.add('scroll-locked');
+  const unlockScroll = () => document.documentElement.classList.remove('scroll-locked');
   function close() {
     prof.classList.remove('show');
     clearTimeout(hideTimer);

@@ -1105,4 +1105,5 @@ a.round-card { display: block; color: inherit; }
 }
 
 /* Scroll lock while the player sheet is open */
-body.scroll-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
+html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behavior: none; }
+.profile-backdrop { touch-action: none; }
