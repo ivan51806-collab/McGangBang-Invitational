@@ -1058,6 +1058,18 @@ a { color: inherit; text-decoration: none; }
 .hb-title { font-family: var(--font-serif); font-weight: 600; font-size: 1.9rem; line-height: 1.15; }
 .hb-title i { font-style: normal; color: var(--gold-champ); padding: 0 .15em; }
 .hb-yards { font: 500 .7rem var(--font-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold-champ); margin-top: .45rem; }
+.hb-stats { display: flex; justify-content: center; gap: 0; width: 100%; }
+.hb-stats > span { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 .3rem; }
+.hb-stats > span + span { border-left: 1px solid rgba(216,181,104,.25); }
+.hb-stats small { font: 500 .58rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-champ); }
+.hb-stats b { font-family: var(--font-serif); font-weight: 600; font-size: 1.9rem; line-height: 1.1; color: var(--ivory); }
+.hb-stats em { font: 500 .55rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; font-style: normal; color: var(--cream-muted); }
+.hb-stats .tee-blue small::before, .hb-stats .tee-gray small::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .35em; vertical-align: .05em; }
+.hb-stats .tee-blue small::before { background: #3a7bd5; }
+.hb-stats .tee-gray small::before { background: #9a9a9a; }
+.hb-stats + .hb-notes { margin-top: 1rem; }
+.nine-title small { display: block; margin-top: .3rem; font: 500 .68rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.course-facts dd small { font: 500 .6em var(--font-sans); letter-spacing: .1em; text-transform: uppercase; }
 .hb-rule { display: block; width: 36px; height: 1px; background: var(--gold-champ); margin: .9rem auto; flex: none; }
 .hb-notes { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.5; color: var(--cream-muted); }
 .hb-hint { margin-top: 1.4rem; font: 500 .55rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(216,181,104,.6); }
@@ -1101,6 +1113,10 @@ a.round-card { display: block; color: inherit; }
   .hb-title { font-size: 1.2rem; margin-top: .2rem; }
   .hb-rule { margin: .6rem auto; }
   .hb-notes { font-size: .92rem; line-height: 1.35; }
+  .hb-stats { flex-wrap: wrap; row-gap: .7rem; }
+  .hb-stats > span:first-child { flex-basis: 100%; border: 0; }
+  .hb-stats > span:nth-child(2) { border-left: 0; }
+  .hb-stats b { font-size: 1.45rem; }
 }
 
 /* Scroll lock while the player sheet is open */
