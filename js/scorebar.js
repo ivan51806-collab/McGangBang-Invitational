@@ -1,6 +1,8 @@
 // Score strip across the top of every page (like the Masters site):
 // the round on the left, then everyone's score to par for that round, best first.
-// Tap the round badge to look at the other rounds. Scores are entered on score.html.
+// Tap the round badge to look at the other rounds. Scores are entered hole by hole
+// on score.html; score to par and "thru" are worked out here from the scorecards.
+// This file also holds the shared tournament data (field, rounds, hole pars).
 (function () {
   const bar = document.getElementById('scorebar');
   const cfg = window.MGB_SUPABASE || { url: 'https://sdsfqgsnngnjuimmiigq.supabase.co', key: 'sb_publishable_bKg8dosI1et5vlFNwwmojg_DkW_0nr2' };
@@ -18,10 +20,33 @@
   // shared with the Leaderboard page and the home preview
   window.MGB_FIELD = FIELD;
   window.MGB_ROUND_INFO = {
-    1: { course: 'Scholl Canyon', short: 'Scholl', day: 'Monday, Dec 21', date: '2026-12-21', tee: '7:10 AM', par: 60 },
-    2: { course: 'The Zaharias “The Babe”', short: 'The Babe', day: 'Tuesday, Dec 22', date: '2026-12-22', tee: '7:20 AM', par: 71 },
-    3: { course: 'Hansen Dam', short: 'Hansen', day: 'Wednesday, Dec 23', date: '2026-12-23', tee: '10:40 AM', par: 72 },
+    // pars: hole 1..18. null = scorecard not in yet (to-par can't be worked out until it is)
+    1: { course: 'Scholl Canyon', short: 'Scholl', day: 'Monday, Dec 21', date: '2026-12-21', tee: '7:10 AM', par: 60,
+         pars: [4, 3, 4, 3, 3, 3, 3, 3, 4, 4, 3, 3, 4, 3, 4, 3, 3, 3] },
+    2: { course: 'The Zaharias “The Babe”', short: 'The Babe', day: 'Tuesday, Dec 22', date: '2026-12-22', tee: '7:20 AM', par: 71,
+         pars: null },
+    3: { course: 'Hansen Dam', short: 'Hansen', day: 'Wednesday, Dec 23', date: '2026-12-23', tee: '10:40 AM', par: 72,
+         pars: null },
   };
+  const INFO = window.MGB_ROUND_INFO;
+
+  // holes: [{player, round, hole, strokes}] -> [{player, round, to_par, thru, strokes, card}]
+  function summarize(holes) {
+    const by = {};
+    for (const h of holes) {
+      const k = `${h.player}|${h.round}`;
+      (by[k] = by[k] || { player: h.player, round: h.round, card: Array(18).fill(null) }).card[h.hole - 1] = h.strokes;
+    }
+    return Object.values(by).map((s) => {
+      const pars = INFO[s.round].pars;
+      const played = s.card.map((v, i) => (v == null ? null : i)).filter((i) => i != null);
+      s.thru = played.length;
+      s.strokes = played.reduce((a, i) => a + s.card[i], 0);
+      s.to_par = pars ? played.reduce((a, i) => a + s.card[i] - pars[i], 0) : null;
+      return s;
+    }).filter((s) => s.thru > 0);
+  }
+  window.MGB_summarize = summarize;
 
   // Round of the day in Los Angeles: Mon Dec 21 = R1, Tue = R2, Wed on = R3
   function todaysRound() {
@@ -70,11 +95,12 @@
 
   async function load() {
     try {
-      const r = await fetch(`${cfg.url}/rest/v1/rpc/get_scores`, {
+      const r = await fetch(`${cfg.url}/rest/v1/rpc/get_holes`, {
         method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: '{}',
       });
       if (r.ok) {
-        scores = await r.json(); render();
+        window.MGB_holes = await r.json();
+        scores = summarize(window.MGB_holes); render();
         window.MGB_scores = scores;
         document.dispatchEvent(new CustomEvent('mgb:scores', { detail: scores }));
       }

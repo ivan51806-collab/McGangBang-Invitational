@@ -1250,3 +1250,38 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
   .lb-info { font-size: .6rem; letter-spacing: .08em; line-height: 1.8; }
 }
 .lb-row .even { color: var(--burgundy); }
+
+/* ---------- Scorecards in the player card ---------- */
+.sc { border: 1px solid #e6dccb; background: #fff; margin-top: .9rem; font-variant-numeric: lining-nums tabular-nums; }
+.sc-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem .9rem; border-bottom: 1px solid #eee3d2; }
+.sc-head b { font: 600 1.15rem/1.1 var(--font-serif); color: var(--burgundy); }
+.sc-head b small { display: block; font: 500 .62rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+.sc-right { display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; }
+.sc-tot { font: 600 1.3rem/1 var(--font-sans); }
+.sc-tot.under { color: var(--crimson-light); } .sc-tot.even { color: var(--burgundy); } .sc-tot.over { color: #2d2a28; }
+.sc-meta { font: 500 .62rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sc-scroll { overflow-x: auto; }
+.sc-t { width: 100%; border-collapse: collapse; table-layout: fixed; font: 500 .8rem var(--font-sans); text-align: center; }
+.sc-t + .sc-t { border-top: 2px solid #eee3d2; }
+.sc-t th { width: 52px; text-align: left; padding: .4rem .5rem; font: 600 .55rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sc-t td { padding: .35rem 0; border-left: 1px solid #f1e9dc; }
+.sc-t .sc-sum { font-weight: 600; background: #faf5ec; width: 40px; }
+.sc-hole td { background: var(--tournament-red); color: #fff; font-weight: 600; font-size: .7rem; }
+.sc-hole .sc-sum { background: var(--crimson-dark); color: #fff; }
+.sc-hole th { background: var(--tournament-red); color: rgba(255,255,255,.8); }
+.sc-par td { color: var(--muted); }
+.sc-score td { height: 36px; }
+.sc-s { display: inline-grid; place-items: center; width: 24px; height: 24px; font-weight: 600; color: var(--ink); position: relative; }
+.sc-s.birdie, .sc-s.eagle { border: 1.5px solid var(--crimson-light); border-radius: 50%; color: var(--crimson-light); }
+.sc-s.eagle { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--crimson-light); }
+.sc-s.bogey, .sc-s.double { border: 1.5px solid #2d2a28; }
+.sc-s.double { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #2d2a28; }
+@media (max-width: 600px) {
+  .sc-t { font-size: .72rem; }
+  .sc-t th { width: 44px; padding: .35rem .35rem; font-size: .5rem; letter-spacing: .06em; }
+  .sc-t .sc-sum { width: 32px; }
+  .sc-s { width: 21px; height: 21px; }
+  .sc-hole td { font-size: .62rem; }
+}
+/* the `font:` shorthand resets numerals, so set lining figures after it */
+.sb-r, .sc-head b, .lbt-player b, .lb-tabs button, .hole-no, .hb-title, .nine-title { font-variant-numeric: lining-nums; }

@@ -145,6 +145,41 @@ const ROUNDS = {
   }
   loadPulls();
 
+  // ---------- Scorecards (hole by hole, from the Score Master page) ----------
+  function scorecardsHTML(p) {
+    const INFO = window.MGB_ROUND_INFO;
+    if (!INFO) return '';
+    const sums = window.MGB_summarize ? window.MGB_summarize(window.MGB_holes || []) : [];
+    const fmt = (v) => (v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
+    const tone = (v) => (v == null ? '' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
+    const cards = (p.rounds || []).map((r) => {
+      const I = INFO[r], pars = I.pars;
+      const s = sums.find((x) => x.player === p.name && x.round === r);
+      const card = s ? s.card : Array(18).fill(null);
+      const cell = (i) => {
+        const v = card[i]; if (v == null) return '<td></td>';
+        const d = pars ? v - pars[i] : 0;
+        const k = !pars ? '' : d <= -2 ? 'eagle' : d === -1 ? 'birdie' : d === 1 ? 'bogey' : d >= 2 ? 'double' : 'par';
+        return `<td><span class="sc-s ${k}">${v}</span></td>`;
+      };
+      const sum = (a, b, arr) => { const xs = arr.slice(a, b).filter((v) => v != null); return xs.length ? xs.reduce((x, y) => x + y, 0) : ''; };
+      const nine = (a, label) => `
+        <table class="sc-t">
+          <tr class="sc-hole"><th>Hole</th>${Array.from({ length: 9 }, (_, i) => `<td>${a + i + 1}</td>`).join('')}<td class="sc-sum">${label}</td></tr>
+          <tr class="sc-par"><th>Par</th>${Array.from({ length: 9 }, (_, i) => `<td>${pars ? pars[a + i] : '–'}</td>`).join('')}<td class="sc-sum">${pars ? sum(a, a + 9, pars) : '–'}</td></tr>
+          <tr class="sc-score"><th>Score</th>${Array.from({ length: 9 }, (_, i) => cell(a + i)).join('')}<td class="sc-sum">${sum(a, a + 9, card)}</td></tr>
+        </table>`;
+      const head = s
+        ? `<span class="sc-tot ${tone(s.to_par)}">${s.to_par == null ? '' : fmt(s.to_par)}</span><span class="sc-meta">${s.strokes} strokes · ${s.thru === 18 ? 'Final' : 'Thru ' + s.thru}</span>`
+        : `<span class="sc-meta">${I.day.split(',')[0]} · ${I.tee}</span>`;
+      return `<div class="sc">
+        <div class="sc-head"><b>Round ${r}<small>${I.course}</small></b><span class="sc-right">${head}</span></div>
+        <div class="sc-scroll">${nine(0, 'Out')}${nine(9, 'In')}</div>
+      </div>`;
+    });
+    return cards.length ? cards.join('') : '<p class="pf-muted">Not entered in a round yet.</p>';
+  }
+
   function stat(label, value) {
     return `<div class="pf-stat"><dt>${label}</dt><dd>${esc(value)}</dd></div>`;
   }
@@ -184,8 +219,8 @@ const ROUNDS = {
           <div><h3 class="pf-h">Current Can</h3><p class="pf-can">${can}</p></div>
         </div>
         ${bag ? `<h3 class="pf-h">In the Bag</h3><dl class="pf-stats pf-bag">${bag}</dl>` : ''}
-        <h3 class="pf-h">Tournament Stats</h3>
-        <p class="pf-muted">Scores post here once the first ball is in the air on December 21.</p>
+        <h3 class="pf-h">Scorecards</h3>
+        ${scorecardsHTML(p)}
       </div>`;
     clearTimeout(hideTimer);
     if (window.mgbCloseMenu) window.mgbCloseMenu();

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=40">
+<link rel="stylesheet" href="css/golf.css?v=46">
 <style>
   body { background: var(--burgundy); color: var(--ivory); min-height: 100svh; }
   .sm { max-width: 520px; margin: 0 auto; padding: 1.6rem 1.1rem 4rem; font-family: var(--font-sans); }
@@ -38,6 +38,21 @@
   .sm-val { min-width: 56px; height: 44px; border-radius: 8px; border: 0; display: grid; place-items: center; font: 600 1.15rem var(--font-sans); cursor: pointer; }
   .sm-val.under { background: var(--crimson-light); color: #fff; } .sm-val.even { background: #fff; color: var(--burgundy); }
   .sm-val.over { background: #2d2a28; color: #fff; } .sm-val.none { background: rgba(255,255,255,.12); color: var(--cream-muted); }
+  .sm-hole { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: .5rem; margin-bottom: .8rem; }
+  .sm-hole button.arrow { height: 52px; border-radius: 10px; border: 1px solid var(--gold-border); background: rgba(255,255,255,.06); color: var(--ivory); font-size: 1.6rem; cursor: pointer; touch-action: manipulation; }
+  .sm-hole button.arrow:disabled { opacity: .3; }
+  .sm-hole-mid { text-align: center; }
+  .sm-hole-mid b { display: block; font: 600 2rem/1 var(--font-serif); font-variant-numeric: lining-nums; }
+  .sm-tabs button, .sm-name { font-variant-numeric: lining-nums; }
+  .sm-hole-mid small { font: 500 .68rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-champ); }
+  .sm-dots { display: grid; grid-template-columns: repeat(9, 1fr); gap: .3rem; margin-bottom: 1rem; }
+  .sm-dots button { height: 30px; border-radius: 6px; border: 1px solid rgba(216,181,104,.25); background: transparent; color: var(--cream-muted); font: 600 .72rem var(--font-sans); cursor: pointer; padding: 0; }
+  .sm-dots button.done { background: rgba(216,181,104,.22); color: var(--ivory); }
+  .sm-dots button.on { background: var(--gold-champ); color: var(--burgundy); border-color: var(--gold-champ); }
+  .sm-next { width: 100%; margin-top: .9rem; padding: .85rem; border-radius: 8px; border: 1px solid var(--gold-border); background: transparent; color: var(--ivory); font: 600 .75rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  .sm-next.ready { background: var(--gold-champ); color: var(--burgundy); border-color: var(--gold-champ); }
+  .sm-val.birdie { background: var(--crimson-light); color: #fff; } .sm-val.par { background: #fff; color: var(--burgundy); }
+  .sm-val.bogey { background: #2d2a28; color: #fff; }
   .sm-help { margin-top: 1rem; font-size: .78rem; line-height: 1.5; color: var(--cream-muted); }
   .sm-out { background: none; border: 0; color: var(--cream-muted); font: 500 .7rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; margin-top: 1.4rem; cursor: pointer; }
 </style>
@@ -58,37 +73,48 @@
 
   <section id="board" hidden>
     <div class="sm-tabs" id="tabs"></div>
+    <div class="sm-hole">
+      <button type="button" class="arrow" id="prevHole" aria-label="Previous hole">&lsaquo;</button>
+      <div class="sm-hole-mid"><b id="holeNo">Hole 1</b><small id="holePar"></small></div>
+      <button type="button" class="arrow" id="nextHole" aria-label="Next hole">&rsaquo;</button>
+    </div>
+    <div class="sm-dots" id="dots"></div>
     <div class="sm-card" id="rows"></div>
-    <p class="sm-help">Each player's score to par for the round. Tap + or &minus; after each hole; it saves on its own.
-      Tap the score to set it to E. Long-press the score to clear it.</p>
+    <button type="button" class="sm-next" id="nextBtn">Next hole &rarr;</button>
+    <p class="sm-help">Enter each player's strokes for the hole. Tap the number to set it to par, then + or &minus; to adjust.
+      It saves on its own. Press and hold a number to clear it. Filled squares above are holes everyone has a score on.</p>
     <button class="sm-out" id="logout" type="button">Lock this phone</button>
   </section>
 </main>
 
 <script src="js/config.js?v=16"></script>
+<script src="js/scorebar.js?v=4"></script>
 <script>
 (function () {
-  const cfg = window.MGB_SUPABASE;
-  const FIELD = [
-    // [name, photo, rounds they play] (keep in step with js/players.js)
-    ['Ivan', 'ivan.webp?v=2', [1, 2]], ['Edward', 'edward.webp', [1]], ['Carlos', 'carlos.webp', [1, 2, 3]],
-    ['Brandon', 'brandon.webp', [1, 2, 3]], ['Anthony', 'anthony.webp', [1, 2]], ['Alan', 'alan.webp', [1, 2, 3]],
-  ];
-  const ROUNDS = { 1: 'Scholl · Mon', 2: 'The Babe · Tue', 3: 'Hansen · Wed' };
+  const cfg = window.MGB_SUPABASE, FIELD = window.MGB_FIELD, INFO = window.MGB_ROUND_INFO;
   const KEY = 'mgbScorePin';
   const $ = (id) => document.getElementById(id);
   let pin = localStorage.getItem(KEY) || '';
-  const d = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
-  let round = d >= '2026-12-23' ? 3 : d >= '2026-12-22' ? 2 : 1;
-  let scores = {};                       // "Ivan|1" -> to_par
+  let round = window.MGB_todaysRound();
+  let hole = 1;
+  let card = {};                           // "Ivan|1|7" -> strokes
   const timers = {};
 
   const rpc = (fn, body) => fetch(`${cfg.url}/rest/v1/rpc/${fn}`, {
     method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}),
   }).then(async (r) => { if (!r.ok) throw new Error(await r.text()); return r.json(); });
 
-  const fmt = (v) => (v == null ? '–' : v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
-  const cls = (v) => (v == null ? 'none' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
+  const players = () => FIELD.filter((p) => p.rounds.includes(round) || Array.from({ length: 18 }, (_, i) => card[`${p.name}|${round}|${i + 1}`]).some((v) => v != null));
+  const parOf = (h) => (INFO[round].pars ? INFO[round].pars[h - 1] : null);
+  const fmt = (v) => (v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
+  const holeDone = (h) => players().every((p) => card[`${p.name}|${round}|${h}`] != null);
+  function running(name) {
+    const pars = INFO[round].pars; let thru = 0, tp = 0, st = 0;
+    for (let h = 1; h <= 18; h++) { const v = card[`${name}|${round}|${h}`]; if (v != null) { thru++; st += v; if (pars) tp += v - pars[h - 1]; } }
+    if (!thru) return 'No holes yet';
+    return `${pars ? fmt(tp) + ' · ' : ''}${st} thru ${thru}`;
+  }
+  const tone = (v, par) => (v == null ? 'none' : par == null ? 'par' : v < par ? 'birdie' : v > par ? 'bogey' : 'par');
 
   function showLogin(msg) {
     $('board').hidden = true; $('login').hidden = false; $('loginMsg').textContent = msg || '';
@@ -97,26 +123,41 @@
   async function showBoard() {
     $('login').hidden = true; $('board').hidden = false;
     try {
-      const rows = await rpc('get_scores');
-      scores = {}; rows.forEach((r) => { scores[`${r.player}|${r.round}`] = r.to_par; });
+      const rows = await rpc('get_holes');
+      card = {}; rows.forEach((r) => { card[`${r.player}|${r.round}|${r.hole}`] = r.strokes; });
     } catch (e) { /* show blanks */ }
-    render();
+    firstOpenHole(); render();
+  }
+  function firstOpenHole() {
+    hole = 1;
+    for (let h = 1; h <= 18; h++) { if (!holeDone(h)) { hole = h; return; } }
+    hole = 18;
   }
 
   function render() {
     $('tabs').innerHTML = [1, 2, 3].map((r) =>
-      `<button type="button" data-r="${r}" class="${r === round ? 'on' : ''}">Round ${r}<small>${ROUNDS[r]}</small></button>`).join('');
-    $('rows').innerHTML = FIELD.filter(([name, , rs]) => rs.includes(round) || scores[`${name}|${round}`] != null).map(([name, photo]) => {
-      const v = scores[`${name}|${round}`];
-      return `<div class="sm-row" data-p="${name}">
-        <img src="images/players/${photo}" alt="">
-        <div class="sm-name">${name}<small class="st"></small></div>
+      `<button type="button" data-r="${r}" class="${r === round ? 'on' : ''}">Round ${r}<small>${INFO[r].short} · ${INFO[r].day.slice(0, 3)}</small></button>`).join('');
+    const par = parOf(hole);
+    $('holeNo').textContent = `Hole ${hole}`;
+    $('holePar').textContent = par ? `Par ${par}` : 'Par not set yet';
+    $('prevHole').disabled = hole === 1; $('nextHole').disabled = hole === 18;
+    $('dots').innerHTML = Array.from({ length: 18 }, (_, i) =>
+      `<button type="button" data-h="${i + 1}" class="${i + 1 === hole ? 'on' : holeDone(i + 1) ? 'done' : ''}">${i + 1}</button>`).join('');
+    $('rows').innerHTML = players().map((p) => {
+      const v = card[`${p.name}|${round}|${hole}`];
+      return `<div class="sm-row" data-p="${p.name}">
+        <img src="images/players/${p.photo}" alt="">
+        <div class="sm-name">${p.name}<small class="st">${running(p.name)}</small></div>
         <div class="sm-step">
-          <button type="button" data-d="-1" aria-label="${name} one better">&minus;</button>
-          <button type="button" class="sm-val ${cls(v)}" data-v aria-label="${name} score">${fmt(v)}</button>
-          <button type="button" data-d="1" aria-label="${name} one worse">+</button>
+          <button type="button" data-d="-1" aria-label="${p.name} one fewer">&minus;</button>
+          <button type="button" class="sm-val ${tone(v, par)}" data-v aria-label="${p.name} strokes">${v ?? '–'}</button>
+          <button type="button" data-d="1" aria-label="${p.name} one more">+</button>
         </div></div>`;
     }).join('');
+    const done = holeDone(hole);
+    $('nextBtn').hidden = hole === 18 && done;
+    $('nextBtn').className = 'sm-next' + (done ? ' ready' : '');
+    $('nextBtn').innerHTML = hole === 18 ? 'Last hole' : `Next hole &rarr;`;
   }
 
   function setStatus(name, text, kind) {
@@ -125,25 +166,36 @@
   }
 
   function change(name, v) {
-    const k = `${name}|${round}`, r = round;
-    if (v == null) delete scores[k]; else scores[k] = v;
+    const r = round, h = hole, k = `${name}|${r}|${h}`;
+    if (v != null) v = Math.max(1, Math.min(20, v));
+    if (v == null) delete card[k]; else card[k] = v;
     const btn = document.querySelector(`.sm-row[data-p="${name}"] [data-v]`);
-    btn.textContent = fmt(v); btn.className = `sm-val ${cls(v)}`;
+    btn.textContent = v ?? '–'; btn.className = `sm-val ${tone(v, parOf(h))}`;
     setStatus(name, 'Saving…');
     clearTimeout(timers[k]);
     timers[k] = setTimeout(async () => {
       try {
-        const res = await rpc('set_score', { p_pin: pin, p_player: name, p_round: r, p_to_par: v ?? null });
-        if (res === 'ok') { if (r === round) setStatus(name, 'Saved ✓', 'ok'); }
+        const res = await rpc('set_hole', { p_pin: pin, p_player: name, p_round: r, p_hole: h, p_strokes: v ?? null });
+        if (res === 'ok') { if (r === round && h === hole) { setStatus(name, 'Saved ✓ · ' + running(name), 'ok'); refreshChrome(); } }
         else if (res === 'locked') setStatus(name, 'Locked: too many wrong passcodes', 'err');
         else { localStorage.removeItem(KEY); pin = ''; showLogin('Passcode changed. Enter it again.'); }
       } catch (e) { setStatus(name, 'Not saved, check signal', 'err'); }
     }, 450);
   }
+  function refreshChrome() {      // update the hole squares and Next button without redrawing the rows
+    $('dots').querySelectorAll('[data-h]').forEach((b) => { const h = +b.dataset.h; b.className = h === hole ? 'on' : holeDone(h) ? 'done' : ''; });
+    const done = holeDone(hole);
+    $('nextBtn').className = 'sm-next' + (done ? ' ready' : '');
+  }
 
+  const go = (h) => { hole = Math.max(1, Math.min(18, h)); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('prevHole').addEventListener('click', () => go(hole - 1));
+  $('nextHole').addEventListener('click', () => go(hole + 1));
+  $('nextBtn').addEventListener('click', () => { if (hole < 18) go(hole + 1); });
+  $('dots').addEventListener('click', (e) => { const b = e.target.closest('[data-h]'); if (b) go(+b.dataset.h); });
   $('tabs').addEventListener('click', (e) => {
     const b = e.target.closest('[data-r]'); if (!b) return;
-    round = +b.dataset.r; render();
+    round = +b.dataset.r; firstOpenHole(); render();
   });
   let pressTimer = null, longPressed = false;
   $('rows').addEventListener('pointerdown', (e) => {
@@ -154,10 +206,10 @@
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => $('rows').addEventListener(t, () => clearTimeout(pressTimer)));
   $('rows').addEventListener('click', (e) => {
     const row = e.target.closest('.sm-row'); if (!row) return;
-    const name = row.dataset.p, cur = scores[`${name}|${round}`];
+    const name = row.dataset.p, cur = card[`${name}|${round}|${hole}`], par = parOf(hole) || 4;
     const step = e.target.closest('[data-d]');
-    if (step) change(name, (cur ?? 0) + +step.dataset.d);
-    else if (e.target.closest('[data-v]') && !longPressed) change(name, 0);
+    if (step) change(name, (cur ?? par) + +step.dataset.d);   // from blank: par ± 1
+    else if (e.target.closest('[data-v]') && !longPressed) change(name, par);
   });
   $('rows').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-v]')) e.preventDefault(); });
 

@@ -9,8 +9,8 @@
   const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 
   function standings(round, scores) {
-    const mine = Object.fromEntries((scores || []).filter((s) => s.round === round).map((s) => [s.player, s.to_par]));
-    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ?? null }))
+    const mine = Object.fromEntries((scores || []).filter((s) => s.round === round).map((s) => [s.player, s]));
+    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ? mine[p.name].to_par : null, thru: mine[p.name] ? mine[p.name].thru : 0 }))
       .filter((p) => p.rounds.includes(round) || p.v != null)
       .sort((a, b) => (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
     rows.forEach((r) => {
@@ -32,7 +32,7 @@
   function tableHTML(round, rows) {
     const I = INFO[round], done = finished(round) && rows.some((r) => r.v != null);
     return `
-        <div class="lbt-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Total</span></div>
+        <div class="lbt-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Thru</span></div>
         ${rows.map((r) => `
           <a class="lbt-row${done && r.lead ? ' champ' : ''}" href="players.html#${r.name.toLowerCase()}">
             <span class="lbt-pos">${r.pos}</span>
@@ -41,7 +41,7 @@
               <span><b>${r.name.toUpperCase()}</b><small>“${nick(r.name)}”${done && r.lead ? ' · <em>Round ' + round + ' Champion</em>' : ''}</small></span>
             </span>
             <span class="lbt-score ${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</span>
-            <span class="lbt-total">${r.v == null ? '–' : I.par + r.v}</span>
+            <span class="lbt-total">${!r.thru ? '–' : r.thru === 18 ? 'F' : r.thru}</span>
           </a>`).join('')}`;
   }
 
