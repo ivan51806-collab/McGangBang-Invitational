@@ -11,6 +11,10 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="stylesheet" href="css/golf.css?v=27">
+<script>
+  // Already on the site: don't replay the burger intro when going to Home.
+  try { sessionStorage.setItem('mgbIntroSeen', '1'); } catch (e) {}
+</script>
 </head>
 <body class="page-players">
 
