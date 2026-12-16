@@ -7,10 +7,10 @@
 <meta name="description" content="The McGangBang Invitational: three days, three courses, one red jacket.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=20">
+<link rel="stylesheet" href="css/golf.css?v=21">
 </head>
 <body>
 
@@ -51,12 +51,12 @@
 
 <!-- Hero / Countdown -->
 <section class="hero">
-  <div class="hero-stage">
   <div class="hero-inner">
     <div class="hero-titles">
       <p class="eyebrow reveal">The 1st Annual</p>
       <h1 class="hero-title reveal">McGangBang</h1>
       <p class="hero-invitational reveal">Invitational</p>
+      <span class="hero-rule reveal" aria-hidden="true"></span>
     </div>
 
     <div class="countdown-wrap reveal" id="countdownWrap">
@@ -64,27 +64,27 @@
 
       <div class="board" id="countdown">
         <div class="board-unit">
-          <div class="digits" data-unit="days"></div>
+          <div class="digits" data-unit="days">00</div>
           <div class="board-caption">Days</div>
         </div>
         <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="digits" data-unit="hours"></div>
+          <div class="digits" data-unit="hours">00</div>
           <div class="board-caption">Hours</div>
         </div>
         <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="digits" data-unit="minutes"></div>
+          <div class="digits" data-unit="minutes">00</div>
           <div class="board-caption">Minutes</div>
         </div>
         <div class="board-sep" aria-hidden="true"></div>
         <div class="board-unit">
-          <div class="digits" data-unit="seconds"></div>
+          <div class="digits" data-unit="seconds">00</div>
           <div class="board-caption">Seconds</div>
         </div>
       </div>
 
-      <p class="countdown-target"><span id="countdownTarget">Scholl Canyon &middot; <strong>Monday, Dec 21 &middot; 7:10 AM</strong></span></p>
+      <p class="countdown-target"><span id="countdownTarget">Scholl Canyon<i class="dot"></i>Monday, Dec 21<i class="dot"></i>7:10 AM</span></p>
     </div>
 
     <div class="live-banner" id="liveBanner" hidden>
@@ -92,7 +92,6 @@
       <h2>The Final Round Is Underway</h2>
       <a href="#" class="btn">View the Leaderboard</a>
     </div>
-  </div>
   </div>
 </section>
 
@@ -276,7 +275,7 @@
   <p>The McGangBang Invitational · Est. 2026</p>
 </footer>
 
-<script src="js/countdown.js?v=16"></script>
+<script src="js/countdown.js?v=17"></script>
 <script src="js/config.js?v=16"></script>
 <script src="js/packs.js?v=16"></script>
 <script src="js/packshow.js?v=16"></script>

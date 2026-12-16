@@ -3,9 +3,9 @@
 // correctly from anywhere. When one tee time passes, the next round takes over.
 // After the Round 3 tee time, the "Final Round Is Underway" banner shows instead.
 const DAYS = [
-  { label: 'Countdown to Round 1', target: 'Scholl Canyon &middot; <strong>Monday, Dec 21 &middot; 7:10 AM</strong>',   at: new Date('2026-12-21T07:10:00-08:00') },
-  { label: 'Countdown to Round 2', target: 'The Zaharias &middot; <strong>Tuesday, Dec 22 &middot; 7:20 AM</strong>',   at: new Date('2026-12-22T07:20:00-08:00') },
-  { label: 'Countdown to Round 3', target: 'Hansen Dam &middot; <strong>Wednesday, Dec 23 &middot; 10:40 AM</strong>', at: new Date('2026-12-23T10:40:00-08:00') },
+  { label: 'Countdown to Round 1', target: 'Scholl Canyon<i class="dot"></i>Monday, Dec 21<i class="dot"></i>7:10 AM',   at: new Date('2026-12-21T07:10:00-08:00') },
+  { label: 'Countdown to Round 2', target: 'The Zaharias<i class="dot"></i>Tuesday, Dec 22<i class="dot"></i>7:20 AM',   at: new Date('2026-12-22T07:20:00-08:00') },
+  { label: 'Countdown to Round 3', target: 'Hansen Dam<i class="dot"></i>Wednesday, Dec 23<i class="dot"></i>10:40 AM', at: new Date('2026-12-23T10:40:00-08:00') },
 ];
 
 const units = {
@@ -15,30 +15,10 @@ const units = {
   seconds: document.querySelector('[data-unit="seconds"]'),
 };
 
-function setTiles(container, value, minDigits) {
-  const digits = String(value).padStart(minDigits, '0').split('');
-
-  // Add or remove tiles to match the number of digits.
-  while (container.children.length < digits.length) {
-    const tile = document.createElement('div');
-    tile.className = 'tile';
-    tile.innerHTML = '<div class="face"></div>';
-    container.prepend(tile);
-  }
-  while (container.children.length > digits.length) container.firstChild.remove();
-
-  digits.forEach((d, i) => {
-    const tile = container.children[i];
-    const face = tile.firstChild;
-    if (face.textContent !== d) {
-      const firstPaint = face.textContent === '';
-      tile.classList.remove('flip');
-      void tile.offsetWidth; // restart animation
-      if (!firstPaint) tile.classList.add('flip');
-      // Swap the digit at the midpoint of the flip.
-      setTimeout(() => { face.textContent = d; }, firstPaint ? 0 : 250);
-    }
-  });
+// Plain numerals, always two digits (days can grow to three).
+function setTiles(el, value, minDigits) {
+  const text = String(value).padStart(minDigits, '0');
+  if (el.textContent !== text) el.textContent = text;
 }
 
 function launchConfetti() {
