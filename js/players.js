@@ -184,6 +184,14 @@ const ROUNDS = {
     hideTimer = setTimeout(() => { prof.hidden = true; unlockScroll(); }, 420);
   }
   grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
+  // players.html#ivan (from the score strip) opens that player's profile
+  function openFromHash() {
+    const want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    const i = PLAYERS.findIndex((p) => p.name.toLowerCase() === want);
+    if (i >= 0) open(i);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  if (location.hash) setTimeout(openFromHash, 150);
   grid.addEventListener('keydown', (e) => {
     const c = e.target.closest('.player-card');
     if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+c.dataset.i); }

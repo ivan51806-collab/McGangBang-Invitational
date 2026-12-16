@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Score Master | McGangBang Invitational</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/golf.css?v=39">
+<style>
+  body { background: var(--burgundy); color: var(--ivory); min-height: 100svh; }
+  .sm { max-width: 520px; margin: 0 auto; padding: 1.6rem 1.1rem 4rem; font-family: var(--font-sans); }
+  .sm-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+  .sm-head h1 { font: 600 1.9rem/1.1 var(--font-serif); }
+  .sm-head h1 small { display: block; font: 500 .62rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-champ); margin-bottom: .3rem; }
+  .sm-head a { color: var(--cream-muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+  .sm-card { background: rgba(0,0,0,.22); border: 1px solid var(--gold-border); border-radius: 10px; padding: 1.3rem; }
+  .sm-login label { display: block; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-champ); margin-bottom: .5rem; }
+  .sm-login input { width: 100%; font: 500 1.2rem var(--font-sans); padding: .8rem 1rem; border-radius: 8px; border: 1px solid var(--gold-border); background: rgba(255,255,255,.06); color: var(--ivory); }
+  .sm-btn { width: 100%; margin-top: .9rem; padding: .9rem; border: 0; border-radius: 8px; background: var(--gold-champ); color: var(--burgundy); font: 600 .8rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  .sm-msg { min-height: 1.3em; margin-top: .7rem; font-size: .85rem; color: #ffb4b4; }
+  .sm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; margin-bottom: 1rem; }
+  .sm-tabs button { padding: .7rem .3rem; border-radius: 8px; border: 1px solid var(--gold-border); background: transparent; color: var(--ivory); font: 600 .8rem var(--font-sans); letter-spacing: .08em; cursor: pointer; }
+  .sm-tabs button small { display: block; font-weight: 500; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-muted); margin-top: .15rem; }
+  .sm-tabs button.on { background: var(--tournament-red); border-color: var(--crimson-light); }
+  .sm-row { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; gap: .8rem; padding: .75rem 0; border-top: 1px solid rgba(216,181,104,.15); }
+  .sm-row:first-child { border-top: 0; }
+  .sm-row img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: #4a060b; }
+  .sm-name { font: 600 1.25rem/1.1 var(--font-serif); }
+  .sm-name small { display: block; font: 500 .62rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cream-muted); margin-top: .2rem; }
+  .sm-name small.ok { color: #9fe0a8; } .sm-name small.err { color: #ffb4b4; }
+  .sm-step { display: flex; align-items: center; gap: .35rem; }
+  .sm-step button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-border); background: rgba(255,255,255,.06); color: var(--ivory); font: 500 1.4rem/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
+  .sm-val { min-width: 56px; height: 44px; border-radius: 8px; border: 0; display: grid; place-items: center; font: 600 1.15rem var(--font-sans); cursor: pointer; }
+  .sm-val.under { background: var(--crimson-light); color: #fff; } .sm-val.even { background: #fff; color: var(--burgundy); }
+  .sm-val.over { background: #2d2a28; color: #fff; } .sm-val.none { background: rgba(255,255,255,.12); color: var(--cream-muted); }
+  .sm-help { margin-top: 1rem; font-size: .78rem; line-height: 1.5; color: var(--cream-muted); }
+  .sm-out { background: none; border: 0; color: var(--cream-muted); font: 500 .7rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; margin-top: 1.4rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="sm">
+  <div class="sm-head">
+    <h1><small>McGangBang Invitational</small>Score Master</h1>
+    <a href="index.html">Site &rarr;</a>
+  </div>
+
+  <form class="sm-card sm-login" id="login" hidden>
+    <label for="pin">Passcode</label>
+    <input id="pin" type="password" autocomplete="current-password" required>
+    <button class="sm-btn" type="submit">Unlock</button>
+    <p class="sm-msg" id="loginMsg"></p>
+  </form>
+
+  <section id="board" hidden>
+    <div class="sm-tabs" id="tabs"></div>
+    <div class="sm-card" id="rows"></div>
+    <p class="sm-help">Each player's score to par for the round. Tap + or &minus; after each hole; it saves on its own.
+      Tap the score to set it to E. Long-press the score to clear it.</p>
+    <button class="sm-out" id="logout" type="button">Lock this phone</button>
+  </section>
+</main>
+
+<script src="js/config.js?v=16"></script>
+<script>
+(function () {
+  const cfg = window.MGB_SUPABASE;
+  const FIELD = [
+    ['Ivan', 'ivan.webp?v=2'], ['Edward', 'edward.webp'], ['Carlos', 'carlos.webp'],
+    ['Brandon', 'brandon.webp'], ['Anthony', 'anthony.webp'], ['Alan', 'alan.webp'],
+  ];
+  const ROUNDS = { 1: 'Scholl · Mon', 2: 'The Babe · Tue', 3: 'Hansen · Wed' };
+  const KEY = 'mgbScorePin';
+  const $ = (id) => document.getElementById(id);
+  let pin = localStorage.getItem(KEY) || '';
+  const d = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  let round = d >= '2026-12-23' ? 3 : d >= '2026-12-22' ? 2 : 1;
+  let scores = {};                       // "Ivan|1" -> to_par
+  const timers = {};
+
+  const rpc = (fn, body) => fetch(`${cfg.url}/rest/v1/rpc/${fn}`, {
+    method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}),
+  }).then(async (r) => { if (!r.ok) throw new Error(await r.text()); return r.json(); });
+
+  const fmt = (v) => (v == null ? '–' : v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
+  const cls = (v) => (v == null ? 'none' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
+
+  function showLogin(msg) {
+    $('board').hidden = true; $('login').hidden = false; $('loginMsg').textContent = msg || '';
+    $('pin').focus();
+  }
+  async function showBoard() {
+    $('login').hidden = true; $('board').hidden = false;
+    try {
+      const rows = await rpc('get_scores');
+      scores = {}; rows.forEach((r) => { scores[`${r.player}|${r.round}`] = r.to_par; });
+    } catch (e) { /* show blanks */ }
+    render();
+  }
+
+  function render() {
+    $('tabs').innerHTML = [1, 2, 3].map((r) =>
+      `<button type="button" data-r="${r}" class="${r === round ? 'on' : ''}">Round ${r}<small>${ROUNDS[r]}</small></button>`).join('');
+    $('rows').innerHTML = FIELD.map(([name, photo]) => {
+      const v = scores[`${name}|${round}`];
+      return `<div class="sm-row" data-p="${name}">
+        <img src="images/players/${photo}" alt="">
+        <div class="sm-name">${name}<small class="st"></small></div>
+        <div class="sm-step">
+          <button type="button" data-d="-1" aria-label="${name} one better">&minus;</button>
+          <button type="button" class="sm-val ${cls(v)}" data-v aria-label="${name} score">${fmt(v)}</button>
+          <button type="button" data-d="1" aria-label="${name} one worse">+</button>
+        </div></div>`;
+    }).join('');
+  }
+
+  function setStatus(name, text, kind) {
+    const el = document.querySelector(`.sm-row[data-p="${name}"] .st`);
+    if (el) { el.textContent = text; el.className = 'st ' + (kind || ''); }
+  }
+
+  function change(name, v) {
+    const k = `${name}|${round}`, r = round;
+    if (v == null) delete scores[k]; else scores[k] = v;
+    const btn = document.querySelector(`.sm-row[data-p="${name}"] [data-v]`);
+    btn.textContent = fmt(v); btn.className = `sm-val ${cls(v)}`;
+    setStatus(name, 'Saving…');
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(async () => {
+      try {
+        const res = await rpc('set_score', { p_pin: pin, p_player: name, p_round: r, p_to_par: v ?? null });
+        if (res === 'ok') { if (r === round) setStatus(name, 'Saved ✓', 'ok'); }
+        else if (res === 'locked') setStatus(name, 'Locked: too many wrong passcodes', 'err');
+        else { localStorage.removeItem(KEY); pin = ''; showLogin('Passcode changed. Enter it again.'); }
+      } catch (e) { setStatus(name, 'Not saved, check signal', 'err'); }
+    }, 450);
+  }
+
+  $('tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    round = +b.dataset.r; render();
+  });
+  let pressTimer = null, longPressed = false;
+  $('rows').addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    longPressed = false;
+    pressTimer = setTimeout(() => { longPressed = true; change(b.closest('.sm-row').dataset.p, null); }, 650);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => $('rows').addEventListener(t, () => clearTimeout(pressTimer)));
+  $('rows').addEventListener('click', (e) => {
+    const row = e.target.closest('.sm-row'); if (!row) return;
+    const name = row.dataset.p, cur = scores[`${name}|${round}`];
+    const step = e.target.closest('[data-d]');
+    if (step) change(name, (cur ?? 0) + +step.dataset.d);
+    else if (e.target.closest('[data-v]') && !longPressed) change(name, 0);
+  });
+  $('rows').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-v]')) e.preventDefault(); });
+
+  $('login').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const tryPin = $('pin').value.trim();
+    $('loginMsg').textContent = 'Checking…';
+    try {
+      const res = await rpc('check_score_pin', { p_pin: tryPin });
+      if (res === 'ok') { pin = tryPin; localStorage.setItem(KEY, pin); $('pin').value = ''; showBoard(); }
+      else showLogin(res === 'locked' ? 'Too many wrong tries. Wait 15 minutes.' : 'Wrong passcode.');
+    } catch (err) {
+      showLogin(/check_score_pin/.test(String(err)) ? 'Scores aren’t set up in Supabase yet (run supabase/scores.sql).' : 'Couldn’t reach the database. Check your signal.');
+    }
+  });
+  $('logout').addEventListener('click', () => { localStorage.removeItem(KEY); pin = ''; showLogin(); });
+
+  pin ? showBoard() : showLogin();
+})();
+</script>
+</body>
+</html>
