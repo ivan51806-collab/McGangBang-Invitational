@@ -1,10 +1,11 @@
-// One countdown per tournament day, each to midnight (viewer's local time).
-// When one runs out, the next one takes over. After Day 3 begins, the
-// "Final Round Is Underway" banner shows instead.
+// One countdown per round, each to its tee time. The courses are in Los Angeles,
+// so the times are fixed in Pacific time (PST, UTC-8 in December) and count down
+// correctly from anywhere. When one tee time passes, the next round takes over.
+// After the Round 3 tee time, the "Final Round Is Underway" banner shows instead.
 const DAYS = [
-  { label: 'Countdown to Day 1', target: 'Round 1 &middot; <strong>Monday, December 21</strong>',    at: new Date(2026, 11, 21) },
-  { label: 'Countdown to Day 2', target: 'Round 2 &middot; <strong>Tuesday, December 22</strong>',   at: new Date(2026, 11, 22) },
-  { label: 'Countdown to Day 3', target: 'Round 3 &middot; <strong>Wednesday, December 23</strong>', at: new Date(2026, 11, 23) },
+  { label: 'Countdown to Round 1', target: 'Scholl Canyon &middot; <strong>Monday, Dec 21 &middot; 7:10 AM</strong>',   at: new Date('2026-12-21T07:10:00-08:00') },
+  { label: 'Countdown to Round 2', target: 'The Zaharias &middot; <strong>Tuesday, Dec 22 &middot; 7:20 AM</strong>',   at: new Date('2026-12-22T07:20:00-08:00') },
+  { label: 'Countdown to Round 3', target: 'Hansen Dam &middot; <strong>Wednesday, Dec 23 &middot; 10:40 AM</strong>', at: new Date('2026-12-23T10:40:00-08:00') },
 ];
 
 const units = {
