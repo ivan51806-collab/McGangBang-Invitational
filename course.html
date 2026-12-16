@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses | McGangBang Invitational</title>
+<meta name="description" content="The McGangBang Invitational: three days, three courses, one red jacket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/golf.css?v=23">
+</head>
+<body class="page-course">
+
+<!-- Header -->
+<header class="header">
+  <a href="index.html" class="brand">
+    <img src="images/mascot.webp" alt="McGangBang Invitational logo" class="brand-logo">
+    <span class="brand-text">
+      <span class="brand-name">McGangBang</span>
+      <span class="brand-sub">Invitational</span>
+    </span>
+  </a>
+  <span class="brand-rule" aria-hidden="true"></span>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav" id="nav">
+    <a href="index.html">Home</a>
+    <a href="#" class="soon">Leaderboard</a>
+    <a href="players.html">Players</a>
+    <a href="index.html#courses" class="active">Courses</a>
+    <a href="index.html#clubhouse">Clubhouse</a>
+  </nav>
+</header>
+
+<main id="course">
+  <section class="course-top">
+    <p class="course-round" id="courseRound"></p>
+    <h1 class="course-name" id="courseName"></h1>
+    <p class="course-nick" id="courseNick"></p>
+    <span class="course-rule" aria-hidden="true"></span>
+  </section>
+
+  <section class="course-about">
+    <div class="course-about-inner">
+      <div class="course-desc" id="courseDesc"></div>
+      <dl class="course-facts" id="courseFacts"></dl>
+    </div>
+  </section>
+
+  <section class="course-holes">
+    <div class="section-head">
+      <p class="eyebrow dark">Hole by Hole</p>
+      <h2>The Layout</h2>
+    </div>
+    <div id="courseHoles"></div>
+  </section>
+
+  <nav class="course-others" id="courseOthers" aria-label="Other courses"></nav>
+</main>
+
+<footer class="footer">
+  <img src="images/mascot.webp" alt="" class="footer-logo">
+  <p>The McGangBang Invitational · Est. 2026</p>
+</footer>
+
+<div class="hole-view" id="holeView" hidden role="dialog" aria-modal="true">
+  <div class="hole-view-backdrop" data-close></div>
+  <figure class="hole-view-card">
+    <button class="profile-x" type="button" data-close aria-label="Close">&times;</button>
+    <img id="holeViewImg" alt="">
+    <figcaption id="holeViewCap"></figcaption>
+  </figure>
+</div>
+
+<script src="js/courses.js?v=1"></script>
+</body>
+</html>

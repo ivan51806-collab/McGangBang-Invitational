@@ -909,3 +909,107 @@ a { color: inherit; text-decoration: none; }
   .pf-stat:nth-child(odd) { border-left: 0; }
   .pf-stat:nth-child(n+3) { border-top: 1px solid #eee3d2; }
 }
+
+/* ======================= Course pages ======================= */
+.course-top {
+  background: var(--burgundy); color: var(--ivory); text-align: center;
+  padding: clamp(3.5rem, 9vh, 5.5rem) 1.5rem clamp(3rem, 7vh, 4.5rem);
+}
+.course-round {
+  font-family: var(--font-sans); font-weight: 500; font-size: .8125rem; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--gold-champ);
+}
+.course-name {
+  font-family: var(--font-serif); font-weight: 600; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1;
+  letter-spacing: -.01em; margin: 1rem 0 .4rem;
+}
+.course-nick { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: var(--cream-muted); }
+.course-rule { display: block; width: 72px; height: 1px; background: var(--gold-champ); margin: 1.8rem auto 0; }
+
+.course-about { background: var(--cream); padding: clamp(3rem, 7vw, 5rem) 1.5rem; }
+.course-about-inner {
+  max-width: 1000px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start;
+}
+.course-desc p { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.6; color: #3b2f2a; }
+.course-desc p + p { margin-top: 1rem; }
+.course-facts {
+  background: #fff; border: 1px solid #e6dccb; border-top: 4px solid var(--tournament-red);
+  display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+}
+.course-facts > div { padding: 1.2rem .5rem; }
+.course-facts > div + div { border-left: 1px solid #eee3d2; }
+.course-facts .cf-mix { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #eee3d2; }
+.course-facts dt { font: 500 .66rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.course-facts dd { font-family: var(--font-serif); font-weight: 600; font-size: 1.9rem; line-height: 1.2; color: var(--burgundy); }
+.course-facts .cf-mix dd { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: 1.15rem; margin-top: .3rem; }
+.course-facts .cf-mix b { color: var(--tournament-red); }
+
+.course-holes { background: var(--paper); padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem; }
+.nine-title {
+  max-width: 1100px; margin: 0 auto 1.4rem; display: flex; align-items: center; gap: 1.2rem;
+  font-family: var(--font-serif); font-weight: 600; font-size: 1.6rem; color: var(--burgundy);
+}
+.nine-title::after { content: ""; flex: 1; height: 1px; background: var(--gold-border); }
+.holes-grid + .nine-title { margin-top: 3.5rem; }
+.holes-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
+}
+.hole {
+  display: flex; flex-direction: column; text-align: left; font: inherit; color: inherit; cursor: default;
+  background: #fff; border: 1px solid #e6dccb; padding: 0; transition: transform .25s, box-shadow .25s;
+}
+.hole:has(.has-img) { cursor: zoom-in; }
+.hole:has(.has-img):hover { transform: translateY(-4px); box-shadow: 0 16px 30px rgba(48,6,9,.12); }
+.hole-art {
+  position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #5c0b12 0%, var(--burgundy) 75%);
+}
+.hole-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.hole-art.has-img .hole-ph { display: none; }
+.hole-ph {
+  position: absolute; inset: 1rem; border: 1px solid var(--gold-border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+}
+.hole-ph b { font-family: var(--font-serif); font-weight: 500; font-size: 5rem; line-height: 1; color: var(--ivory); }
+.hole-ph small { font: 500 .62rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-champ); }
+.hole-info { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; padding: .9rem 1.1rem; border-top: 3px solid var(--gold-champ); }
+.hole-no { font-family: var(--font-serif); font-weight: 600; font-size: 1.35rem; color: var(--burgundy); }
+.hole-meta { font: 500 .7rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.course-others { display: grid; grid-template-columns: 1fr 1fr; background: var(--burgundy); border-top: 1px solid var(--gold-border); }
+.course-others a { padding: 2.2rem 1.5rem; text-align: center; color: var(--ivory); transition: background .25s; }
+.course-others a + a { border-left: 1px solid var(--gold-border); }
+.course-others a:hover { background: var(--crimson-dark); }
+.course-others small { display: block; font: 500 .7rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-champ); }
+.course-others span { font-family: var(--font-serif); font-weight: 600; font-size: 1.8rem; }
+
+.hole-view { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem; }
+.hole-view-backdrop { position: absolute; inset: 0; background: rgba(20,2,4,.85); }
+.hole-view-card { position: relative; margin: 0; background: #fff; padding: .8rem; max-width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; }
+.hole-view-card img { display: block; max-width: 100%; max-height: calc(100svh - 7rem); object-fit: contain; }
+.hole-view-card figcaption { font-family: var(--font-serif); font-weight: 600; font-size: 1.2rem; color: var(--burgundy); text-align: center; padding-top: .6rem; }
+
+/* course cards on the home page link here */
+a.round-card { display: block; color: inherit; }
+.round-more { display: inline-block; margin-top: 1.3rem; font: 600 .72rem var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--tournament-red); border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+
+@media (max-width: 860px) {
+  .course-about-inner { grid-template-columns: 1fr; }
+  .holes-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .hole-ph b { font-size: 3.6rem; }
+  .hole-info { flex-direction: column; gap: .15rem; padding: .7rem .8rem; }
+}
+@media (max-width: 600px) {
+  .course-others { grid-template-columns: 1fr; }
+  .course-others a + a { border-left: 0; border-top: 1px solid var(--gold-border); }
+}
+.page-course { font-variant-numeric: lining-nums; }
+.hole-ph { text-align: center; }
+.course-facts dd { white-space: nowrap; }
+@media (max-width: 600px) {
+  .course-round { font-size: .7rem; letter-spacing: .14em; }
+  .course-facts dd { font-size: 1.5rem; }
+  .hole-ph small { font-size: .55rem; letter-spacing: .14em; }
+}
