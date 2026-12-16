@@ -1285,3 +1285,47 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 }
 /* the `font:` shorthand resets numerals, so set lining figures after it */
 .sb-r, .sc-head b, .lbt-player b, .lb-tabs button, .hole-no, .hb-title, .nine-title { font-variant-numeric: lining-nums; }
+
+/* ---------- Scorecard view (from the leaderboards and the score strip) ---------- */
+.profile.is-score .profile-card { width: min(620px, 100%); }
+.profile.is-score .profile-body { display: block; }
+.profile.is-score .profile-x { background: rgba(255,255,255,.12); }
+.scv { font-variant-numeric: lining-nums tabular-nums; padding-bottom: 1.6rem; }
+.scv-head { display: flex; align-items: center; gap: 1rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--burgundy); color: var(--ivory); padding-right: 4rem; }
+.scv-head img, .scv-init { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid var(--gold-champ); flex: none; }
+.scv-init { display: grid; place-items: center; font: 600 1.8rem var(--font-serif); background: var(--tournament-red); }
+.scv-head h2 { font: 600 1.6rem/1.1 var(--font-serif); color: var(--ivory); font-variant-numeric: lining-nums; }
+.scv-head p { font: italic 500 1.05rem var(--font-serif); color: var(--gold-champ); margin: .15rem 0 0; }
+.scv-tabs { display: flex; border-bottom: 1px solid #eee3d2; background: #fff; }
+.scv-tabs button {
+  flex: 1; position: relative; padding: .8rem .4rem .85rem; border: 0; background: none; cursor: pointer;
+  font: 600 1.1rem/1.1 var(--font-serif); color: rgba(48,6,9,.4); font-variant-numeric: lining-nums;
+}
+.scv-tabs button small { display: block; font: 500 .55rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; margin-top: .25rem; }
+.scv-tabs button::after { content: ""; position: absolute; left: 25%; right: 25%; bottom: -1px; height: 3px; background: var(--tournament-red); transform: scaleX(0); transition: transform .3s; }
+.scv-tabs button.on { color: var(--burgundy); }
+.scv-tabs button.on small { color: var(--tournament-red); }
+.scv-tabs button.on::after { transform: scaleX(1); }
+.scv-total { text-align: center; padding: 1.4rem 1.2rem .4rem; }
+.scv-big { font: 600 4rem/1 var(--font-sans); letter-spacing: -.02em; }
+.scv-big.under { color: var(--crimson-light); } .scv-big.even, .scv-big.none { color: var(--burgundy); } .scv-big.over { color: #2d2a28; }
+.scv-big.none { opacity: .35; }
+.scv-facts { display: flex; justify-content: center; gap: 0; margin-top: .9rem; }
+.scv-facts span { padding: 0 1.4rem; display: flex; flex-direction: column; gap: .2rem; }
+.scv-facts span + span { border-left: 1px solid #e6dccb; }
+.scv-facts small { font: 500 .6rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.scv-facts b { font: 600 1.05rem var(--font-sans); color: var(--burgundy); }
+.scv-course { margin-top: 1rem; font: 500 .65rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.scv-course .dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-champ); margin: 0 .6em; vertical-align: middle; }
+.scv .sc { margin: 1rem 1.2rem 0; }
+.scv-more { display: block; margin: 1.3rem auto 0; background: none; border: 0; cursor: pointer; font: 600 .7rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--tournament-red); }
+@media (max-width: 600px) {
+  .scv-head { padding: 1.1rem 1.1rem 1rem; padding-right: 3.6rem; }
+  .scv-head img, .scv-init { width: 54px; height: 54px; }
+  .scv-head h2 { font-size: 1.35rem; }
+  .scv-big { font-size: 3.4rem; }
+  .scv .sc { margin: 1rem .6rem 0; }
+  .scv-course { line-height: 1.8; }
+}
+.scv-head p, .lbt-player small, .pc-nick { font-variant-numeric: lining-nums; }
+@media (max-width: 760px) { .scv { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }   /* clears Safari's floating toolbar */

@@ -34,7 +34,7 @@
     return `
         <div class="lbt-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Thru</span></div>
         ${rows.map((r) => `
-          <a class="lbt-row${done && r.lead ? ' champ' : ''}" href="players.html#${r.name.toLowerCase()}">
+          <a class="lbt-row${done && r.lead ? ' champ' : ''}" href="players.html#${r.name.toLowerCase()}" data-sc="${round}">
             <span class="lbt-pos">${r.pos}</span>
             <span class="lbt-player">
               <img src="images/players/${r.photo}" alt="" loading="lazy">

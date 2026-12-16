@@ -140,44 +140,79 @@ const ROUNDS = {
       const r = await fetch(`${cfg.url}/rest/v1/rpc/get_pulls`, {
         method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: '{}',
       });
-      if (r.ok) pulls = await r.json();
+      if (r.ok) { const j = await r.json(); pulls = Array.isArray(j) ? j : null; }
     } catch (e) { /* the can just shows as unknown */ }
   }
   loadPulls();
 
   // ---------- Scorecards (hole by hole, from the Score Master page) ----------
-  function scorecardsHTML(p) {
-    const INFO = window.MGB_ROUND_INFO;
-    if (!INFO) return '';
+  const fmtPar = (v) => (v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
+  const tonePar = (v) => (v == null ? 'none' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
+  // one round's numbers and its front/back nine tables
+  function roundCard(p, r) {
+    const INFO = window.MGB_ROUND_INFO, I = INFO[r], pars = I.pars;
     const sums = window.MGB_summarize ? window.MGB_summarize(window.MGB_holes || []) : [];
-    const fmt = (v) => (v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
-    const tone = (v) => (v == null ? '' : v < 0 ? 'under' : v > 0 ? 'over' : 'even');
-    const cards = (p.rounds || []).map((r) => {
-      const I = INFO[r], pars = I.pars;
-      const s = sums.find((x) => x.player === p.name && x.round === r);
-      const card = s ? s.card : Array(18).fill(null);
-      const cell = (i) => {
-        const v = card[i]; if (v == null) return '<td></td>';
-        const d = pars ? v - pars[i] : 0;
-        const k = !pars ? '' : d <= -2 ? 'eagle' : d === -1 ? 'birdie' : d === 1 ? 'bogey' : d >= 2 ? 'double' : 'par';
-        return `<td><span class="sc-s ${k}">${v}</span></td>`;
-      };
-      const sum = (a, b, arr) => { const xs = arr.slice(a, b).filter((v) => v != null); return xs.length ? xs.reduce((x, y) => x + y, 0) : ''; };
-      const nine = (a, label) => `
+    const s = sums.find((x) => x.player === p.name && x.round === r) || null;
+    const card = s ? s.card : Array(18).fill(null);
+    const cell = (i) => {
+      const v = card[i]; if (v == null) return '<td></td>';
+      const d = pars ? v - pars[i] : 0;
+      const k = !pars ? '' : d <= -2 ? 'eagle' : d === -1 ? 'birdie' : d === 1 ? 'bogey' : d >= 2 ? 'double' : 'par';
+      return `<td><span class="sc-s ${k}">${v}</span></td>`;
+    };
+    const sum = (a, b, arr) => { const xs = arr.slice(a, b).filter((v) => v != null); return xs.length ? xs.reduce((x, y) => x + y, 0) : ''; };
+    const nine = (a, label) => `
         <table class="sc-t">
           <tr class="sc-hole"><th>Hole</th>${Array.from({ length: 9 }, (_, i) => `<td>${a + i + 1}</td>`).join('')}<td class="sc-sum">${label}</td></tr>
           <tr class="sc-par"><th>Par</th>${Array.from({ length: 9 }, (_, i) => `<td>${pars ? pars[a + i] : '–'}</td>`).join('')}<td class="sc-sum">${pars ? sum(a, a + 9, pars) : '–'}</td></tr>
           <tr class="sc-score"><th>Score</th>${Array.from({ length: 9 }, (_, i) => cell(a + i)).join('')}<td class="sc-sum">${sum(a, a + 9, card)}</td></tr>
         </table>`;
+    return { I, s, tables: `<div class="sc-scroll">${nine(0, 'Out')}${nine(9, 'In')}</div>` };
+  }
+
+  // all rounds, stacked (inside the full profile on the Players page)
+  function scorecardsHTML(p) {
+    if (!window.MGB_ROUND_INFO) return '';
+    const cards = (p.rounds || []).map((r) => {
+      const { I, s, tables } = roundCard(p, r);
       const head = s
-        ? `<span class="sc-tot ${tone(s.to_par)}">${s.to_par == null ? '' : fmt(s.to_par)}</span><span class="sc-meta">${s.strokes} strokes · ${s.thru === 18 ? 'Final' : 'Thru ' + s.thru}</span>`
+        ? `<span class="sc-tot ${tonePar(s.to_par)}">${s.to_par == null ? '' : fmtPar(s.to_par)}</span><span class="sc-meta">${s.strokes} strokes · ${s.thru === 18 ? 'Final' : 'Thru ' + s.thru}</span>`
         : `<span class="sc-meta">${I.day.split(',')[0]} · ${I.tee}</span>`;
       return `<div class="sc">
         <div class="sc-head"><b>Round ${r}<small>${I.course}</small></b><span class="sc-right">${head}</span></div>
-        <div class="sc-scroll">${nine(0, 'Out')}${nine(9, 'In')}</div>
+        ${tables}
       </div>`;
     });
     return cards.length ? cards.join('') : '<p class="pf-muted">Not entered in a round yet.</p>';
+  }
+
+  // the leaderboard version: one round at a time, with that day's total up top
+  function scoreViewHTML(i, r) {
+    const p = PLAYERS[i];
+    const rounds = (p.rounds || []).length ? p.rounds : [r];
+    if (!rounds.includes(r)) r = rounds[0];
+    const { I, s, tables } = roundCard(p, r);
+    const big = s && s.to_par != null ? fmtPar(s.to_par) : (s ? s.strokes : '–');
+    const status = !s ? `Tees off ${I.day.split(',')[0]} · ${I.tee}` : s.thru === 18 ? 'Final' : `Thru ${s.thru}`;
+    return `
+      <div class="scv" data-i="${i}" data-r="${r}">
+        <div class="scv-head">
+          ${p.photo ? `<img src="images/players/${esc(p.photo)}" alt="">` : `<span class="scv-init">${esc(p.name[0])}</span>`}
+          <div><h2 id="profileName">${esc(fullName(p))}</h2>${p.nickname ? `<p>&ldquo;${esc(p.nickname)}&rdquo;</p>` : ''}</div>
+        </div>
+        <div class="scv-tabs" role="tablist">${rounds.map((x) =>
+          `<button type="button" role="tab" data-scr="${x}" class="${x === r ? 'on' : ''}" aria-selected="${x === r}">Round ${x}<small>${window.MGB_ROUND_INFO[x].short}</small></button>`).join('')}</div>
+        <div class="scv-total">
+          <div class="scv-big ${s && s.to_par != null ? tonePar(s.to_par) : 'none'}">${big}</div>
+          <div class="scv-facts">
+            <span><small>Strokes</small><b>${s ? s.strokes : '–'}</b></span>
+            <span><small>Status</small><b>${status}</b></span>
+          </div>
+          <p class="scv-course">${I.course}<i class="dot"></i>${I.day}<i class="dot"></i>Par ${I.par}</p>
+        </div>
+        <div class="sc">${tables}</div>
+        <button type="button" class="scv-more" data-profile="${i}">Full player profile &rarr;</button>
+      </div>`;
   }
 
   function stat(label, value) {
@@ -222,6 +257,15 @@ const ROUNDS = {
         <h3 class="pf-h">Scorecards</h3>
         ${scorecardsHTML(p)}
       </div>`;
+    prof.classList.remove('is-score');
+    present();
+  }
+  function openScore(i, r) {
+    body.innerHTML = scoreViewHTML(i, r);
+    prof.classList.add('is-score');
+    present();
+  }
+  function present() {
     clearTimeout(hideTimer);
     if (window.mgbCloseMenu) window.mgbCloseMenu();
     lockScroll();
@@ -246,6 +290,8 @@ const ROUNDS = {
   if (grid) grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
   // Anywhere on the site (leaderboard, score strip…): a link to players.html#name
   // pulls that player's card up right here instead of changing pages.
+  // Leaderboard rows and the score strip carry data-sc="<round>": those open the
+  // scorecard view (that day's total + scorecard, switchable by round).
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="players.html#"]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -253,7 +299,23 @@ const ROUNDS = {
     const i = PLAYERS.findIndex((p) => p.name.toLowerCase() === want);
     if (i < 0) return;
     e.preventDefault();
-    open(i);
+    if (a.dataset.sc) openScore(i, +a.dataset.sc); else open(i);
+  });
+  // inside the scorecard view: switch rounds, or jump to the full profile
+  body.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-scr]');
+    if (t) {
+      const v = body.querySelector('.scv');
+      body.innerHTML = scoreViewHTML(+v.dataset.i, +t.dataset.scr);
+      return;
+    }
+    const m = e.target.closest('[data-profile]');
+    if (m) { open(+m.dataset.profile); prof.querySelector('.profile-card').scrollTop = 0; }
+  });
+  // scores refresh every 30s: keep an open scorecard current
+  document.addEventListener('mgb:scores', () => {
+    const v = !prof.hidden && body.querySelector('.scv');
+    if (v) body.innerHTML = scoreViewHTML(+v.dataset.i, +v.dataset.r);
   });
   // players.html#ivan (from the score strip) opens that player's profile
   function openFromHash() {

@@ -80,7 +80,7 @@
       </button>
       <div class="sb-list">
         ${rows.map((r) => `
-          <a class="sb-p" href="players.html#${r.name.toLowerCase()}">
+          <a class="sb-p" href="players.html#${r.name.toLowerCase()}" data-sc="${round}">
             <span class="sb-pic"><img src="images/players/${r.photo}" alt="" loading="lazy"><b class="sb-score ${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</b></span>
             <span class="sb-name">${pos(r)}${r.name.toUpperCase()}</span>
           </a>`).join('')}
