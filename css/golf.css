@@ -1337,3 +1337,16 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
   }
   .profile-card { overscroll-behavior-y: none; }
 }
+
+/* Full profile layout: photo in a box beside the details, scorecards across the full width below */
+.pf-photo { align-self: start; min-height: 0; aspect-ratio: 4 / 4.6; border-right: 0; border-bottom: 3px solid var(--gold); }
+.pf-cards { grid-column: 1 / -1; padding: 0 2.4rem 2.4rem; border-top: 1px solid #eee3d2; padding-top: 1.6rem; }
+.pf-cards .sc { margin-top: 1rem; }
+@media (min-width: 761px) {
+  .pf-cards { display: grid; grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .pf-photo { aspect-ratio: 4 / 3.6; }
+  .pf-info { padding-bottom: 1.5rem; }
+  .pf-cards { padding: 1.3rem 1.3rem calc(7rem + env(safe-area-inset-bottom)); }   /* clears Safari's floating toolbar */
+}

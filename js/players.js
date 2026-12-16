@@ -254,6 +254,8 @@ const ROUNDS = {
           <div><h3 class="pf-h">Current Can</h3><p class="pf-can">${can}</p></div>
         </div>
         ${bag ? `<h3 class="pf-h">In the Bag</h3><dl class="pf-stats pf-bag">${bag}</dl>` : ''}
+      </div>
+      <div class="pf-cards">
         <h3 class="pf-h">Scorecards</h3>
         ${scorecardsHTML(p)}
       </div>`;
