@@ -7,12 +7,13 @@
   if (!bar) return;
 
   const FIELD = [
-    { name: 'Ivan', photo: 'ivan.webp?v=2' },
-    { name: 'Edward', photo: 'edward.webp' },
-    { name: 'Carlos', photo: 'carlos.webp' },
-    { name: 'Brandon', photo: 'brandon.webp' },
-    { name: 'Anthony', photo: 'anthony.webp' },
-    { name: 'Alan', photo: 'alan.webp' },
+    // rounds: keep in step with `rounds` in js/players.js (and score.html)
+    { name: 'Ivan', photo: 'ivan.webp?v=2', rounds: [1, 2] },
+    { name: 'Edward', photo: 'edward.webp', rounds: [1] },
+    { name: 'Carlos', photo: 'carlos.webp', rounds: [1, 2, 3] },
+    { name: 'Brandon', photo: 'brandon.webp', rounds: [1, 2, 3] },
+    { name: 'Anthony', photo: 'anthony.webp', rounds: [1, 2] },
+    { name: 'Alan', photo: 'alan.webp', rounds: [1, 2, 3] },
   ];
   const ROUNDS = { 1: 'Scholl', 2: 'The Babe', 3: 'Hansen' };
 
@@ -32,6 +33,7 @@
   function render() {
     const mine = Object.fromEntries(scores.filter((s) => s.round === round).map((s) => [s.player, s.to_par]));
     const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ?? null }))
+      .filter((p) => p.rounds.includes(round) || p.v != null)
       .sort((a, b) => (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
     const pos = (r) => {
       if (r.v == null) return '';

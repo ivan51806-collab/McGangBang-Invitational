@@ -70,8 +70,9 @@
 (function () {
   const cfg = window.MGB_SUPABASE;
   const FIELD = [
-    ['Ivan', 'ivan.webp?v=2'], ['Edward', 'edward.webp'], ['Carlos', 'carlos.webp'],
-    ['Brandon', 'brandon.webp'], ['Anthony', 'anthony.webp'], ['Alan', 'alan.webp'],
+    // [name, photo, rounds they play] (keep in step with js/players.js)
+    ['Ivan', 'ivan.webp?v=2', [1, 2]], ['Edward', 'edward.webp', [1]], ['Carlos', 'carlos.webp', [1, 2, 3]],
+    ['Brandon', 'brandon.webp', [1, 2, 3]], ['Anthony', 'anthony.webp', [1, 2]], ['Alan', 'alan.webp', [1, 2, 3]],
   ];
   const ROUNDS = { 1: 'Scholl · Mon', 2: 'The Babe · Tue', 3: 'Hansen · Wed' };
   const KEY = 'mgbScorePin';
@@ -105,7 +106,7 @@
   function render() {
     $('tabs').innerHTML = [1, 2, 3].map((r) =>
       `<button type="button" data-r="${r}" class="${r === round ? 'on' : ''}">Round ${r}<small>${ROUNDS[r]}</small></button>`).join('');
-    $('rows').innerHTML = FIELD.map(([name, photo]) => {
+    $('rows').innerHTML = FIELD.filter(([name, , rs]) => rs.includes(round) || scores[`${name}|${round}`] != null).map(([name, photo]) => {
       const v = scores[`${name}|${round}`];
       return `<div class="sm-row" data-p="${name}">
         <img src="images/players/${photo}" alt="">
