@@ -1,46 +1,146 @@
 // ---------------------------------------------------------------
-// THE FIELD: edit the players here.
-//   handicap: a number (e.g. 18.4), or null to show "TBD"
-//   photo:    put the picture in images/players/ and give its file name,
-//             or leave it null to show their initial instead
-//   nickname: optional, shown in quotes under the name
-//   bio:      the short description on their card
+// THE FIELD: edit the players here. Leave anything you don't know
+// as null or '' and the card just skips it.
+//   last:      last name (optional)
+//   nickname:  shown in quotes under the name
+//   handicap:  a number (e.g. 18.4), or null for "TBD"
+//   photo:     a file in images/players/, or null to show their initial
+//   hometown, age
+//   rounds:    which days they're playing, e.g. [1, 2]
+//   odds:      odds to win, e.g. '250-1'
+//   bio:       the scouting report
+//   strength / weakness: one-liners for the profile
+//   bag:       { driver: '', putter: '', ball: '' }
 // ---------------------------------------------------------------
 const PLAYERS = [
-  { name: 'Ivan',    nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Carlos',  nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Brandon', nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp', hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Alan',    nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
+  { name: 'Ivan',    nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  { name: 'Carlos',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  { name: 'Brandon', nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  {
+    name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp',
+    hometown: 'Arleta', age: 24, rounds: [1, 2], odds: null,
+    bio: 'The 24-year-old out of Arleta arrives at his first Invitational carrying a 33.3 handicap and an unshakable belief that none of it is his fault. ' +
+         'When a shot goes sideways, the club hears about it first. Rios has never hit a bad shot in his life, only been let down by a 7-iron he should have known better than to trust. ' +
+         'Expect long walks, firm words with his equipment and absolutely zero accountability.',
+    strength: 'Unbreakable confidence in himself.',
+    weakness: 'The club. Every time. Just ask him.',
+  },
+  { name: 'Alan',    nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
 ];
 
-(function () {
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const grid = document.getElementById('playersGrid');
+const ROUNDS = {
+  1: { course: 'Scholl Canyon', date: 'Mon, Dec 21', tee: '7:10 AM' },
+  2: { course: 'The Zaharias', date: 'Tue, Dec 22', tee: '7:20 AM' },
+  3: { course: 'Hansen Dam', date: 'Wed, Dec 23', tee: '10:40 AM' },
+};
 
-  grid.innerHTML = PLAYERS.map((p, i) => {
-    const hcp = p.handicap === null || p.handicap === undefined || p.handicap === '' ? 'TBD'
-      : (Number(p.handicap) < 0 ? '+' + Math.abs(p.handicap) : p.handicap);
-    const photo = p.photo
-      ? `<img src="images/players/${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">`
-      : `<span class="pc-initial">${esc(p.name[0])}</span>`;
-    return `
-      <article class="player-card" style="--i:${i}">
+(function () {
+  const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const grid = document.getElementById('playersGrid');
+  const fullName = (p) => p.name + (p.last ? ' ' + p.last : '');
+  const hcpText = (p) => (p.handicap === null || p.handicap === undefined || p.handicap === '') ? 'TBD'
+    : (Number(p.handicap) < 0 ? '+' + Math.abs(p.handicap) : String(p.handicap));
+  const photoHTML = (p) => p.photo
+    ? `<img src="images/players/${esc(p.photo)}" alt="${esc(fullName(p))}" loading="lazy">`
+    : `<span class="pc-initial">${esc(p.name[0])}</span>`;
+  const roundsHTML = (p) => `<div class="pc-rounds" aria-label="Rounds entered">${[1, 2, 3].map((r) =>
+    `<span class="${(p.rounds || []).includes(r) ? 'in' : ''}" title="${ROUNDS[r].course}">R${r}</span>`).join('')}</div>`;
+
+  grid.innerHTML = PLAYERS.map((p, i) => `
+      <article class="player-card" style="--i:${i}" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(fullName(p))}'s profile">
         <div class="pc-photo">
-          ${photo}
-          <div class="pc-hcp"><span>HCP</span><b>${esc(hcp)}</b></div>
+          ${photoHTML(p)}
+          <div class="pc-hcp"><span>HCP</span><b>${esc(hcpText(p))}</b></div>
           <div class="pc-no">No. ${String(i + 1).padStart(2, '0')}</div>
         </div>
         <div class="pc-body">
-          <h2 class="pc-name">${esc(p.name)}${p.last ? " " + esc(p.last) : ""}</h2>
+          <h2 class="pc-name">${esc(fullName(p))}</h2>
           ${p.nickname ? `<p class="pc-nick">&ldquo;${esc(p.nickname)}&rdquo;</p>` : ''}
           ${p.hometown ? `<p class="pc-home">${esc(p.hometown)}</p>` : ''}
+          ${roundsHTML(p)}
           <span class="pc-rule" aria-hidden="true"></span>
-          <p class="pc-bio">${esc(p.bio)}</p>
+          <p class="pc-bio">${p.bio ? esc(p.bio.split('. ')[0].replace(/\.?$/, '.')) : 'Scouting report coming soon.'}</p>
+          <span class="pc-more">View Profile &rarr;</span>
         </div>
-      </article>`;
-  }).join('');
+      </article>`).join('');
+
+  // ---------- Full profile ----------
+  const prof = document.getElementById('profile');
+  const body = document.getElementById('profileBody');
+  let pulls = null;
+
+  async function loadPulls() {
+    const cfg = window.MGB_SUPABASE;
+    if (!cfg) return;
+    try {
+      const r = await fetch(`${cfg.url}/rest/v1/rpc/get_pulls`, {
+        method: 'POST', headers: { apikey: cfg.key, 'Content-Type': 'application/json' }, body: '{}',
+      });
+      if (r.ok) pulls = await r.json();
+    } catch (e) { /* the can just shows as unknown */ }
+  }
+  loadPulls();
+
+  function stat(label, value) {
+    return `<div class="pf-stat"><dt>${label}</dt><dd>${esc(value)}</dd></div>`;
+  }
+
+  function open(i) {
+    const p = PLAYERS[i];
+    const pull = (pulls || []).find((x) => x.player_name && x.player_name.toLowerCase() === p.name.toLowerCase());
+    const can = pull && pull.can_id
+      ? `<span class="rarity-pill rarity-${esc(pull.rarity.toLowerCase())}">${esc(pull.rarity)}</span> <b>${esc(pull.can_name)}</b>`
+      : `<span class="pf-muted">Hasn't ripped a pack yet</span>`;
+    const entered = (p.rounds || []).length
+      ? p.rounds.map((r) => `<li><b>Round ${r}</b> &middot; ${ROUNDS[r].course}<span>${ROUNDS[r].date} &middot; ${ROUNDS[r].tee}</span></li>`).join('')
+      : '<li class="pf-muted">To be confirmed</li>';
+    const bag = p.bag ? Object.entries(p.bag).filter(([, v]) => v).map(([k, v]) => stat(k, v)).join('') : '';
+
+    body.innerHTML = `
+      <div class="pf-photo">${photoHTML(p)}<div class="pc-hcp"><span>HCP</span><b>${esc(hcpText(p))}</b></div></div>
+      <div class="pf-info">
+        <p class="eyebrow">No. ${String(i + 1).padStart(2, '0')} &middot; The Field</p>
+        <h2 class="pf-name" id="profileName">${esc(fullName(p))}</h2>
+        ${p.nickname ? `<p class="pc-nick">&ldquo;${esc(p.nickname)}&rdquo;</p>` : ''}
+        <dl class="pf-stats">
+          ${stat('Age', p.age ?? '—')}
+          ${stat('Hometown', p.hometown || '—')}
+          ${stat('Handicap', hcpText(p))}
+          ${stat('Appearances', '1st · Debut')}
+          ${p.odds ? stat('Odds to Win', p.odds) : ''}
+        </dl>
+        <h3 class="pf-h">Scouting Report</h3>
+        <p class="pf-bio">${esc(p.bio || 'Scouting report coming soon.')}</p>
+        ${p.strength || p.weakness ? `<div class="pf-sw">
+          ${p.strength ? `<div><h4>Strength</h4><p>${esc(p.strength)}</p></div>` : ''}
+          ${p.weakness ? `<div><h4>Weakness</h4><p>${esc(p.weakness)}</p></div>` : ''}
+        </div>` : ''}
+        <div class="pf-cols">
+          <div><h3 class="pf-h">Rounds Entered</h3><ul class="pf-rounds">${entered}</ul></div>
+          <div><h3 class="pf-h">Current Can</h3><p class="pf-can">${can}</p></div>
+        </div>
+        ${bag ? `<h3 class="pf-h">In the Bag</h3><dl class="pf-stats pf-bag">${bag}</dl>` : ''}
+        <h3 class="pf-h">Tournament Stats</h3>
+        <p class="pf-muted">Scores post here once the first ball is in the air on December 21.</p>
+      </div>`;
+    prof.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => prof.classList.add('show'));
+    prof.querySelector('.profile-x').focus();
+  }
+  function close() {
+    prof.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(() => { prof.hidden = true; }, 250);
+  }
+  grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
+  grid.addEventListener('keydown', (e) => {
+    const c = e.target.closest('.player-card');
+    if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+c.dataset.i); }
+  });
+  prof.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !prof.hidden) close(); });
 
   // Mobile menu
   const toggle = document.getElementById('menuToggle');
