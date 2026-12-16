@@ -66,7 +66,7 @@ function holeCard(n) {
                  onerror="this.remove()" onload="this.parentNode.classList.add('has-img')">
             <span class="hole-ph"><b>${n}</b><small>Image coming soon</small></span>
           </span>
-          <span class="hole-label">Hole ${n}</span>
+          <span class="hole-info"><span class="hole-no">Hole ${n}</span><span class="hole-meta">${[par, h.yards ? `${h.yards} yds` : null].filter(Boolean).join(' · ')}</span></span>
         </span>
         <span class="hole-back">
           <span class="hb-title"><span>${ordinal(n)} Hole</span><i>|</i><span>${par}</span></span>
@@ -78,8 +78,10 @@ function holeCard(n) {
       </span>
     </button>`;
 }
-document.getElementById('courseHoles').innerHTML =
-  `<div class="holes-grid">${Array.from({ length: 18 }, (_, i) => holeCard(i + 1)).join('')}</div>`;
+const nine = (label, from) => `
+  <h3 class="nine-title">${label}</h3>
+  <div class="holes-grid">${Array.from({ length: 9 }, (_, i) => holeCard(from + i)).join('')}</div>`;
+document.getElementById('courseHoles').innerHTML = nine('Front Nine', 1) + nine('Back Nine', 10);
 
 // Tap a card to flip it and reveal the hole details; one open at a time.
 document.getElementById('courseHoles').addEventListener('click', e => {
