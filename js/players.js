@@ -22,7 +22,15 @@ const PLAYERS = [
     strength: 'The hero shot.',
     weakness: 'The first drive.',
   },
-  { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  {
+    name: 'Edward', last: 'Salazar', nickname: 'Sus', handicap: null, photo: 'edward.webp',
+    hometown: 'Fernangeles Park', age: 25, rounds: [1], odds: null,
+    bio: `The newest and brightest recruit to the golf gang, the 25-year-old out of Fernangeles Park tees it up in Round 1 with a handicap still to be determined. ` +
+         `If MooFarm is Oogway and Naggi is Shifu, then Sus is Po: the unlikely hero nobody saw coming, slow and controlled with every swing. ` +
+         `Don't let the shades fool you. The kid is ready.`,
+    strength: 'Slow and controlled.',
+    weakness: 'Golf in jeans.',
+  },
   {
     name: 'Carlos', last: 'Regaldo Figueroa', nickname: 'A7X712', handicap: 17.3, photo: 'carlos.webp',
     hometown: 'All of Mexico', age: 24, rounds: [1, 2, 3], odds: null,
