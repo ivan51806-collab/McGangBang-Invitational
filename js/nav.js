@@ -27,5 +27,11 @@
     if (!a || a === drop?.querySelector(':scope > a') || a.classList.contains('soon')) return;
     nav.classList.remove('open'); drop?.classList.remove('open');
   });
+  const closeMenu = () => { nav.classList.remove('open'); drop?.classList.remove('open'); toggle.setAttribute('aria-expanded', false); };
+  window.mgbCloseMenu = closeMenu;
+  // Tapping anywhere outside the header (a player card, the page…) closes the menu
+  document.addEventListener('click', (e) => {
+    if (nav.classList.contains('open') && !e.target.closest('.header')) closeMenu();
+  });
   window.addEventListener('pageshow', () => { nav.classList.remove('open'); drop?.classList.remove('open'); });
 })();

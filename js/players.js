@@ -163,19 +163,34 @@ const ROUNDS = {
         <p class="pf-muted">Scores post here once the first ball is in the air on December 21.</p>
       </div>`;
     clearTimeout(hideTimer);
+    if (window.mgbCloseMenu) window.mgbCloseMenu();
+    lockScroll();
     prof.hidden = false;
-    document.body.style.overflow = 'hidden';
     prof.querySelector('.profile-card').scrollTop = 0;
-    void prof.offsetHeight;                       // commit the start position so the slide actually plays
-    requestAnimationFrame(() => prof.classList.add('show'));
-    prof.querySelector('.profile-x').focus();
+    // Let the photo decode first so the slide-up isn't interrupted mid-animation
+    const img = body.querySelector('img');
+    const ready = img && img.decode ? Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 300))]) : Promise.resolve();
+    ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => prof.classList.add('show'))));
+    prof.querySelector('.profile-x').focus({ preventScroll: true });
   }
-  let hideTimer;
+  let hideTimer, savedY = 0;
+  // iOS ignores overflow:hidden on <body>, so pin the page in place while the sheet is up
+  function lockScroll() {
+    if (document.body.classList.contains('scroll-locked')) return;
+    savedY = window.scrollY;
+    document.body.style.top = `-${savedY}px`;
+    document.body.classList.add('scroll-locked');
+  }
+  function unlockScroll() {
+    if (!document.body.classList.contains('scroll-locked')) return;
+    document.body.classList.remove('scroll-locked');
+    document.body.style.top = '';
+    window.scrollTo(0, savedY);
+  }
   function close() {
     prof.classList.remove('show');
-    document.body.style.overflow = '';
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => { prof.hidden = true; }, 460);
+    hideTimer = setTimeout(() => { prof.hidden = true; unlockScroll(); }, 420);
   }
   grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
   grid.addEventListener('keydown', (e) => {

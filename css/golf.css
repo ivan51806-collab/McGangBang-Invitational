@@ -954,16 +954,17 @@ a { color: inherit; text-decoration: none; }
 .pf-muted { color: var(--muted); font-size: .92rem; }
 @media (max-width: 760px) {
   .profile { padding: 0; place-items: end center; }
-  .profile-backdrop { backdrop-filter: none; background: rgba(20,0,3,.8); transition: opacity .4s ease; }
+  .profile { height: 100dvh; bottom: auto; }
+  .profile-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20,0,3,.8); transition: opacity .4s ease; }
   .profile-card {
-    max-height: 94svh; border-radius: 16px 16px 0 0;
-    opacity: 1; transform: translateY(100%); transition: transform .45s cubic-bezier(.32,.72,0,1);
-    will-change: transform; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    max-height: calc(100dvh - 4.5rem); border-radius: 16px 16px 0 0; box-shadow: none;
+    opacity: 1; transform: translate3d(0, 105%, 0); transition: transform .38s cubic-bezier(.4, 0, 1, 1);
+    will-change: transform; backface-visibility: hidden; overscroll-behavior: contain;
   }
-  .profile.show .profile-card { transform: none; }
+  .profile.show .profile-card { transform: translate3d(0, 0, 0); transition: transform .55s cubic-bezier(.22, 1, .36, 1); }
   .profile-body { grid-template-columns: 1fr; }
   .pf-photo { aspect-ratio: 4 / 3.6; min-height: 0; border-right: 0; border-bottom: 3px solid var(--gold); }
-  .pf-info { padding: 1.5rem 1.3rem 2rem; }
+  .pf-info { padding: 1.5rem 1.3rem calc(7rem + env(safe-area-inset-bottom)); }   /* clears Safari's floating toolbar */
   .pf-sw, .pf-cols { grid-template-columns: 1fr; gap: .8rem; }
   .pf-stats { grid-template-columns: repeat(2, 1fr); }
   .pf-stat:nth-child(odd) { border-left: 0; }
@@ -1102,3 +1103,6 @@ a.round-card { display: block; color: inherit; }
   .hb-rule { margin: .6rem auto; }
   .hb-notes { font-size: .92rem; line-height: 1.35; }
 }
+
+/* Scroll lock while the player sheet is open */
+body.scroll-locked { position: fixed; left: 0; right: 0; overflow: hidden; }
