@@ -194,10 +194,7 @@
       ? `polygon(0 0, 100% 0, ${pts.reverse().join(', ')})`
       : `polygon(${pts.join(', ')}, 100% 100%, 0 100%)`;
   }
-  document.querySelectorAll('.foil-pack').forEach((p) => {
-    p.querySelector('.fp-top').style.clipPath = teeth(22, 5, false);
-    p.querySelector('.fp-body').style.clipPath = teeth(22, 5, true);
-  });
+  // (top/body edges are cut in js/packtear.js, which also handles the ragged tear)
 
   // ---------- The rip ----------
   const rip = $('rip');
@@ -239,12 +236,16 @@
     // 1. Pack shakes, top tears off, pack drops away.
     ripPack.hidden = false;
     ripPack.className = 'rip-pack';
+    if (window.MGB_tear) window.MGB_tear(ripPack.querySelector('.foil-pack')).reset();
     await wait(350);
     ripPack.classList.add('shake');
     await wait(1100);
+    const tearer = window.MGB_tear && window.MGB_tear(ripPack.querySelector('.foil-pack'));
     ripPack.classList.add('tearing');      // tear runs left to right, rarity light leaks out
-    await wait(1150);
-    ripPack.classList.add('torn');         // top flies off, light bursts out
+    if (tearer) await window.MGB_tween(1300, (k) => tearer.set(window.MGB_tearEase(k)));
+    else await wait(1150);
+    ripPack.classList.add('torn');         // top is flicked off, light bursts out
+    if (tearer) { window.MGB_tween(750, (k) => tearer.set(1, k)); }
     await wait(1000);
     ripPack.classList.add('gone');
     await wait(450);

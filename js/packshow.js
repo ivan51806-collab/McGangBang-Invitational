@@ -7,8 +7,7 @@
   if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const foil = stage.querySelector('.foil-pack');
-  const top = foil.querySelector('.fp-top');
-  const tear = foil.querySelector('.fp-tear');
+  const tearer = window.MGB_tear(foil);
   const burst = foil.querySelector('.fp-burst');
   const back = foil.querySelector('.fp-back');
   const cardsBox = document.getElementById('psCards');
@@ -50,7 +49,8 @@
   }
 
   function clear() {
-    for (const el of [foil, top, tear, burst]) el.removeAttribute('style');
+    for (const el of [foil, burst]) el.removeAttribute('style');
+    tearer.reset();
     foil.classList.remove('back');
     stage.style.removeProperty('--glow');
     cards.forEach((c) => { c.style.opacity = 0; });
@@ -62,8 +62,8 @@
     const spin = ease(seg(p, .06, .36)) * 720;
     const tilt = Math.sin(seg(p, .06, .36) * Math.PI) * 10;
     // 2. tear left to right, then the top flies off
-    const t = seg(p, .38, .5);
-    const off = ease(seg(p, .5, .58));
+    const t = ease(seg(p, .37, .52));
+    const off = seg(p, .52, .61);
     // 3. opened pack sinks away while the cans are dealt
     const leave = ease(seg(p, .56, .64));
     // 4. cans tuck away and a fresh sealed pack drops in
@@ -81,17 +81,12 @@
       const tearing = t > 0;
       foil.style.setProperty('--rc', tearing ? cycle(p) : '#f5efe0');
       stage.style.setProperty('--rc', cycle(p));
-      tear.style.opacity = tearing ? (1 - seg(p, .58, .64)) : 0;
-      tear.style.width = `${t * 100}%`;
-      top.style.transform = off > 0
-        ? `translate(${off * 150}px, ${-5 - off * 180}px) rotate(${9 + off * 39}deg)`
-        : `translateY(${-5 * t}px) rotate(${9 * t}deg)`;
-      top.style.opacity = 1 - off;
+      tearer.set(t, off);
       burst.style.opacity = clamp(off * 1.4) * (1 - leave * .6);
       burst.style.scale = String(.2 + off * 1.4);
       stage.style.setProperty('--glow', String(clamp(t * .6 + off) * (1 - seg(p, .7, .86))));
     } else {
-      for (const el of [top, tear, burst]) el.removeAttribute('style');
+      burst.removeAttribute('style'); tearer.set(0, 0);
       foil.classList.remove('back');
       foil.style.opacity = fresh;
       foil.style.transform = `translateY(${lerp(-50, 0, fresh)}px) scale(${lerp(.7, 1, fresh)})`;

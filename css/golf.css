@@ -411,8 +411,12 @@ a { color: inherit; text-decoration: none; }
     linear-gradient(165deg, #b01a22 0%, #7d0d14 45%, #4a060b 100%);
   background-size: 100% var(--ph, 360px);
 }
-.fp-top { top: 0; height: var(--seal); transform-origin: 100% 100%; z-index: 2; }
-.fp-body { top: var(--seal); bottom: 0; z-index: 1; background-position: 0 calc(var(--ph, 360px) * -.13); overflow: hidden;
+/* the seam between top strip and body is ragged (see js/packtear.js), so both overlap it by 6px */
+.fp-top { top: 0; height: calc(var(--seal) + 6px); z-index: 2; }
+.fp-top .fp-crimp { height: calc((var(--ph, 360px) * .13) * .78); }
+.fp-top .fp-notch { bottom: auto; top: calc(var(--ph, 360px) * .13 - 11px); }
+.fp-flap { z-index: 4; will-change: transform; filter: drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
+.fp-body { top: calc(var(--seal) - 6px); bottom: 0; z-index: 1; background-position: 0 calc(var(--ph, 360px) * -.13 + 6px); overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 20%; }
 
 /* crimped seals: ridged texture */
@@ -463,6 +467,14 @@ a { color: inherit; text-decoration: none; }
 .fp-tag i { font-style: normal; }
 
 /* the glowing tear line and the light that escapes */
+.fp-lip {   /* silver inner foil along the torn opening */
+  position: absolute; left: 0; right: 0; top: 0; height: 18px; z-index: 2; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, #f4f1ec 0, #cfc8bd 7px, #8d857b 10px, rgba(40,0,4,.75) 12px, rgba(40,0,4,0) 18px);
+}
+.fp-fleck {
+  position: absolute; z-index: 5; width: 5px; height: 4px; margin: -2px 0 0 -2px; pointer-events: none;
+  background: linear-gradient(135deg, #e9e4dc, #8c101a 60%); clip-path: polygon(0 20%, 100% 0, 80% 100%, 10% 80%);
+}
 .fp-tear {
   position: absolute; left: 0; top: var(--seal); height: 4px; width: 0; translate: 0 -50%; z-index: 3;
   background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 40%, transparent), var(--rc));
@@ -627,20 +639,7 @@ a { color: inherit; text-decoration: none; }
 .rip-pack.tearing .foil-pack { animation: rarityCycle .6s linear infinite; }
 .rip-pack.torn .foil-pack { animation: rarityCycle .45s linear infinite; }
 /* tear runs left to right: the glow grows and the top peels up from the left */
-.rip-pack.tearing .fp-tear { opacity: 1; animation: tearLine 1.15s cubic-bezier(.45,.05,.55,.95) forwards; }
-.rip-pack.tearing .fp-top { animation: peel 1.15s cubic-bezier(.45,.05,.55,.95) forwards; }
-@keyframes tearLine { from { width: 0; } to { width: 100%; } }
-@keyframes peel {
-  0%   { transform: none; }
-  100% { transform: translateY(-5px) rotate(9deg); }
-}
-.rip-pack.torn .fp-top { animation: flyOff .7s cubic-bezier(.3,.6,.4,1) forwards; }
-@keyframes flyOff {
-  from { transform: translateY(-5px) rotate(9deg); opacity: 1; }
-  to   { transform: translate(170px, -210px) rotate(48deg); opacity: 0; }
-}
-.rip-pack.torn .fp-tear { width: 100%; opacity: 1; animation: tearFade .9s ease forwards; }
-@keyframes tearFade { to { opacity: 0; height: 14px; } }
+/* tear, peel and fly-off are driven frame by frame in js/packtear.js */
 .rip-pack.tearing .fp-body, .rip-pack.torn .fp-body { transition: box-shadow .9s; box-shadow: inset 0 16px 18px -8px var(--rc); }
 .rip-pack.torn .fp-burst { animation: burst 1s ease-out forwards; }
 @keyframes burst { 0% { opacity: 0; scale: .2; } 30% { opacity: 1; } 100% { opacity: .85; scale: 1.6; } }
