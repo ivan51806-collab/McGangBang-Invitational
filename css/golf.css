@@ -1329,3 +1329,11 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 }
 .scv-head p, .lbt-player small, .pc-nick { font-variant-numeric: lining-nums; }
 @media (max-width: 760px) { .scv { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }   /* clears Safari's floating toolbar */
+/* grab handle on the player card (phones): hints that it swipes down */
+@media (max-width: 760px) {
+  .profile-card::after {
+    content: ""; position: absolute; top: 7px; left: 50%; width: 40px; height: 5px; margin-left: -20px; z-index: 5;
+    border-radius: 3px; background: rgba(255,255,255,.75); box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  }
+  .profile-card { overscroll-behavior-y: none; }
+}

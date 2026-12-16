@@ -312,6 +312,52 @@ const ROUNDS = {
     const m = e.target.closest('[data-profile]');
     if (m) { open(+m.dataset.profile); prof.querySelector('.profile-card').scrollTop = 0; }
   });
+  // ---------- Swipe down to dismiss (phones) ----------
+  // When the card is scrolled to the top, dragging down moves the whole card
+  // with your finger (instead of rubber-banding the photo and text inside it).
+  // Let go far or fast enough and it slides away; otherwise it springs back.
+  (function swipeToClose() {
+    const sheet = prof.querySelector('.profile-card');
+    const backdrop = prof.querySelector('.profile-backdrop');
+    let y0 = 0, x0 = 0, t0 = 0, dy = 0, dragging = false, decided = false;
+    const phone = () => window.matchMedia('(max-width: 760px)').matches;
+    sheet.addEventListener('touchstart', (e) => {
+      if (!phone() || e.touches.length !== 1) return;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now();
+      dy = 0; dragging = false; decided = false;
+    }, { passive: true });
+    sheet.addEventListener('touchmove', (e) => {
+      if (!phone()) return;
+      const d = e.touches[0].clientY - y0, dx = e.touches[0].clientX - x0;
+      if (!decided) {
+        if (Math.abs(d) < 6 && Math.abs(dx) < 6) return;
+        decided = true;
+        // only take over a downward drag that starts with the card at the top
+        dragging = d > 0 && Math.abs(d) > Math.abs(dx) && sheet.scrollTop <= 0;
+        if (dragging) { sheet.style.transition = 'none'; backdrop.style.transition = 'none'; }
+      }
+      if (!dragging) return;
+      e.preventDefault();
+      dy = Math.max(0, d);
+      sheet.style.transform = `translate3d(0, ${dy}px, 0)`;
+      backdrop.style.opacity = String(Math.max(0, 1 - dy / (sheet.offsetHeight * 0.9)));
+    }, { passive: false });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      const v = dy / Math.max(1, Date.now() - t0);          // px per ms
+      sheet.style.transition = ''; backdrop.style.transition = '';
+      if (dy > Math.min(140, sheet.offsetHeight * 0.25) || (v > 0.6 && dy > 30)) {
+        sheet.style.transform = ''; backdrop.style.opacity = '';
+        close();                                            // slides on down from where your finger left it
+      } else {
+        sheet.style.transform = ''; backdrop.style.opacity = '';   // spring back up
+      }
+    };
+    sheet.addEventListener('touchend', end);
+    sheet.addEventListener('touchcancel', end);
+  })();
+
   // scores refresh every 30s: keep an open scorecard current
   document.addEventListener('mgb:scores', () => {
     const v = !prof.hidden && body.querySelector('.scv');
