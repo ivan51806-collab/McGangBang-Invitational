@@ -820,8 +820,9 @@ a { color: inherit; text-decoration: none; }
   background: #fff; border: 1px solid #e6dccb; border-top: 5px solid var(--red);
   box-shadow: 0 10px 26px rgba(94,15,18,.08); overflow: hidden; text-align: center;
   transition: transform .25s, box-shadow .25s;
-  animation: cardIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms);
+  opacity: 0;   /* revealed once the photos are ready (see .players-grid.ready) */
 }
+.players-grid.ready .player-card { opacity: 1; animation: cardIn .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms); }
 .player-card:hover { transform: translateY(-6px); box-shadow: 0 20px 38px rgba(94,15,18,.16); }
 @keyframes cardIn { from { opacity: 0; transform: translateY(24px); } }
 
@@ -832,7 +833,8 @@ a { color: inherit; text-decoration: none; }
     radial-gradient(circle at 50% 35%, #b01a22 0%, #6e0a10 60%, #3e0508 100%);
   border-bottom: 3px solid var(--gold);
 }
-.pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s, opacity .45s ease; }
+.pc-photo img.loading { opacity: 0; }   /* a slow photo fades in instead of popping */
 .player-card:hover .pc-photo img { transform: scale(1.04); }
 .pc-initial {
   position: absolute; inset: 0; display: grid; place-items: center;

@@ -80,7 +80,7 @@ const ROUNDS = {
   const hcpText = (p) => (p.handicap === null || p.handicap === undefined || p.handicap === '') ? 'TBD'
     : (Number(p.handicap) < 0 ? '+' + Math.abs(p.handicap) : String(p.handicap));
   const photoHTML = (p) => p.photo
-    ? `<img src="images/players/${esc(p.photo)}" alt="${esc(fullName(p))}" loading="lazy">`
+    ? `<img src="images/players/${esc(p.photo)}" alt="${esc(fullName(p))}" decoding="async">`
     : `<span class="pc-initial">${esc(p.name[0])}</span>`;
   const roundsHTML = (p) => `<div class="pc-rounds" aria-label="Rounds entered">${[1, 2, 3].map((r) =>
     `<span class="${(p.rounds || []).includes(r) ? 'in' : ''}" title="${ROUNDS[r].course}">R${r}</span>`).join('')}</div>`;
@@ -102,6 +102,18 @@ const ROUNDS = {
           <span class="pc-more">View Profile &rarr;</span>
         </div>
       </article>`).join('');
+
+  // Bring the cards in only once their photos are ready (max ~0.7s), so they
+  // don't appear empty and then have the pictures pop in. A photo that is
+  // still slow after that fades in on its own.
+  const imgs = [...grid.querySelectorAll('.pc-photo img')];
+  imgs.forEach((im) => {
+    if (!im.complete) { im.classList.add('loading'); im.addEventListener('load', () => im.classList.remove('loading'), { once: true }); }
+  });
+  Promise.race([
+    Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null))),
+    new Promise((r) => setTimeout(r, 700)),
+  ]).then(() => grid.classList.add('ready'));
 
   // ---------- Full profile ----------
   const prof = document.getElementById('profile');

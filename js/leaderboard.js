@@ -25,24 +25,13 @@
   const finished = (round) => today() > INFO[round].date;
   const nick = (name) => ({ Ivan: 'MooFarm', Edward: 'Sus', Carlos: 'A7X712', Brandon: 'Bobber', Anthony: 'E', Alan: 'Naggi' })[name] || '';
 
-  // ---------- Full page ----------
-  const table = document.getElementById('lbTable');
-  if (table) {
-    const q = +new URLSearchParams(location.search).get('r');
-    let round = [1, 2, 3].includes(q) ? q : window.MGB_todaysRound();
-    let scores = window.MGB_scores || [];
-
-    function render() {
-      const I = INFO[round];
-      document.getElementById('lbTabs').innerHTML = [1, 2, 3].map((r) =>
-        `<button type="button" role="tab" aria-selected="${r === round}" data-r="${r}" class="${r === round ? 'on' : ''}">
-           Round ${r}<small>${INFO[r].short} · ${INFO[r].day.split(',')[0].slice(0, 3)}</small></button>`).join('');
-      const rows = standings(round, scores);
-      const any = rows.some((r) => r.v != null);
-      const done = finished(round) && any;
-      document.getElementById('lbInfo').innerHTML =
-        `<b>${I.course}</b><i class="dot"></i>${I.day}<i class="dot"></i>${any ? (done ? 'Final' : 'Live') : `Tees off ${I.tee}`}<i class="dot"></i>Par ${I.par}`;
-      table.innerHTML = `
+  function infoHTML(round, rows) {
+    const I = INFO[round], any = rows.some((r) => r.v != null), done = finished(round) && any;
+    return `<b>${I.course}</b><i class="dot"></i>${I.day}<i class="dot"></i>${any ? (done ? 'Final' : 'Live') : `Tees off ${I.tee}`}<i class="dot"></i>Par ${I.par}`;
+  }
+  function tableHTML(round, rows) {
+    const I = INFO[round], done = finished(round) && rows.some((r) => r.v != null);
+    return `
         <div class="lbt-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Total</span></div>
         ${rows.map((r) => `
           <a class="lbt-row${done && r.lead ? ' champ' : ''}" href="players.html#${r.name.toLowerCase()}">
@@ -54,6 +43,22 @@
             <span class="lbt-score ${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</span>
             <span class="lbt-total">${r.v == null ? '–' : I.par + r.v}</span>
           </a>`).join('')}`;
+  }
+
+  // ---------- Full page ----------
+  const table = document.getElementById('lbTable');
+  if (table) {
+    const q = +new URLSearchParams(location.search).get('r');
+    let round = [1, 2, 3].includes(q) ? q : window.MGB_todaysRound();
+    let scores = window.MGB_scores || [];
+
+    function render() {
+      document.getElementById('lbTabs').innerHTML = [1, 2, 3].map((r) =>
+        `<button type="button" role="tab" aria-selected="${r === round}" data-r="${r}" class="${r === round ? 'on' : ''}">
+           Round ${r}<small>${INFO[r].short} · ${INFO[r].day.split(',')[0].slice(0, 3)}</small></button>`).join('');
+      const rows = standings(round, scores);
+      document.getElementById('lbInfo').innerHTML = infoHTML(round, rows);
+      table.innerHTML = tableHTML(round, rows);
     }
     document.getElementById('lbTabs').addEventListener('click', (e) => {
       const b = e.target.closest('[data-r]'); if (!b) return;
@@ -65,20 +70,16 @@
     render();
   }
 
-  // ---------- Home page preview: today's round, live ----------
+  // ---------- Home page: the same table, today's round only ----------
   const prev = document.getElementById('lbPreview');
   if (prev) {
     const draw = (scores) => {
       const round = window.MGB_todaysRound(), I = INFO[round];
       const rows = standings(round, scores);
       const any = rows.some((r) => r.v != null);
-      document.getElementById('lbPreviewTitle').textContent = any
-        ? `Round ${round} · ${I.short}${finished(round) ? ' · Final' : ''}`
-        : `Round ${round} Tees Off ${I.day.split(',')[0]}`;
-      prev.innerHTML = `
-        <div class="lb-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Total</span></div>
-        ${rows.map((r) => `<a class="lb-row" href="players.html#${r.name.toLowerCase()}"><span>${r.pos}</span><span>${r.name}</span>
-          <span class="${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</span><span>${r.v == null ? '–' : I.par + r.v}</span></a>`).join('')}`;
+      document.getElementById('lbPreviewTitle').textContent = `Round ${round}: ${I.short}${any && finished(round) ? ' (Final)' : ''}`;
+      document.getElementById('lbPreviewInfo').innerHTML = infoHTML(round, rows);
+      prev.innerHTML = tableHTML(round, rows);
     };
     document.addEventListener('mgb:scores', (e) => draw(e.detail));
     draw(window.MGB_scores || []);
