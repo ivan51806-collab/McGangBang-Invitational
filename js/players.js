@@ -13,7 +13,15 @@
 //   bag:       { driver: '', putter: '', ball: '' }
 // ---------------------------------------------------------------
 const PLAYERS = [
-  { name: 'Ivan',    nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  {
+    name: 'Ivan', last: 'Gonzalez', nickname: 'MooFarm', handicap: 32.9, photo: 'ivan.webp',
+    hometown: 'Pacoima', age: 24, rounds: [1, 2], odds: null,
+    bio: `The 24-year-old founder of the Invitational comes out of Pacoima with a 32.9 handicap and a flair for the dramatic. ` +
+         `If Naggi is the Master Shifu of golf, MooFarm is his Oogway: the teacher behind the teacher, the source of the wisdom, and the reason any of this exists. ` +
+         `The first drive of the day is anybody's guess, but give him a tree to go around and a gap the size of a mailbox and he'll find it.`,
+    strength: 'The hero shot.',
+    weakness: 'The first drive.',
+  },
   { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
   {
     name: 'Carlos', last: 'Regaldo Figueroa', nickname: 'A7X712', handicap: 17.3, photo: 'carlos.webp',
@@ -34,10 +42,10 @@ const PLAYERS = [
   },
   {
     name: 'Alan', last: 'Hernandez', nickname: 'Naggi', handicap: 41.1, photo: 'alan.webp',
-    hometown: '', age: 25, rounds: [1, 2, 3], odds: null,
+    hometown: 'Poly Band', age: 25, rounds: [1, 2, 3], odds: null,
     bio: `The 25-year-old arrives with a 41.1 handicap that tells you nothing about what he can do with a wood in his hands. ` +
          `Calm, patient and quietly dangerous, he is the Master Shifu of golf: small moves, big wisdom, and a fairway wood that does exactly what he tells it to. ` +
-         `Playing all three rounds. Underestimate him at your own risk.`,
+         `Playing all three rounds. Underestimate him at your own risk, and buckle up if you're riding in his cart. It's the scariest seat on the course.`,
     strength: 'Range rat.',
     weakness: 'Range rat.',
   },
