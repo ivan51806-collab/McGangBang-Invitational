@@ -77,6 +77,7 @@
     </svg>`;
   }
 
+  window.MGB_cardHTML = (id, cls) => cardHTML(id, cls);
   function cardHTML(id, extraClass = '') {
     const c = CANS[id];
     return `<div class="card rarity-${c.rarity.toLowerCase()} ${extraClass}" style="--c1:${c.c1};--c2:${c.c2};--ink:${c.ink}">

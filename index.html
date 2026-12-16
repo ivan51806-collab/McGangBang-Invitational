@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=11">
+<link rel="stylesheet" href="css/golf.css?v=12">
 </head>
 <body>
 
@@ -163,6 +163,48 @@
 </section>
 
 <!-- Clubhouse teaser -->
+<!-- Scroll showcase: the pack spins, tears open and deals out the six cans -->
+<section class="pack-show" id="packShow" aria-label="The McGangBang pack">
+  <div class="ps-sticky">
+    <div class="ps-glow"></div>
+    <div class="ps-copy">
+      <div class="ps-line" data-range="0,.17"><p class="eyebrow">Series 1 &middot; 2026</p><h2>The McGangBang Pack</h2></div>
+      <div class="ps-line" data-range=".19,.36"><h2>Six VMC tall cans.</h2></div>
+      <div class="ps-line" data-range=".38,.52"><h2>Four rarities.</h2><p class="ps-rarities"><span class="r-common">Common</span><span class="r-rare">Rare</span><span class="r-epic">Epic</span><span class="r-legendary">Legendary</span></p></div>
+      <div class="ps-line" data-range=".54,.70"><h2>One rip.</h2></div>
+      <div class="ps-line" data-range=".75,1.1"><h2>Which one is yours?</h2></div>
+    </div>
+    <div class="ps-stage">
+      <div class="ps-pack" id="psPack">
+        <div class="foil-pack">
+          <div class="fp-top"><div class="fp-crimp"></div><span class="fp-notch"></span></div>
+          <div class="fp-body">
+            <span class="fp-sheen"></span>
+            <img src="images/logo.jpg" alt="" class="fp-logo logo-badge" width="90" height="90">
+            <span class="fp-brand">McGangBang</span>
+            <span class="fp-word">PACKS</span>
+            <span class="fp-sub">VMC Tall Can Edition</span>
+            <span class="fp-tag"><b>MGB</b><i>S1 &middot; 2026</i><i>24 FL OZ</i></span>
+            <div class="fp-crimp fp-crimp-bottom"></div>
+          </div>
+          <div class="fp-tear"></div>
+          <div class="fp-burst"></div>
+          <div class="fp-back">
+            <img src="images/logo.jpg" alt="" class="fp-back-logo logo-badge" width="60" height="60">
+            <p class="fp-back-title">Official Pack of the<br>McGangBang Invitational</p>
+            <ul class="fp-back-list"><li class="r-common">Common</li><li class="r-rare">Rare</li><li class="r-epic">Epic</li><li class="r-legendary">Legendary</li></ul>
+            <p class="fp-back-fine">1 tall can per pack &middot; 6 to collect<br>Drink responsibly. Putt irresponsibly.</p>
+            <span class="fp-barcode"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ps-cards" id="psCards"></div>
+    </div>
+    <a class="btn ps-cta" href="#clubhouse" id="psCta">Rip a Pack &darr;</a>
+    <p class="ps-hint" id="psHint">Scroll</p>
+  </div>
+</section>
+
 <section class="section section-dark" id="clubhouse">
   <div class="clubhouse">
     <div class="clubhouse-copy">
@@ -270,8 +312,9 @@
   <p class="fine">A parody tournament among friends. Not affiliated with any actual golf club, which is probably for the best.</p>
 </footer>
 
-<script src="js/countdown.js?v=11"></script>
-<script src="js/config.js?v=11"></script>
-<script src="js/packs.js?v=11"></script>
+<script src="js/countdown.js?v=12"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/packs.js?v=12"></script>
+<script src="js/packshow.js?v=12"></script>
 </body>
 </html>
