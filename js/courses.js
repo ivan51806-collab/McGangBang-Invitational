@@ -100,7 +100,3 @@ document.getElementById('courseOthers').innerHTML = ORDER.filter(k => k !== key)
 
 document.querySelectorAll(`.nav-sub a[href="course.html?c=${key}"]`).forEach(a => a.classList.add('current'));
 
-// Mobile menu
-const toggle = document.getElementById('menuToggle');
-const nav = document.getElementById('nav');
-toggle.addEventListener('click', () => nav.classList.toggle('open'));

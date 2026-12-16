@@ -162,15 +162,20 @@ const ROUNDS = {
         <h3 class="pf-h">Tournament Stats</h3>
         <p class="pf-muted">Scores post here once the first ball is in the air on December 21.</p>
       </div>`;
+    clearTimeout(hideTimer);
     prof.hidden = false;
     document.body.style.overflow = 'hidden';
+    prof.querySelector('.profile-card').scrollTop = 0;
+    void prof.offsetHeight;                       // commit the start position so the slide actually plays
     requestAnimationFrame(() => prof.classList.add('show'));
     prof.querySelector('.profile-x').focus();
   }
+  let hideTimer;
   function close() {
     prof.classList.remove('show');
     document.body.style.overflow = '';
-    setTimeout(() => { prof.hidden = true; }, 250);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { prof.hidden = true; }, 460);
   }
   grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
   grid.addEventListener('keydown', (e) => {
@@ -180,8 +185,4 @@ const ROUNDS = {
   prof.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !prof.hidden) close(); });
 
-  // Mobile menu
-  const toggle = document.getElementById('menuToggle');
-  const nav = document.getElementById('nav');
-  toggle.addEventListener('click', () => nav.classList.toggle('open'));
 })();
