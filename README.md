@@ -1,6 +1,6 @@
 # The McGangBang Invitational
 
-A tradition unlike any other weekend. Three days, three courses, one red jacket.
+Three days, three courses, one red jacket.
 
 Live site: https://ivan51806-collab.github.io/mcgangbang-invitational/
 
