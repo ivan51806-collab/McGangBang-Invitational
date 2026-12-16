@@ -16,8 +16,8 @@ const PLAYERS = [
   {
     name: 'Ivan', last: 'Gonzalez', nickname: 'MooFarm', handicap: 32.9, photo: 'ivan.webp?v=2',
     hometown: 'Pacoima', age: 24, rounds: [1, 2], odds: null,
-    bio: `The 24-year-old founder of the Invitational comes out of Pacoima with a 32.9 handicap and a flair for the dramatic. ` +
-         `If Naggi is the Master Shifu of golf, MooFarm is his Oogway: the teacher behind the teacher, the source of the wisdom, and the reason any of this exists. ` +
+    bio: `The 24-year-old comes out of Pacoima with a 32.9 handicap and a flair for the dramatic. ` +
+         `If Naggi is the Master Shifu of golf, MooFarm is his Oogway: the teacher behind the teacher and the source of all the wisdom. ` +
          `The first drive of the day is anybody's guess, but give him a tree to go around and a gap the size of a mailbox and he'll find it.`,
     strength: 'The hero shot.',
     weakness: 'The first drive.',
