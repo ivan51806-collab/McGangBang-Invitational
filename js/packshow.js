@@ -1,6 +1,7 @@
-// Apple-style scroll showcase: the section pins while you scroll, and the scroll
-// position drives everything: the pack spins, the top tears off left to right
-// with every rarity color flashing, then the six cans are dealt out.
+// Pack showcase: when the section scrolls into view, the whole sequence plays
+// by itself: the pack spins, the top tears off left to right with every rarity
+// color flashing, then the six cans are dealt out. It replays if you scroll
+// away and come back.
 (function () {
   const section = document.getElementById('packShow');
   if (!section || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -15,7 +16,6 @@
   const lines = [...section.querySelectorAll('.ps-line')].map((el) => ({ el, r: el.dataset.range.split(',').map(Number) }));
   const cardsBox = document.getElementById('psCards');
   const cta = document.getElementById('psCta');
-  const hint = document.getElementById('psHint');
 
   const IDS = ['paloma', 'tamarindo', 'pepino', 'jamaica', 'margarita', 'mangonada'];
   cardsBox.innerHTML = IDS.map((id) => window.MGB_cardHTML(id, '')).join('');
@@ -58,12 +58,7 @@
     return { x: k * gap, y: k * k * 9 - 10, r: k * 5 };
   }
 
-  let ticking = false;
-  function render() {
-    ticking = false;
-    const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - sticky.offsetHeight;
-    const p = clamp(-rect.top / total);
+  function render(p) {
 
     // copy lines fade up in, then fade up out
     for (const { el, r } of lines) {
@@ -110,10 +105,27 @@
     });
 
     cta.classList.toggle('show', p > .9);
-    hint.style.opacity = p < .03 ? .7 : 0;
   }
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(render); } };
-  addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', req);
-  render();
+  // play the timeline once each time the section comes into view
+  const DURATION = 6000;
+  let start = null, raf = null;
+  function frame(now) {
+    if (start === null) start = now;
+    const p = clamp((now - start) / DURATION);
+    render(p);
+    raf = p < 1 ? requestAnimationFrame(frame) : null;
+  }
+  new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting && e.intersectionRatio >= .45 && raf === null && start === null) {
+        raf = requestAnimationFrame(frame);
+      } else if (!e.isIntersecting) {
+        if (raf !== null) cancelAnimationFrame(raf);
+        raf = null; start = null;   // fully out of view: reset so it plays again next time
+        render(0);
+      }
+    }
+  }, { threshold: [0, .45] }).observe(section);
+  addEventListener('resize', () => { if (start !== null && raf === null) render(1); });
+  render(0);
 })();

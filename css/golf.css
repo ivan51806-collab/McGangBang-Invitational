@@ -849,11 +849,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ======================= Pack showcase (scroll-driven) ======================= */
-.pack-show { position: relative; height: 560vh; background: #1c0204; color: var(--cream); }
+.pack-show { position: relative; background: #1c0204; color: var(--cream); }
 .ps-sticky {
-  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  position: relative; height: 100vh; height: 100svh; min-height: 640px; max-height: 1000px; overflow: hidden;
   display: grid; grid-template-rows: auto 1fr auto; justify-items: center;
-  padding: calc(88px + 3vh) 1rem 4vh;
+  padding: 5vh 1rem 4vh;
 }
 .ps-glow {
   position: absolute; inset: 0; pointer-events: none;
@@ -899,8 +899,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes hintDrop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 @media (max-width: 860px) {
-  .pack-show { height: 520vh; }
-  .ps-sticky { padding-top: calc(70px + 3vh); }
+  .ps-sticky { padding-top: 4vh; min-height: 600px; }
   .ps-copy { height: 6.5rem; }
   .ps-pack { --pw: 200px; --ph: 300px; }
   .ps-cards .card { --w: 104px; }
