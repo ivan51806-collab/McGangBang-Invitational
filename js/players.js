@@ -85,6 +85,7 @@ const ROUNDS = {
   const roundsHTML = (p) => `<div class="pc-rounds" aria-label="Rounds entered">${[1, 2, 3].map((r) =>
     `<span class="${(p.rounds || []).includes(r) ? 'in' : ''}" title="${ROUNDS[r].course}">R${r}</span>`).join('')}</div>`;
 
+  if (grid) {
   grid.innerHTML = PLAYERS.map((p, i) => `
       <article class="player-card" style="--i:${i}" tabindex="0" role="button" data-i="${i}" aria-label="Open ${esc(fullName(p))}'s profile">
         <div class="pc-photo">
@@ -114,8 +115,20 @@ const ROUNDS = {
     Promise.all(imgs.map((im) => (im.decode ? im.decode().catch(() => {}) : null))),
     new Promise((r) => setTimeout(r, 700)),
   ]).then(() => grid.classList.add('ready'));
+  }
 
   // ---------- Full profile ----------
+  // Works on any page: if the page has no profile sheet yet, add one.
+  if (!document.getElementById('profile')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <div class="profile" id="profile" hidden role="dialog" aria-modal="true" aria-labelledby="profileName">
+        <div class="profile-backdrop" data-close></div>
+        <div class="profile-card">
+          <button class="profile-x" type="button" data-close aria-label="Close">&times;</button>
+          <div class="profile-body" id="profileBody"></div>
+        </div>
+      </div>`);
+  }
   const prof = document.getElementById('profile');
   const body = document.getElementById('profileBody');
   let pulls = null;
@@ -195,7 +208,18 @@ const ROUNDS = {
     clearTimeout(hideTimer);
     hideTimer = setTimeout(() => { prof.hidden = true; unlockScroll(); }, 420);
   }
-  grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
+  if (grid) grid.addEventListener('click', (e) => { const c = e.target.closest('.player-card'); if (c) open(+c.dataset.i); });
+  // Anywhere on the site (leaderboard, score strip…): a link to players.html#name
+  // pulls that player's card up right here instead of changing pages.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="players.html#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const want = a.getAttribute('href').split('#')[1].toLowerCase();
+    const i = PLAYERS.findIndex((p) => p.name.toLowerCase() === want);
+    if (i < 0) return;
+    e.preventDefault();
+    open(i);
+  });
   // players.html#ivan (from the score strip) opens that player's profile
   function openFromHash() {
     const want = decodeURIComponent(location.hash.slice(1)).toLowerCase();
@@ -204,7 +228,7 @@ const ROUNDS = {
   }
   window.addEventListener('hashchange', openFromHash);
   if (location.hash) setTimeout(openFromHash, 150);
-  grid.addEventListener('keydown', (e) => {
+  if (grid) grid.addEventListener('keydown', (e) => {
     const c = e.target.closest('.player-card');
     if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+c.dataset.i); }
   });
