@@ -11,7 +11,7 @@ const PLAYERS = [
   { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
   { name: 'Carlos',  nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
   { name: 'Brandon', nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
-  { name: 'Anthony', nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
+  { name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp', hometown: '', bio: 'Scouting report coming soon.' },
   { name: 'Alan',    nickname: '', handicap: null, photo: null, hometown: '', bio: 'Scouting report coming soon.' },
 ];
 
@@ -33,7 +33,7 @@ const PLAYERS = [
           <div class="pc-no">No. ${String(i + 1).padStart(2, '0')}</div>
         </div>
         <div class="pc-body">
-          <h2 class="pc-name">${esc(p.name)}</h2>
+          <h2 class="pc-name">${esc(p.name)}${p.last ? " " + esc(p.last) : ""}</h2>
           ${p.nickname ? `<p class="pc-nick">&ldquo;${esc(p.nickname)}&rdquo;</p>` : ''}
           ${p.hometown ? `<p class="pc-home">${esc(p.hometown)}</p>` : ''}
           <span class="pc-rule" aria-hidden="true"></span>
