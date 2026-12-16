@@ -15,7 +15,14 @@
 const PLAYERS = [
   { name: 'Ivan',    nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
   { name: 'Edward',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
-  { name: 'Carlos',  nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
+  {
+    name: 'Carlos', last: 'Regaldo Figueroa', nickname: 'A7X712', handicap: 17.3, photo: 'carlos.webp',
+    hometown: 'All of Mexico', age: 24, rounds: [1, 2, 3], odds: null,
+    bio: `The 24-year-old representing all of Mexico tees it up in all three rounds with a 17.3 handicap and a caffeine intake no doctor would sign off on. ` +
+         `A passionate try-hard who takes every shot like it's the final hole of a major. Look out for him.`,
+    strength: 'Obsession with golf.',
+    weakness: 'The tee box. Never his swing, always the tee box.',
+  },
   { name: 'Brandon', nickname: '', handicap: null, photo: null, hometown: '', age: null, rounds: [], bio: '' },
   {
     name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp',
