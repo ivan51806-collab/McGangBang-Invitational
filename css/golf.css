@@ -29,8 +29,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.5; }
+html { scroll-behavior: smooth; overflow-x: hidden; overflow-x: clip; }   /* no sideways drag on phones */
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); line-height: 1.5; overflow-x: hidden; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }
 
@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- Intro splash ---------- */
 .intro {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; overflow: hidden;
   height: 100vh; height: 100svh;   /* only the visible screen, not behind phone toolbars */
   background: radial-gradient(circle at 50% 40%, #6a0d14 0%, #2a0204 70%);
   display: grid; place-items: center;
