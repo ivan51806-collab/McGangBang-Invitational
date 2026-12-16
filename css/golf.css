@@ -721,6 +721,23 @@ a { color: inherit; text-decoration: none; }
   .lb-row span { font-size: 1rem; padding: .5rem; }
 }
 
+/* ---------- Phones: portrait artwork ----------
+   The flag stands 48-62% down the image and the image covers the hero, so
+   the titles sit above it and the countdown is pinned just below the green:
+   the flag stays centred in the gap on any phone. */
+@media (max-width: 600px) {
+  .hero {
+    background-image: url("../images/hero-mobile.webp");
+    background-position: center center;
+    padding-top: clamp(1.6rem, 9vh, 5rem);
+  }
+  .hero-inner { position: static; }
+  .hero-rule { margin-top: clamp(1.1rem, 3vh, 1.8rem); }
+  .countdown-wrap, .live-banner {
+    position: absolute; left: 1.25rem; right: 1.25rem; top: 65%; margin: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
 }
