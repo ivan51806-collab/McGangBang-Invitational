@@ -1181,14 +1181,28 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .lb-row .none { color: #a39689; }
 .lb-more { text-align: center; margin-top: 2rem; }
 .lb-section { padding-top: 3rem; font-variant-numeric: lining-nums tabular-nums; }
-.lb-tabs { max-width: 760px; margin: 0 auto 1.3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-.lb-tabs button {
-  padding: .8rem .4rem; border-radius: 999px; border: 1px solid rgba(48,6,9,.25); background: #fff; cursor: pointer;
-  font: 600 .85rem var(--font-sans); letter-spacing: .06em; color: var(--burgundy); transition: background .2s, color .2s;
+.lb-tabs {   /* flat tabs on a rule, like the header nav */
+  max-width: 760px; margin: 0 auto 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(48,6,9,.18);
 }
-.lb-tabs button small { display: block; font: 500 .62rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: .15rem; }
-.lb-tabs button.on { background: var(--tournament-red); border-color: var(--tournament-red); color: #fff; }
-.lb-tabs button.on small { color: rgba(255,255,255,.8); }
+.lb-tabs button {
+  position: relative; padding: .9rem .4rem 1rem; border: 0; background: none; cursor: pointer;
+  font: 600 1.35rem/1.1 var(--font-serif); color: rgba(48,6,9,.45); transition: color .25s;
+  font-variant-numeric: lining-nums;
+}
+.lb-tabs button + button::before {   /* thin divider between tabs */
+  content: ""; position: absolute; left: 0; top: 28%; bottom: 28%; width: 1px; background: rgba(48,6,9,.14);
+}
+.lb-tabs button small { display: block; font: 500 .6rem var(--font-sans); letter-spacing: .16em; text-transform: uppercase; color: rgba(48,6,9,.4); margin-top: .35rem; transition: color .25s; }
+.lb-tabs button::after {
+  content: ""; position: absolute; left: 22%; right: 22%; bottom: -1px; height: 3px; background: var(--tournament-red);
+  transform: scaleX(0); transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.lb-tabs button:hover { color: var(--burgundy); }
+.lb-tabs button.on { color: var(--burgundy); }
+.lb-tabs button.on small { color: var(--tournament-red); }
+.lb-tabs button.on::after { transform: scaleX(1); }
+@media (max-width: 600px) { .lb-tabs button { font-size: 1.15rem; } .lb-tabs button small { font-size: .55rem; letter-spacing: .1em; } }
 .lb-info { max-width: 760px; margin: 0 auto 1rem; text-align: center; font: 500 .72rem var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .lb-info b { color: var(--burgundy); font-weight: 600; }
 .lb-info .dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-champ); margin: 0 .7em; vertical-align: middle; }
