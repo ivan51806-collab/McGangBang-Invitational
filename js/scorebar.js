@@ -24,9 +24,9 @@
     1: { course: 'Scholl Canyon', short: 'Scholl', day: 'Monday, Dec 21', date: '2026-12-21', tee: '7:10 AM', par: 60,
          pars: [4, 3, 4, 3, 3, 3, 3, 3, 4, 4, 3, 3, 4, 3, 4, 3, 3, 3] },
     2: { course: 'The Zaharias “The Babe”', short: 'The Babe', day: 'Tuesday, Dec 22', date: '2026-12-22', tee: '7:20 AM', par: 71,
-         pars: null },
+         pars: [4, 4, 4, 4, 4, 5, 3, 4, 4, 4, 5, 4, 3, 3, 4, 4, 3, 5] },
     3: { course: 'Hansen Dam', short: 'Hansen', day: 'Wednesday, Dec 23', date: '2026-12-23', tee: '10:40 AM', par: 72,
-         pars: null },
+         pars: [4, 5, 4, 3, 4, 5, 3, 4, 4, 4, 4, 5, 4, 5, 3, 4, 3, 4] },
   };
   const INFO = window.MGB_ROUND_INFO;
 

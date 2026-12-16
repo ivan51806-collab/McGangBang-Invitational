@@ -26,9 +26,29 @@ const COURSES = {
     par: 71, mix: [[4, 'Par 3s'], [11, 'Par 4s'], [3, 'Par 5s']],
     about: [
       'Round 2 is played on the Zaharias course at Industry Hills, “The Babe,” named for Babe Didrikson Zaharias, the all-around athlete the Associated Press once voted the greatest woman athlete of the first half of the 20th century.',
-      'Designers William F. Bell and Casey O’Callaghan built it narrow and long across the hilltop resort. It plays 5,363 yards from the forward tees and 6,821 from the tips, with slope ratings from 126 to 138. Par 71: four par 3s, eleven par 4s and three par 5s. Keep it in play.',
+      'Designers William F. Bell and Casey O’Callaghan built it narrow and long across the hilltop resort. It plays 5,363 yards from the forward tees and 6,826 from the tips, with slope ratings from 126 to 138. Par 71: four par 3s, eleven par 4s and three par 5s. Keep it in play.',
     ],
-    holes: Array(18).fill(null),
+    illustrated: true,
+    holes: [
+      {par: 4, hcp: 17, tees: {"Black": 395}, notes: "Plays fairly straight. Fairway bunker on the left. Green guarded back by sand."},
+      {par: 4, hcp: 13, tees: {"Black": 345}, notes: "Doglegs left. Fairway bunker on the right. Green guarded front by sand."},
+      {par: 4, hcp: 7, tees: {"Black": 438}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded front by sand."},
+      {par: 4, hcp: 11, tees: {"Black": 374}, notes: "Doglegs right. Fairway bunker on the left. Green guarded left by sand."},
+      {par: 4, hcp: 15, tees: {"Black": 407}, notes: "Plays fairly straight. Water down the right. Green guarded front by sand."},
+      {par: 5, hcp: 3, tees: {"Black": 570}, notes: "Bends left. Fairway bunkers on the left and right. Green guarded right and left by sand."},
+      {par: 3, hcp: 9, tees: {"Black": 300}, notes: "A long one-shotter. Green guarded right, left and front by sand."},
+      {par: 4, hcp: 1, tees: {"Black": 419}, notes: "Doglegs left. Fairway bunkers on the right. Green guarded right and left by sand."},
+      {par: 4, hcp: 5, tees: {"Black": 315}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded front by sand."},
+      {par: 4, hcp: 2, tees: {"Black": 424}, notes: "Doglegs right. Fairway bunker on the left. Green guarded right by sand."},
+      {par: 5, hcp: 12, tees: {"Black": 526}, notes: "Bends left. Fairway bunkers on the left and right. Green guarded left by sand."},
+      {par: 4, hcp: 8, tees: {"Black": 373}, notes: "Plays fairly straight. Water short of the green. Green guarded right by sand."},
+      {par: 3, hcp: 14, tees: {"Black": 182}, notes: "A mid-iron to the green. Green guarded left and right by sand."},
+      {par: 3, hcp: 18, tees: {"Black": 193}, notes: "A long one-shotter. Water down the left. Green guarded right by sand."},
+      {par: 4, hcp: 10, tees: {"Black": 382}, notes: "Doglegs left. Fairway bunker on the right. Green guarded front by sand."},
+      {par: 4, hcp: 6, tees: {"Black": 424}, notes: "Doglegs right. Fairway bunkers on the left. Green guarded left by sand."},
+      {par: 3, hcp: 16, tees: {"Black": 195}, notes: "A long one-shotter. Green guarded front and right by sand."},
+      {par: 5, hcp: 4, tees: {"Black": 564}, notes: "Bends right. Fairway bunkers on the left and right. Water down the left. Green guarded right and left by sand."},
+    ],
   },
   hansen: {
     round: 3, day: 'Wednesday, Dec 23', tee: '10:40 AM',
@@ -38,7 +58,27 @@ const COURSES = {
       'The final round is played at Hansen Dam in the San Fernando Valley: a par 72 with four par 3s, ten par 4s and four par 5s.',
       'The only late tee time of the week, 10:40 AM, so nobody has an excuse. Eighteen holes to decide who leaves in the red jacket.',
     ],
-    holes: Array(18).fill(null),
+    illustrated: true,
+    holes: [
+      {par: 4, hcp: 13, tees: {"Black": 385, "White": 351}, notes: "Plays fairly straight. Fairway bunker on the right. Green guarded left by sand."},
+      {par: 5, hcp: 17, tees: {"Black": 505, "White": 466}, notes: "Bends right. Fairway bunker on the left. Green guarded right by sand."},
+      {par: 4, hcp: 3, tees: {"Black": 404, "White": 370}, notes: "Doglegs left. Fairway bunker on the right. Green guarded right and left by sand."},
+      {par: 3, hcp: 11, tees: {"Black": 192, "White": 148}, notes: "A long one-shotter. Green guarded left and right by sand."},
+      {par: 4, hcp: 5, tees: {"Black": 426, "White": 390}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded front by sand."},
+      {par: 5, hcp: 7, tees: {"Black": 567, "White": 496}, notes: "Bends left. Fairway bunkers on the left and right. Green guarded right by sand."},
+      {par: 3, hcp: 15, tees: {"Black": 193, "White": 157}, notes: "A long one-shotter. Green guarded left by sand."},
+      {par: 4, hcp: 9, tees: {"Black": 390, "White": 355}, notes: "Doglegs right. Fairway bunker on the left. Green guarded left and right by sand."},
+      {par: 4, hcp: 1, tees: {"Black": 450, "White": 387}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded right and left by sand."},
+      {par: 4, hcp: 10, tees: {"Black": 307, "White": 270}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded front by sand."},
+      {par: 4, hcp: 18, tees: {"Black": 340, "White": 297}, notes: "Plays fairly straight. Fairway bunker on the right. Green guarded left by sand."},
+      {par: 5, hcp: 6, tees: {"Black": 549, "White": 482}, notes: "Bends right. Fairway bunkers on the left and right. Water down the right. Green guarded right by sand."},
+      {par: 4, hcp: 4, tees: {"Black": 430, "White": 379}, notes: "Doglegs right. Fairway bunker on the left. Green guarded right and left by sand."},
+      {par: 5, hcp: 16, tees: {"Black": 518, "White": 465}, notes: "Bends left. Fairway bunker on the right. Green guarded front by sand."},
+      {par: 3, hcp: 12, tees: {"Black": 167, "White": 140}, notes: "A mid-iron to the green. Water short of the green. Green guarded right by sand."},
+      {par: 4, hcp: 14, tees: {"Black": 362, "White": 318}, notes: "Doglegs left. Fairway bunker on the right. Green guarded left by sand."},
+      {par: 3, hcp: 8, tees: {"Black": 179, "White": 162}, notes: "A mid-iron to the green. Green guarded right and left by sand."},
+      {par: 4, hcp: 2, tees: {"Black": 437, "White": 368}, notes: "Plays fairly straight. Fairway bunkers on the left and right. Green guarded right and left by sand."},
+    ],
   },
 };
 const ORDER = ['scholl', 'babe', 'hansen'];
@@ -76,7 +116,7 @@ function holeCard(n) {
       <span class="hole-inner">
         <span class="hole-front">
           <span class="hole-art">
-            <img src="images/holes/${key}/${n}.webp?v=3" alt="" loading="lazy"
+            <img src="images/holes/${key}/${n}.webp?v=4" alt="" loading="lazy"
                  onerror="this.remove()" onload="this.parentNode.classList.add('has-img')">
             <span class="hole-ph"><b>${n}</b><small>Image coming soon</small></span>
           </span>
@@ -102,7 +142,9 @@ function nineSum(from) {
 const nine = (label, from) => `
   <h3 class="nine-title">${label}${nineSum(from)}</h3>
   <div class="holes-grid">${Array.from({ length: 9 }, (_, i) => holeCard(from + i)).join('')}</div>`;
-document.getElementById('courseHoles').innerHTML = nine('Front Nine', 1) + nine('Back Nine', 10);
+document.getElementById('courseHoles').innerHTML = nine('Front Nine', 1) + nine('Back Nine', 10) +
+  (c.illustrated ? '<p class="holes-disclaimer" id="holesNote">* Hole illustrations are artistic interpretations of the course, not accurate representations of each hole. Pars, yardages and handicaps are from published scorecards.</p>' : '');
+if (c.illustrated) document.querySelector('.course-holes .section-head h2').insertAdjacentHTML('beforeend', '<a class="ast" href="#holesNote" aria-label="About the hole illustrations">*</a>');
 
 // Tap a card to flip it and reveal the hole details; one open at a time.
 document.getElementById('courseHoles').addEventListener('click', e => {
