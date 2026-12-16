@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=23">
+<link rel="stylesheet" href="css/golf.css?v=25">
 </head>
 <body class="page-course">
 
@@ -54,7 +54,8 @@
   <section class="course-holes">
     <div class="section-head">
       <p class="eyebrow dark">Hole by Hole</p>
-      <h2>The Layout</h2>
+      <h2>Select a Hole</h2>
+      <p class="section-sub">Tap any hole to flip it over for the details.</p>
     </div>
     <div id="courseHoles"></div>
   </section>
@@ -67,15 +68,7 @@
   <p>The McGangBang Invitational · Est. 2026</p>
 </footer>
 
-<div class="hole-view" id="holeView" hidden role="dialog" aria-modal="true">
-  <div class="hole-view-backdrop" data-close></div>
-  <figure class="hole-view-card">
-    <button class="profile-x" type="button" data-close aria-label="Close">&times;</button>
-    <img id="holeViewImg" alt="">
-    <figcaption id="holeViewCap"></figcaption>
-  </figure>
-</div>
 
-<script src="js/courses.js?v=1"></script>
+<script src="js/courses.js?v=3"></script>
 </body>
 </html>

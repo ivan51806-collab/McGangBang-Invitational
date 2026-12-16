@@ -1,7 +1,8 @@
 // Course pages: course.html?c=scholl | babe | hansen
 // Hole drawings go in images/holes/<slug>/<hole number>.webp (1.webp ... 18.webp).
 // Until a drawing exists, its slot shows a placeholder.
-// Fill in par/yards per hole when the scorecards are in (null shows a dash).
+// Fill in each hole as { par: 4, yards: 312, notes: '...' } when the details are in.
+// Tapping a card flips it to show those details.
 const COURSES = {
   scholl: {
     round: 1, day: 'Monday, Dec 21', tee: '7:10 AM',
@@ -18,8 +19,8 @@ const COURSES = {
     name: 'The Zaharias', nick: '“The Babe”',
     par: 71, mix: [[4, 'Par 3s'], [11, 'Par 4s'], [3, 'Par 5s']],
     about: [
-      'Round 2 moves to Industry Hills and the Zaharias course, known to everyone as “The Babe,” named for Babe Didrikson Zaharias. Par 71, with four par 3s, eleven par 4s and three par 5s.',
-      'The first real full-length test of the week. Keep it in play, survive the par 4s, and make your move on the par 5s.',
+      'Round 2 is played on the Zaharias course at Industry Hills, “The Babe,” named for Babe Didrikson Zaharias, the all-around athlete the Associated Press once voted the greatest woman athlete of the first half of the 20th century.',
+      'Designers William F. Bell and Casey O’Callaghan built it narrow and long across the hilltop resort. It plays 5,363 yards from the forward tees and 6,821 from the tips, with slope ratings from 126 to 138. Par 71: four par 3s, eleven par 4s and three par 5s. Keep it in play.',
     ],
     holes: Array(18).fill(null),
   },
@@ -51,41 +52,49 @@ document.getElementById('courseFacts').innerHTML = `
   <div><dt>Tee Time</dt><dd>${c.tee}</dd></div>
   <div class="cf-mix"><dt>Hole Mix</dt><dd>${c.mix.map(([n, t]) => `<span><b>${n}</b> ${t}</span>`).join('')}</dd></div>`;
 
+const ordinal = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+
 function holeCard(n) {
   const h = c.holes[n - 1] || {};
-  const meta = [h.par ? `Par ${h.par}` : 'Par —', h.yards ? `${h.yards} yds` : null].filter(Boolean).join(' · ');
+  const par = h.par ? `Par ${h.par}` : 'Par —';
   return `
-    <button class="hole" type="button" data-hole="${n}">
-      <span class="hole-art">
-        <img src="images/holes/${key}/${n}.webp" alt="Hole ${n} layout" loading="lazy"
-             onerror="this.remove()" onload="this.parentNode.classList.add('has-img')">
-        <span class="hole-ph"><b>${n}</b><small>Layout coming soon</small></span>
+    <button class="hole" type="button" data-hole="${n}" aria-pressed="false" aria-label="Hole ${n}: show details">
+      <span class="hole-inner">
+        <span class="hole-front">
+          <span class="hole-art">
+            <img src="images/holes/${key}/${n}.webp" alt="" loading="lazy"
+                 onerror="this.remove()" onload="this.parentNode.classList.add('has-img')">
+            <span class="hole-ph"><b>${n}</b><small>Image coming soon</small></span>
+          </span>
+          <span class="hole-label">Hole ${n}</span>
+        </span>
+        <span class="hole-back">
+          <span class="hb-title"><span>${ordinal(n)} Hole</span><i>|</i><span>${par}</span></span>
+          ${h.yards ? `<span class="hb-yards">${h.yards} yards</span>` : ''}
+          <span class="hb-rule"></span>
+          <span class="hb-notes">${h.notes || 'Hole details coming soon.'}</span>
+          <span class="hb-hint">Tap to flip back</span>
+        </span>
       </span>
-      <span class="hole-info"><span class="hole-no">Hole ${n}</span><span class="hole-meta">${meta}</span></span>
     </button>`;
 }
-const nine = (label, from) => `
-  <h3 class="nine-title">${label}</h3>
-  <div class="holes-grid">${Array.from({ length: 9 }, (_, i) => holeCard(from + i)).join('')}</div>`;
-document.getElementById('courseHoles').innerHTML = nine('Front Nine', 1) + nine('Back Nine', 10);
+document.getElementById('courseHoles').innerHTML =
+  `<div class="holes-grid">${Array.from({ length: 18 }, (_, i) => holeCard(i + 1)).join('')}</div>`;
+
+// Tap a card to flip it and reveal the hole details; one open at a time.
+document.getElementById('courseHoles').addEventListener('click', e => {
+  const card = e.target.closest('.hole');
+  if (!card) return;
+  const open = !card.classList.contains('flipped');
+  document.querySelectorAll('.hole.flipped').forEach(h => { h.classList.remove('flipped'); h.setAttribute('aria-pressed', 'false'); });
+  card.classList.toggle('flipped', open);
+  card.setAttribute('aria-pressed', String(open));
+});
 
 document.getElementById('courseOthers').innerHTML = ORDER.filter(k => k !== key).map(k => {
   const o = COURSES[k];
   return `<a href="course.html?c=${k}"><small>Round ${o.round} · ${o.day}</small><span>${o.name}</span></a>`;
 }).join('');
-
-// Tap a hole with a drawing to see it large.
-const view = document.getElementById('holeView');
-document.getElementById('courseHoles').addEventListener('click', e => {
-  const btn = e.target.closest('.hole');
-  if (!btn || !btn.querySelector('.has-img')) return;
-  const n = btn.dataset.hole;
-  document.getElementById('holeViewImg').src = `images/holes/${key}/${n}.webp`;
-  document.getElementById('holeViewCap').textContent = `Hole ${n} · ${btn.querySelector('.hole-meta').textContent}`;
-  view.hidden = false;
-});
-view.addEventListener('click', e => { if (e.target.closest('[data-close]')) view.hidden = true; });
-addEventListener('keydown', e => { if (e.key === 'Escape') view.hidden = true; });
 
 // Mobile menu
 const toggle = document.getElementById('menuToggle');
