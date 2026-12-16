@@ -1,5 +1,5 @@
 // Clubhouse pack intro: when the pack scrolls into view, it plays by itself.
-// The pack rises in and spins, the top tears off left to right with every rarity
+// The pack rises in, the top tears off left to right with every rarity
 // color flashing, the six cans are dealt out, then they tuck away and a fresh
 // sealed pack drops in, ready to tap. It replays if you scroll away and back.
 (function () {
@@ -59,8 +59,7 @@
   function render(p) {
     // 1. rise in and spin twice
     const enter = out(seg(p, 0, .08));
-    const spin = ease(seg(p, .06, .36)) * 720;
-    const tilt = Math.sin(seg(p, .06, .36) * Math.PI) * 10;
+    const spin = 0, tilt = 0;   // (the old double spin is gone: rise in, then rip)
     // 2. tear left to right, then the top flies off
     const t = ease(seg(p, .37, .52));
     const off = seg(p, .52, .61);
@@ -104,11 +103,15 @@
     if (p >= 1) clear();
   }
 
-  const DURATION = 6500;
+  // The timeline below was built around a spin from .06 to .36; that stretch is
+  // skipped now, so it goes straight from rising in to a short beat, then the rip.
+  const SKIP_FROM = .1, SKIP_TO = .34, GAP = SKIP_TO - SKIP_FROM;
+  const DURATION = 6500 * (1 - GAP);
   let start = null, raf = null, played = false;
   function frame(now) {
     if (start === null) start = now;
-    const p = clamp((now - start) / DURATION);
+    const q = clamp((now - start) / DURATION) * (1 - GAP);
+    const p = clamp(q < SKIP_FROM ? q : q + GAP);
     render(p);
     raf = p < 1 ? requestAnimationFrame(frame) : null;
   }
