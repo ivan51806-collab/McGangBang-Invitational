@@ -1350,3 +1350,10 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
   .pf-info { padding-bottom: 1.5rem; }
   .pf-cards { padding: 1.3rem 1.3rem calc(7rem + env(safe-area-inset-bottom)); }   /* clears Safari's floating toolbar */
 }
+/* desktop: the photo fills the height of the details beside it (no gap underneath) */
+@media (min-width: 761px) {
+  .pf-photo { align-self: stretch; aspect-ratio: auto; min-height: 440px; }
+  .pf-photo img { object-position: 50% 22%; }
+  .pf-cards { padding-top: 1.8rem; }
+  .pf-cards .pf-cols { margin-bottom: .4rem; }
+}

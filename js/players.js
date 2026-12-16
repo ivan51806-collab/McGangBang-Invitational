@@ -249,13 +249,13 @@ const ROUNDS = {
           ${p.strength ? `<div><h4>Strength</h4><p>${esc(p.strength)}</p></div>` : ''}
           ${p.weakness ? `<div><h4>Weakness</h4><p>${esc(p.weakness)}</p></div>` : ''}
         </div>` : ''}
+      </div>
+      <div class="pf-cards">
         <div class="pf-cols">
           <div><h3 class="pf-h">Rounds Entered</h3><ul class="pf-rounds">${entered}</ul></div>
           <div><h3 class="pf-h">Current Can</h3><p class="pf-can">${can}</p></div>
         </div>
         ${bag ? `<h3 class="pf-h">In the Bag</h3><dl class="pf-stats pf-bag">${bag}</dl>` : ''}
-      </div>
-      <div class="pf-cards">
         <h3 class="pf-h">Scorecards</h3>
         ${scorecardsHTML(p)}
       </div>`;
