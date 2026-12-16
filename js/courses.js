@@ -62,7 +62,7 @@ function holeCard(n) {
       <span class="hole-inner">
         <span class="hole-front">
           <span class="hole-art">
-            <img src="images/holes/${key}/${n}.webp" alt="" loading="lazy"
+            <img src="images/holes/${key}/${n}.webp?v=2" alt="" loading="lazy"
                  onerror="this.remove()" onload="this.parentNode.classList.add('has-img')">
             <span class="hole-ph"><b>${n}</b><small>Image coming soon</small></span>
           </span>

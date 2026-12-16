@@ -1020,7 +1020,7 @@ a { color: inherit; text-decoration: none; }
   position: relative; display: block; flex: 1; overflow: hidden;
   background: radial-gradient(circle at 50% 40%, #5c0b12 0%, var(--burgundy) 75%);
 }
-.hole-art.has-img { background: #1c0002; }
+.hole-art.has-img { background: #1a0002; }
 .hole-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .hole-art.has-img::after {   /* thin gold frame, like the original drawings */
   content: ""; position: absolute; inset: 9px; border: 1px solid rgba(216,181,104,.55); pointer-events: none;
