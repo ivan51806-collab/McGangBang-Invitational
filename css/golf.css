@@ -40,8 +40,8 @@ a { color: inherit; text-decoration: none; }
   animation: glow 1.6s ease-out .5s both;
 }
 .intro-logo {
-  position: relative; width: clamp(150px, 40vw, 210px);
-  border-width: 3px;
+  position: relative; width: clamp(170px, 46vw, 240px); height: auto;
+  filter: drop-shadow(0 14px 22px rgba(0,0,0,.55));
   animation: logoDrop 1s cubic-bezier(.3,1.5,.5,1) both, logoSwing .9s ease-in-out 1s both;
   transform-origin: 50% 90%;
 }
