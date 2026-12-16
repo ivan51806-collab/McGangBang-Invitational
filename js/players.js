@@ -20,9 +20,8 @@ const PLAYERS = [
   {
     name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp',
     hometown: 'Arleta', age: 24, rounds: [1, 2], odds: null,
-    bio: 'The 24-year-old out of Arleta arrives at his first Invitational carrying a 33.3 handicap and an unshakable belief that none of it is his fault. ' +
-         'When a shot goes sideways, the club hears about it first. Rios has never hit a bad shot in his life, only been let down by a 7-iron he should have known better than to trust. ' +
-         'Expect long walks, firm words with his equipment and absolutely zero accountability.',
+    bio: `The 24-year-old out of Arleta arrives at his first Invitational carrying a 33.3 handicap. ` +
+         `Loves to use the words "Bitch" and "My Guy." And if you're Ivan, he will constantly remind you that you are pointing left.`,
     strength: 'Unbreakable confidence in himself.',
     weakness: 'The club. Every time. Just ask him.',
   },
