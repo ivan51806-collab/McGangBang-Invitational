@@ -44,7 +44,7 @@ const PLAYERS = [
     hometown: 'Numbani', age: 24, rounds: [1, 2, 3], odds: null,
     bio: `The 24-year-old out of Numbani is, by unanimous decision, the sexiest golfer in the field. ` +
          `Bobber carries a 41.1 handicap and the coolest head on the course into all three rounds: triple bogey or tap-in birdie, the vibe never changes. ` +
-         `You can't rattle him, you can't rage-bait him, and you definitely can't out-dress him.`,
+         `You can't rattle him, you can't rage-bait him, and you definitely can't out-dress him. He is, and always will be, the Rigby in all of our lives.`,
     strength: 'Anti rage bait.',
     weakness: 'tiger_golf_tv',
   },
