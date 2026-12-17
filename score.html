@@ -36,6 +36,9 @@
   .sm-step { display: flex; align-items: center; gap: .35rem; }
   .sm-step button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-border); background: rgba(255,255,255,.06); color: var(--ivory); font: 500 1.4rem/1 var(--font-sans); cursor: pointer; touch-action: manipulation; }
   .sm-val { min-width: 56px; height: 44px; border-radius: 8px; border: 0; display: grid; place-items: center; font: 600 1.15rem var(--font-sans); cursor: pointer; }
+  .sm-val, .sm-step button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+  .sm-clear { display: inline-block; margin-top: .35rem; padding: .3rem .6rem; border: 1px solid rgba(216,181,104,.35); border-radius: 6px; background: transparent; color: var(--cream-muted); font: 600 .62rem var(--font-sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .sm-clear[hidden] { display: none; }
   .sm-val.under { background: var(--crimson-light); color: #fff; } .sm-val.even { background: #fff; color: var(--burgundy); }
   .sm-val.over { background: #2d2a28; color: #fff; } .sm-val.none { background: rgba(255,255,255,.12); color: var(--cream-muted); }
   .sm-hole { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: .5rem; margin-bottom: .8rem; }
@@ -82,7 +85,7 @@
     <div class="sm-card" id="rows"></div>
     <button type="button" class="sm-next" id="nextBtn">Next hole &rarr;</button>
     <p class="sm-help">Enter each player's strokes for the hole. Tap the number to set it to par, then + or &minus; to adjust.
-      It saves on its own. Press and hold a number to clear it. Filled squares above are holes everyone has a score on.</p>
+      It saves on its own. Tap Clear (or press and hold the number) to erase a score. Filled squares above are holes everyone has a score on.</p>
     <button class="sm-out" id="logout" type="button">Lock this phone</button>
   </section>
 </main>
@@ -147,7 +150,7 @@
       const v = card[`${p.name}|${round}|${hole}`];
       return `<div class="sm-row" data-p="${p.name}">
         <img src="images/players/${p.photo}" alt="">
-        <div class="sm-name">${p.name}<small class="st">${running(p.name)}</small></div>
+        <div class="sm-name">${p.name}<small class="st">${running(p.name)}</small><button type="button" class="sm-clear" data-clear ${v == null ? 'hidden' : ''}>&times; Clear</button></div>
         <div class="sm-step">
           <button type="button" data-d="-1" aria-label="${p.name} one fewer">&minus;</button>
           <button type="button" class="sm-val ${tone(v, par)}" data-v aria-label="${p.name} strokes">${v ?? '–'}</button>
@@ -167,10 +170,12 @@
 
   function change(name, v) {
     const r = round, h = hole, k = `${name}|${r}|${h}`;
-    if (v != null) v = Math.max(1, Math.min(20, v));
+    if (v != null && v < 1) v = null;               // minus below 1 clears it
+    if (v != null) v = Math.min(20, v);
     if (v == null) delete card[k]; else card[k] = v;
     const btn = document.querySelector(`.sm-row[data-p="${name}"] [data-v]`);
     btn.textContent = v ?? '–'; btn.className = `sm-val ${tone(v, parOf(h))}`;
+    document.querySelector(`.sm-row[data-p="${name}"] [data-clear]`).hidden = v == null;
     setStatus(name, 'Saving…');
     clearTimeout(timers[k]);
     timers[k] = setTimeout(async () => {
@@ -208,7 +213,8 @@
     const row = e.target.closest('.sm-row'); if (!row) return;
     const name = row.dataset.p, cur = card[`${name}|${round}|${hole}`], par = parOf(hole) || 4;
     const step = e.target.closest('[data-d]');
-    if (step) change(name, (cur ?? par) + +step.dataset.d);   // from blank: par ± 1
+    if (e.target.closest('[data-clear]')) change(name, null);
+    else if (step) change(name, (cur ?? par) + +step.dataset.d);   // from blank: par ± 1
     else if (e.target.closest('[data-v]') && !longPressed) change(name, par);
   });
   $('rows').addEventListener('contextmenu', (e) => { if (e.target.closest('[data-v]')) e.preventDefault(); });
