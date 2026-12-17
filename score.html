@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=54">
+<link rel="stylesheet" href="css/golf.css?v=55">
 <style>
   body { background: var(--burgundy); color: var(--ivory); min-height: 100svh; }
   .sm { max-width: 520px; margin: 0 auto; padding: 1.6rem 1.1rem 4rem; font-family: var(--font-sans); }
@@ -171,7 +171,7 @@
   function change(name, v) {
     const r = round, h = hole, k = `${name}|${r}|${h}`;
     if (v != null && v < 1) v = null;               // minus below 1 clears it
-    if (v != null) v = Math.min(20, v);
+    if (v != null) v = Math.min(10, v);
     if (v == null) delete card[k]; else card[k] = v;
     const btn = document.querySelector(`.sm-row[data-p="${name}"] [data-v]`);
     btn.textContent = v ?? '–'; btn.className = `sm-val ${tone(v, parOf(h))}`;
