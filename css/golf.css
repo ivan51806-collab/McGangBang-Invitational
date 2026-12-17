@@ -1364,3 +1364,14 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .hb-stats .tee-white small::before { background: #f4f1ea; }
 .course-holes .ast { font-size: .6em; margin-left: .1em; vertical-align: .55em; line-height: 0; color: #a8832e; text-decoration: none; }
 .holes-disclaimer { max-width: 46rem; margin: 2.2rem auto 0; padding: 0 1.2rem; text-align: center; font-size: .82rem; font-style: italic; line-height: 1.5; opacity: .7; }
+
+/* Hole card flip: Safari can keep drawing the front image past the halfway point
+   (the image gets its own layer and ignores backface-visibility). Swap the faces
+   exactly when the card is edge-on (~.12s into the .6s flip) so it reads as one card. */
+.hole-front { transform: rotateY(0deg) translateZ(1px); transition: box-shadow .25s, visibility 0s .12s; }
+.hole-back { visibility: hidden; transition: visibility 0s .12s; }
+.hole.flipped .hole-front { visibility: hidden; }
+.hole.flipped .hole-back { visibility: visible; }
+.hole-art, .hole-art img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.hole:hover .hole-art img { transform: none; }
+@media (hover: hover) { .hole:hover .hole-art img { transform: scale(1.04); } }
