@@ -76,10 +76,15 @@
         const f = i / hops;
         frames.push({ transform: `translate(${dist * f}px, ${i % 2 ? -14 : 0}px) rotate(${i % 2 ? 12 : 4}deg)`, offset: f });
       }
-      const flee = run(m, frames, { duration: 2200, easing: 'cubic-bezier(.4,0,.8,.6)' });
-      await wait(200);
-      const chase = run(cart, [{ transform: `translateX(${-cw - 30}px)` }, { transform: `translateX(${W + 40}px)` }],
-        { duration: 2800, easing: 'cubic-bezier(.3,.1,.7,.9)' });
+      // Both move at a steady speed. The cart starts a beat later and gains on him,
+      // but its front bumper is still a few px behind him when he leaves the screen,
+      // so it never touches him.
+      const Tm = 2200, D = 220, gap = 16;
+      const v = ((r.left + dist - gap) - (-30)) / (Tm - D);    // cart speed, px per ms
+      const flee = run(m, frames, { duration: Tm, easing: 'linear' });
+      await wait(D);
+      const chase = run(cart, [{ transform: `translateX(${-cw - 30}px)` }, { transform: `translateX(${W + 20}px)` }],
+        { duration: (W + cw + 50) / v, easing: 'linear' });
       await Promise.all([flee, chase]);
 
       // 3. A beat, then he walks back in from the left side to his spot.
