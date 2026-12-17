@@ -58,7 +58,7 @@ const PLAYERS = [
   },
   {
     name: 'Alan', last: 'Hernandez', nickname: 'Naggi', handicap: 41.1, photo: 'alan.webp',
-    hometown: 'Poly Band', age: 25, rounds: [1, 2, 3], odds: null,
+    hometown: 'Poly Band', age: 24, rounds: [1, 2, 3], odds: null,
     bio: `The 25-year-old arrives with a 41.1 handicap that tells you nothing about what he can do with a wood in his hands. ` +
          `Calm, patient and quietly dangerous, he is the Master Shifu of golf: small moves, big wisdom, and a fairway wood that does exactly what he tells it to. ` +
          `Playing all three rounds. Underestimate him at your own risk, and buckle up if you're riding in his cart. It's the scariest seat on the course.`,
