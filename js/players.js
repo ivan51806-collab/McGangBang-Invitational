@@ -63,7 +63,7 @@ const PLAYERS = [
          `Calm, patient and quietly dangerous, he is the Master Shifu of golf: small moves, big wisdom, and a fairway wood that does exactly what he tells it to. ` +
          `Playing all three rounds. Underestimate him at your own risk, and buckle up if you're riding in his cart. It's the scariest seat on the course.`,
     strength: 'Range rat.',
-    weakness: 'Range rat.',
+    weakness: 'Not Enough Practice Swings',
   },
 ];
 
