@@ -1,7 +1,7 @@
 // Easter egg (phones only): double-tap the burger mascot in the header.
 // A runaway golf cart, driven by a raccoon (Jacob) with a mad scientist hanging
 // off the back, chases the mascot off the right side of the screen. Then the
-// mascot climbs back up from the bottom of the screen to his spot in the header.
+// mascot walks back in from the left side to his spot in the header.
 (() => {
   const brand = document.querySelector('.header .brand');
   const logo = brand && brand.querySelector('.brand-logo');
@@ -125,12 +125,12 @@
     try {
       // 1. A horn from off-screen left. The mascot jumps.
       run(honk, [{ opacity: 0, transform: 'scale(.4) rotate(-8deg)' }, { opacity: 1, transform: 'scale(1.1) rotate(-4deg)', offset: .3 },
-        { opacity: 1, transform: 'scale(1) rotate(-4deg)', offset: .8 }, { opacity: 0, transform: 'scale(1) rotate(-4deg)' }], { duration: 1100 });
-      await wait(250);
+        { opacity: 1, transform: 'scale(1) rotate(-4deg)', offset: .8 }, { opacity: 0, transform: 'scale(1) rotate(-4deg)' }], { duration: 1600 });
+      await wait(380);
       run(bang, [{ opacity: 0, transform: 'translateY(8px) scale(.3)' }, { opacity: 1, transform: 'translateY(0) scale(1.2)', offset: .35 },
-        { opacity: 1, transform: 'scale(1)', offset: .85 }, { opacity: 0, transform: 'scale(1)' }], { duration: 900 });
+        { opacity: 1, transform: 'scale(1)', offset: .85 }, { opacity: 0, transform: 'scale(1)' }], { duration: 1300 });
       await run(m, [{ transform: 'none' }, { transform: 'translateY(-18px) rotate(-10deg)', offset: .35 },
-        { transform: 'translateY(0) rotate(6deg)', offset: .7 }, { transform: 'translateY(0) rotate(-4deg)' }], { duration: 520, easing: 'ease-out' });
+        { transform: 'translateY(0) rotate(6deg)', offset: .7 }, { transform: 'translateY(0) rotate(-4deg)' }], { duration: 760, easing: 'ease-out' });
 
       // 2. The cart roars in and chases him off the right side.
       const hops = 8, dist = W - r.left + 30, frames = [];
@@ -138,25 +138,24 @@
         const f = i / hops;
         frames.push({ transform: `translate(${dist * f}px, ${i % 2 ? -14 : 0}px) rotate(${i % 2 ? 12 : 4}deg)`, offset: f });
       }
-      const flee = run(m, frames, { duration: 1500, easing: 'cubic-bezier(.4,0,.8,.6)' });
-      await wait(140);
+      const flee = run(m, frames, { duration: 2200, easing: 'cubic-bezier(.4,0,.8,.6)' });
+      await wait(200);
       const chase = run(cart, [{ transform: `translateX(${-cw - 30}px)` }, { transform: `translateX(${W + 40}px)` }],
-        { duration: 1900, easing: 'cubic-bezier(.3,.1,.7,.9)' });
+        { duration: 2800, easing: 'cubic-bezier(.3,.1,.7,.9)' });
       await Promise.all([flee, chase]);
 
-      // 3. A beat, then he climbs back up from the bottom of the screen.
-      await wait(650);
+      // 3. A beat, then he walks back in from the left side to his spot.
+      await wait(900);
       const r2 = logo.getBoundingClientRect();                 // header may have moved if they scrolled
       m.getAnimations().forEach((a) => a.cancel());
       Object.assign(m.style, { left: r2.left + 'px', top: r2.top + 'px' });
-      const y0 = H - r2.top + 12, steps = 9, climb = [];
+      const x0 = -(r2.left + r2.width + 20), steps = 8, walk = [];
       for (let i = 0; i <= steps; i++) {
         const f = i / steps;
-        climb.push({ transform: `translateY(${y0 * (1 - f)}px) rotate(${i === steps ? 0 : i % 2 ? 9 : -9}deg)`, offset: f,
-          easing: 'cubic-bezier(.55,0,.25,1)' });
+        walk.push({ transform: `translate(${x0 * (1 - f)}px, ${i % 2 && i < steps ? -5 : 0}px) rotate(${i === steps ? 0 : i % 2 ? 4 : -4}deg)`, offset: f });
       }
-      await run(m, climb, { duration: 3600 });
-      await run(m, [{ transform: 'none' }, { transform: 'translateY(-6px) scale(1.06)' }, { transform: 'none' }], { duration: 360, easing: 'ease-out' });
+      await run(m, walk, { duration: 2400, easing: 'cubic-bezier(.25,.6,.4,1)' });
+      await run(m, [{ transform: 'none' }, { transform: 'translateY(-6px) scale(1.06)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
     } catch (err) { /* animation cancelled: just clean up */ }
 
     logo.style.visibility = '';
