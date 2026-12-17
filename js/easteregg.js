@@ -7,11 +7,11 @@
   const logo = brand && brand.querySelector('.brand-logo');
   if (!brand || !logo) return;
   const phone = window.matchMedia('(max-width: 860px)');
-  if (phone.matches) ['egg-cart.webp?v=2', 'egg-wheel1.webp?v=1', 'egg-wheel2.webp?v=1'].forEach((f) => { new Image().src = 'images/' + f; });   // ready before the first double-tap
+  if (phone.matches) ['egg-cart.webp?v=3', 'egg-wheel1.webp?v=1', 'egg-wheel2.webp?v=1'].forEach((f) => { new Image().src = 'images/' + f; });   // ready before the first double-tap
 
   // ---------- The cart (faces right): artwork + its two wheels, which spin ----------
   const CART = `
-    <img class="egg-cart-art" src="images/egg-cart.webp?v=2" alt="">
+    <img class="egg-cart-art" src="images/egg-cart.webp?v=3" alt="">
     <img class="egg-wheel" src="images/egg-wheel1.webp?v=1" alt="" style="left:10.83%;top:71.28%">
     <img class="egg-wheel" src="images/egg-wheel2.webp?v=1" alt="" style="left:73.27%;top:71.40%">`;
 
