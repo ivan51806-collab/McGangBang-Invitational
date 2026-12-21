@@ -1425,3 +1425,16 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 @keyframes eggBump { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-2.5px) rotate(-1.2deg); } }
 @keyframes eggWag { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 @keyframes eggDust { from { transform: translate(0, 0) scale(.4); opacity: .9; } to { transform: translate(-34px, -10px) scale(1.6); opacity: 0; } }
+
+/* Packs closed for the tournament */
+.pack.closed { cursor: default; position: relative; }
+.pack.closed .foil-pack { filter: saturate(.75) brightness(.9); }
+.pack.closed::after {
+  content: "Closed"; position: absolute; left: 50%; top: 46%; z-index: 5;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  padding: .45rem 1.6rem; background: var(--gold); color: var(--red-deep, #300609);
+  border: 2px solid #fff3cf; box-shadow: 0 8px 18px rgba(0,0,0,.45);
+  font: 700 1.05rem/1 Oswald, var(--font-sans); letter-spacing: .32em; text-transform: uppercase; white-space: nowrap;
+}
+#openPackBtn:disabled { opacity: .5; cursor: default; filter: grayscale(.4); }
+.pack-hint.flash { opacity: 1; color: #fff3cf; transition: color .2s; }

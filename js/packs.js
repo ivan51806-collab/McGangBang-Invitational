@@ -118,8 +118,24 @@
     openModal(nameModal);
     setTimeout(() => nameInput.focus(), 80);
   }
-  $('pack').addEventListener('click', askName);
-  $('openPackBtn').addEventListener('click', askName);
+  // Packs closed for the tournament: everyone's latest pull is their can.
+  // To reopen, set this to false (and re-grant open_pack in Supabase).
+  const PACKS_CLOSED = true;
+  window.MGB_PACKS_CLOSED = PACKS_CLOSED;   // packshow.js skips the auto-open animation
+  if (PACKS_CLOSED) {
+    const packEl = $('pack'), hint = document.querySelector('.pack-hint');
+    packEl.classList.add('closed');
+    packEl.setAttribute('aria-label', 'Packs are closed');
+    $('openPackBtn').disabled = true;
+    $('openPackBtn').textContent = 'Packs Closed';
+    packEl.addEventListener('click', () => {
+      packEl.classList.remove('nope'); void packEl.offsetWidth; packEl.classList.add('nope');
+      if (hint) { hint.textContent = 'Sorry, packs are closed'; hint.classList.add('flash'); setTimeout(() => hint.classList.remove('flash'), 1200); }
+    });
+  } else {
+    $('pack').addEventListener('click', askName);
+    $('openPackBtn').addEventListener('click', askName);
+  }
 
   nameForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -138,7 +154,9 @@
     } catch (err) {
       nameError.textContent = err.code === 'P0001'
         ? `No pack with the name "${name}". Check the spelling.`
-        : "Couldn't reach the clubhouse. Check your signal and try again.";
+        : err.code === '42501'
+          ? 'Packs are closed for the Invitational.'
+          : "Couldn't reach the clubhouse. Check your signal and try again.";
       nameError.hidden = false;
       nameForm.classList.remove('nope'); void nameForm.offsetWidth; nameForm.classList.add('nope');
     } finally {

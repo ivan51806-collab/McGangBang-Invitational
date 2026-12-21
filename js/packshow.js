@@ -4,7 +4,7 @@
 // sealed pack drops in, ready to tap. It replays if you scroll away and back.
 (function () {
   const stage = document.querySelector('#clubhouse .pack-stage');
-  if (!stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!stage || window.MGB_PACKS_CLOSED || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const foil = stage.querySelector('.foil-pack');
   const tearer = window.MGB_tear(foil);
