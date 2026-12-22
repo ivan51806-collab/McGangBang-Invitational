@@ -50,7 +50,7 @@ const PLAYERS = [
   },
   {
     name: 'Anthony', last: 'Rios', nickname: 'E', handicap: 33.3, photo: 'anthony.webp',
-    hometown: 'Arleta', age: 24, rounds: [1, 2], odds: null,
+    hometown: 'Arleta', age: 24, rounds: [1], odds: null,
     bio: `The 24-year-old out of Arleta arrives at his first Invitational carrying a 33.3 handicap. ` +
          `Loves to use the words "Bitch" and "My Guy." And if you're Ivan, he will constantly remind you that you are pointing left.`,
     strength: 'Unbreakable confidence in himself.',
