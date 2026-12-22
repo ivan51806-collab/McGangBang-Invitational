@@ -22,15 +22,17 @@
     });
     return rows;
   }
-  const finished = (round) => today() > INFO[round].date;
+  // final once the day is over, or as soon as everyone in the field has all 18 holes in
+  const finished = (round, rows) => today() > INFO[round].date ||
+    (!!rows && rows.length > 0 && rows.every((r) => r.thru === 18));
   const nick = (name) => ({ Ivan: 'MooFarm', Edward: 'Sus', Carlos: 'A7X712', Brandon: 'Bobber', Anthony: 'E', Alan: 'Naggi' })[name] || '';
 
   function infoHTML(round, rows) {
-    const I = INFO[round], any = rows.some((r) => r.v != null), done = finished(round) && any;
+    const I = INFO[round], any = rows.some((r) => r.v != null), done = finished(round, rows) && any;
     return `<b>${I.course}</b><i class="dot"></i>${I.day}<i class="dot"></i>${any ? (done ? 'Final' : 'Live') : `Tees off ${I.tee}`}<i class="dot"></i>Par ${I.par}`;
   }
   function tableHTML(round, rows) {
-    const I = INFO[round], done = finished(round) && rows.some((r) => r.v != null);
+    const I = INFO[round], done = finished(round, rows) && rows.some((r) => r.v != null);
     return `
         <div class="lbt-head"><span>Pos</span><span>Player</span><span>To Par</span><span>Thru</span></div>
         ${rows.map((r) => `
@@ -77,7 +79,7 @@
       const round = window.MGB_todaysRound(), I = INFO[round];
       const rows = standings(round, scores);
       const any = rows.some((r) => r.v != null);
-      document.getElementById('lbPreviewTitle').textContent = `Round ${round}: ${I.short}${any && finished(round) ? ' (Final)' : ''}`;
+      document.getElementById('lbPreviewTitle').textContent = `Round ${round}: ${I.short}${any && finished(round, rows) ? ' (Final)' : ''}`;
       document.getElementById('lbPreviewInfo').innerHTML = infoHTML(round, rows);
       prev.innerHTML = tableHTML(round, rows);
     };
