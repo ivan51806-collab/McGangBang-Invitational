@@ -13,7 +13,7 @@
     { name: 'Edward', photo: 'edward.webp', rounds: [1] },
     { name: 'Carlos', photo: 'carlos.webp', rounds: [1, 2, 3] },
     { name: 'Brandon', photo: 'brandon.webp', rounds: [1, 2, 3] },
-    { name: 'Anthony', photo: 'anthony.webp', rounds: [1] },
+    { name: 'Anthony', photo: 'anthony.webp', rounds: [1, 3] },
     { name: 'Alan', photo: 'alan.webp', rounds: [1, 2, 3] },
   ];
   const ROUNDS = { 1: 'Scholl', 2: 'The Babe', 3: 'Hansen' };
