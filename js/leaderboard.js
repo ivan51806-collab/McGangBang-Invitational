@@ -10,13 +10,16 @@
 
   function standings(round, scores) {
     const mine = Object.fromEntries((scores || []).filter((s) => s.round === round).map((s) => [s.player, s]));
-    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ? mine[p.name].to_par : null, thru: mine[p.name] ? mine[p.name].thru : 0 }))
+    const wdOf = (n) => !!(window.MGB_isWD && window.MGB_isWD(n, round));
+    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ? mine[p.name].to_par : null, thru: mine[p.name] ? mine[p.name].thru : 0, wdr: wdOf(p.name) }))
       .filter((p) => p.rounds.includes(round) || p.v != null)
-      .sort((a, b) => (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
+      .sort((a, b) => a.wdr - b.wdr || (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
+    const live = rows.filter((x) => !x.wdr && x.v != null);
     rows.forEach((r) => {
+      if (r.wdr) { r.pos = 'WD'; r.lead = false; return; }
       if (r.v == null) { r.pos = '–'; return; }
-      const better = rows.filter((x) => x.v != null && x.v < r.v).length;
-      const tied = rows.filter((x) => x.v === r.v).length > 1;
+      const better = live.filter((x) => x.v < r.v).length;
+      const tied = live.filter((x) => x.v === r.v).length > 1;
       r.pos = `${tied ? 'T' : ''}${better + 1}`;
       r.lead = better === 0;
     });
@@ -24,7 +27,7 @@
   }
   // final once the day is over, or as soon as everyone in the field has all 18 holes in
   const finished = (round, rows) => today() > INFO[round].date ||
-    (!!rows && rows.length > 0 && rows.every((r) => r.thru === 18));
+    (!!rows && rows.some((r) => !r.wdr) && rows.every((r) => r.wdr || r.thru === 18));
   const nick = (name) => ({ Ivan: 'MooFarm', Edward: 'Sus', Carlos: 'A7X712', Brandon: 'Bobber', Anthony: 'E', Alan: 'Naggi' })[name] || '';
 
   function infoHTML(round, rows) {
@@ -40,10 +43,10 @@
             <span class="lbt-pos">${r.pos}</span>
             <span class="lbt-player">
               <img src="images/players/${r.photo}" alt="" loading="lazy">
-              <span><b>${r.name.toUpperCase()}</b><small>“${nick(r.name)}”${done && r.lead ? ' · <em>Round ' + round + ' Champion</em>' : ''}</small></span>
+              <span><b>${r.name.toUpperCase()}</b><small>“${nick(r.name)}”${done && r.lead ? ' · <em>Round ' + round + ' Champion</em>' : ''}${r.wdr ? ' · <em class="wd">Withdrew' + (r.thru ? ' after ' + r.thru : '') + '</em>' : ''}</small></span>
             </span>
-            <span class="lbt-score ${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</span>
-            <span class="lbt-total">${!r.thru ? '–' : r.thru === 18 ? 'F' : r.thru}</span>
+            <span class="lbt-score ${cls(r.v)}${r.wdr ? ' wd' : ''}">${r.v == null ? '–' : fmt(r.v)}</span>
+            <span class="lbt-total">${r.wdr ? (r.thru === 9 ? 'F9' : r.thru ? 'WD ' + r.thru : 'WD') : !r.thru ? '–' : r.thru === 18 ? 'F' : r.thru}</span>
           </a>`).join('')}`;
   }
 

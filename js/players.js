@@ -176,7 +176,7 @@ const ROUNDS = {
     const cards = (p.rounds || []).map((r) => {
       const { I, s, tables } = roundCard(p, r);
       const head = s
-        ? `<span class="sc-tot ${tonePar(s.to_par)}">${s.to_par == null ? '' : fmtPar(s.to_par)}</span><span class="sc-meta">${s.strokes} strokes · ${s.thru === 18 ? 'Final' : 'Thru ' + s.thru}</span>`
+        ? `<span class="sc-tot ${tonePar(s.to_par)}">${s.to_par == null ? '' : fmtPar(s.to_par)}</span><span class="sc-meta">${s.strokes} strokes · ${s.thru === 18 ? 'Final' : (window.MGB_isWD && window.MGB_isWD(p.name, r) ? 'WD after ' : 'Thru ') + s.thru}</span>`
         : `<span class="sc-meta">${I.day.split(',')[0]} · ${I.tee}</span>`;
       return `<div class="sc">
         <div class="sc-head"><b>Round ${r}<small>${I.course}</small></b><span class="sc-right">${head}</span></div>
@@ -193,7 +193,7 @@ const ROUNDS = {
     if (!rounds.includes(r)) r = rounds[0];
     const { I, s, tables } = roundCard(p, r);
     const big = s && s.to_par != null ? fmtPar(s.to_par) : (s ? s.strokes : '–');
-    const status = !s ? `Tees off ${I.day.split(',')[0]} · ${I.tee}` : s.thru === 18 ? 'Final' : `Thru ${s.thru}`;
+    const status = !s ? `Tees off ${I.day.split(',')[0]} · ${I.tee}` : s.thru === 18 ? 'Final' : window.MGB_isWD && window.MGB_isWD(p.name, r) ? `Withdrew after ${s.thru}` : `Thru ${s.thru}`;
     return `
       <div class="scv" data-i="${i}" data-r="${r}">
         <div class="scv-head">

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
-<link rel="stylesheet" href="css/golf.css?v=58">
+<link rel="stylesheet" href="css/golf.css?v=59">
 <style>
   body { background: var(--burgundy); color: var(--ivory); min-height: 100svh; }
   .sm { max-width: 520px; margin: 0 auto; padding: 1.6rem 1.1rem 4rem; font-family: var(--font-sans); }
@@ -91,7 +91,7 @@
 </main>
 
 <script src="js/config.js?v=16"></script>
-<script src="js/scorebar.js?v=8"></script>
+<script src="js/scorebar.js?v=9"></script>
 <script>
 (function () {
   const cfg = window.MGB_SUPABASE, FIELD = window.MGB_FIELD, INFO = window.MGB_ROUND_INFO;
@@ -110,7 +110,8 @@
   const players = () => FIELD.filter((p) => p.rounds.includes(round) || Array.from({ length: 18 }, (_, i) => card[`${p.name}|${round}|${i + 1}`]).some((v) => v != null));
   const parOf = (h) => (INFO[round].pars ? INFO[round].pars[h - 1] : null);
   const fmt = (v) => (v === 0 ? 'E' : v > 0 ? `+${v}` : String(v));
-  const holeDone = (h) => players().every((p) => card[`${p.name}|${round}|${h}`] != null);
+  const wd = (p) => !!(p.wd && p.wd.includes(round));   // withdrew: their missing holes don't hold a hole open
+  const holeDone = (h) => players().every((p) => wd(p) || card[`${p.name}|${round}|${h}`] != null);
   function running(name) {
     const pars = INFO[round].pars; let thru = 0, tp = 0, st = 0;
     for (let h = 1; h <= 18; h++) { const v = card[`${name}|${round}|${h}`]; if (v != null) { thru++; st += v; if (pars) tp += v - pars[h - 1]; } }

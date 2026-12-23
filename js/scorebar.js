@@ -12,13 +12,16 @@
     { name: 'Ivan', photo: 'ivan.webp?v=2', rounds: [1, 2] },
     { name: 'Edward', photo: 'edward.webp', rounds: [1] },
     { name: 'Carlos', photo: 'carlos.webp', rounds: [1, 2, 3] },
-    { name: 'Brandon', photo: 'brandon.webp', rounds: [1, 2, 3] },
+    { name: 'Brandon', photo: 'brandon.webp', rounds: [1, 2, 3], wd: [3] },   // wd: withdrew mid-round (left after the front 9 at Hansen)
     { name: 'Anthony', photo: 'anthony.webp', rounds: [1, 3] },
     { name: 'Alan', photo: 'alan.webp', rounds: [1, 2, 3] },
   ];
   const ROUNDS = { 1: 'Scholl', 2: 'The Babe', 3: 'Hansen' };
   // shared with the Leaderboard page and the home preview
   window.MGB_FIELD = FIELD;
+  // withdrew (WD) from that round: still shown, ranked below the players who finished, can't win it
+  const isWD = (name, r) => { const p = FIELD.find((x) => x.name === name); return !!(p && p.wd && p.wd.includes(r)); };
+  window.MGB_isWD = isWD;
   window.MGB_ROUND_INFO = {
     // pars: hole 1..18. null = scorecard not in yet (to-par can't be worked out until it is)
     1: { course: 'Scholl Canyon', short: 'Scholl', day: 'Monday, Dec 21', date: '2026-12-21', tee: '7:10 AM', par: 60,
@@ -65,13 +68,15 @@
   function render() {
     if (!bar) return;
     const mine = Object.fromEntries(scores.filter((s) => s.round === round).map((s) => [s.player, s.to_par]));
-    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ?? null }))
+    const rows = FIELD.map((p, i) => ({ ...p, i, v: mine[p.name] ?? null, wdr: isWD(p.name, round) }))
       .filter((p) => p.rounds.includes(round) || p.v != null)
-      .sort((a, b) => (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
+      .sort((a, b) => a.wdr - b.wdr || (a.v == null) - (b.v == null) || (a.v ?? 0) - (b.v ?? 0) || a.i - b.i);
     const pos = (r) => {
+      if (r.wdr) return 'WD ';
       if (r.v == null) return '';
-      const better = rows.filter((x) => x.v != null && x.v < r.v).length;
-      const tied = rows.filter((x) => x.v === r.v).length > 1;
+      const live = rows.filter((x) => !x.wdr && x.v != null);
+      const better = live.filter((x) => x.v < r.v).length;
+      const tied = live.filter((x) => x.v === r.v).length > 1;
       return `${tied ? 'T' : ''}${better + 1}. `;
     };
     bar.innerHTML = `
@@ -81,7 +86,7 @@
       <div class="sb-list">
         ${rows.map((r) => `
           <a class="sb-p" href="players.html#${r.name.toLowerCase()}" data-sc="${round}">
-            <span class="sb-pic"><img src="images/players/${r.photo}" alt="" loading="lazy"><b class="sb-score ${cls(r.v)}">${r.v == null ? '–' : fmt(r.v)}</b></span>
+            <span class="sb-pic"><img src="images/players/${r.photo}" alt="" loading="lazy"><b class="sb-score ${cls(r.v)}${r.wdr ? ' wd' : ''}">${r.v == null ? '–' : fmt(r.v)}</b></span>
             <span class="sb-name">${pos(r)}${r.name.toUpperCase()}</span>
           </a>`).join('')}
       </div>`;

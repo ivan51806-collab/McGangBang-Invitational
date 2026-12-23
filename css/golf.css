@@ -1227,6 +1227,9 @@ html.scroll-locked, html.scroll-locked body { overflow: hidden; overscroll-behav
 .lbt-score.under { color: var(--crimson-light); }
 .lbt-score.even { color: var(--burgundy); }
 .lbt-score.over { color: #2d2a28; }
+.lbt-score.wd { opacity: .45; }
+.lbt-player small em.wd { color: #7a6d63; }
+.sb-score.wd { opacity: .55; }
 .lbt-score.none, .lbt-total { color: #a39689; }
 .lbt-total { font: 500 1.05rem var(--font-sans); }
 .lbt-row.champ { background: linear-gradient(90deg, rgba(216,181,104,.22), rgba(216,181,104,.06)); }
